@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import BoardingPhotos from '@/components/explore/BoardingPhotos';
 import ProspectusCardArt, {
@@ -333,6 +335,15 @@ export default function ExploreTabs() {
                     </li>
                   ))}
                 </ul>
+                {section.id === 'uniform' && (
+                  <Link
+                    href="/admissions#uniform"
+                    className="mt-2 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+                  >
+                    View uniform guide
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </article>
           ))}

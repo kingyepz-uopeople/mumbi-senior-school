@@ -72,7 +72,8 @@ A production-ready, modern web platform for **Mumbi Girls Senior School**, built
    - Native `src/app/manifest.ts` configured for standalone installation.
    - Dismissible smart install banner for mobile users.
 10. **Grade 10 Admissions (`/admissions`):**
-    - Reporting date and checklist, Ministry of Education placement link, school fee guidance, and a full-size uniform colour reference photo.
+    - Reporting date and checklist, Ministry of Education placement link, and school fee guidance.
+    - The [uniform guide](/admissions#uniform) shows five supplied item photos with stripe colours labelled, plus the existing school prize-giving photo.
 
 ### Updating KCSE results
 
@@ -84,7 +85,7 @@ A production-ready, modern web platform for **Mumbi Girls Senior School**, built
 
 - Edit `src/data/admissions.ts` to change the intake year or reporting date (`YYYY-MM-DD`). Keep `reportingDateProvisional` set to `true` until the school confirms the date.
 - Populate `fees.amounts` with approved amounts in Kenyan shillings and a label specifying what each amount covers (for example, a term or annual total). Set `fees.scheduleUrl` if the school publishes an approved fee schedule. Otherwise the site directs families to the school office to confirm the fee.
-- The uniform reference uses an existing school prize-giving photo. If a dedicated school-approved photo replaces it, update the image source, dimensions, and description in `src/app/admissions/page.tsx`.
+- The uniform item photos and captions are listed in `src/components/admissions/UniformItemPhotos.tsx`, with files under `public/images/uniform/`. The separate school prize-giving photo is set in `src/app/admissions/page.tsx`.
 
 ---
 

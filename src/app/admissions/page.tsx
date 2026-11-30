@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, MapPin, ReceiptText } from 'lucide-react';
 import { grade10Intake } from '@/data/admissions';
 import ReportingDayTimeline from '@/components/admissions/ReportingDayTimeline';
+import UniformItemPhotos from '@/components/admissions/UniformItemPhotos';
 import { schoolInfo } from '@/data/mock-school-data';
 import { buildPageMetadata } from '@/lib/site';
 
@@ -73,7 +74,7 @@ export default function AdmissionsPage() {
               href="#uniform"
               className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-primary hover:bg-blue-50"
             >
-              View uniform photo
+              View uniform guide
               <ArrowDown className="size-4 shrink-0" aria-hidden="true" />
             </a>
             <a
@@ -269,11 +270,12 @@ export default function AdmissionsPage() {
         {/* Uniform */}
         <section
           id="uniform"
+          tabIndex={-1}
           aria-labelledby="uniform-heading"
           data-reveal=""
-          className="scroll-mt-4 grid items-start gap-6 rounded-lg border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-9 md:grid-cols-[1fr_1fr] md:items-center lg:gap-12"
+          className="scroll-mt-4 rounded-lg border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-9"
         >
-          <div className="max-w-lg">
+          <div className="max-w-2xl">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               Uniform colour reference
             </p>
@@ -281,56 +283,69 @@ export default function AdmissionsPage() {
               id="uniform-heading"
               className="font-serif text-2xl font-bold text-slate-900 sm:text-3xl"
             >
-              Grade 10 uniform photo
+              Grade 10 uniform guide
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
-              This school prize-giving photo shows the blue top with the school
-              crest and the blue-and-white checked skirt. Open the full-size
-              photo to see the shade and check pattern.
+              Compare the colours and stripes on the tracksuit, socks and
+              pullovers. Select any photo to view it full size.
             </p>
-            <div className="mt-5 border-l-2 border-primary bg-blue-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
-              <p className="mb-1 font-semibold text-primary-dark">
-                Before you buy
-              </p>
-              <p>
-                Screens show colours differently. Confirm the current {year}{' '}
-                uniform list with the school office and, if available, compare
-                the fabric with a school-approved sample.
-              </p>
-            </div>
-            <Link
-              href="/explore#boarding"
-              className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
-            >
-              Boarding and uniform overview
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </Link>
           </div>
 
-          <figure className="m-0 w-full max-w-sm justify-self-center overflow-hidden rounded-md border border-slate-200 bg-slate-bg">
-            <Image
-              src={uniformPhoto}
-              alt="A student at prize giving wearing a blue top with the school crest and a blue-and-white checked skirt"
-              width={960}
-              height={1280}
-              quality={95}
-              sizes="(max-width: 430px) calc(100vw - 74px), 384px"
-              className="block h-auto w-full"
-            />
-            <figcaption className="flex items-center justify-between gap-3 border-t border-slate-200 px-3 text-sm sm:px-4">
-              <span className="text-xs text-slate-600">School prize giving</span>
-              <a
-                href={uniformPhoto}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+          <UniformItemPhotos />
+
+          <div className="mt-5 border-l-2 border-primary bg-blue-50 px-4 py-3 text-sm leading-relaxed text-slate-700">
+            <p className="mb-1 font-semibold text-primary-dark">Before you buy</p>
+            <p>
+              Screens show colours differently. Confirm the current {year}{' '}
+              uniform list with the school office and, if available, compare
+              the fabric with a school-approved sample.
+            </p>
+          </div>
+
+          <div className="mt-7 grid items-start gap-6 border-t border-slate-200 pt-6 md:grid-cols-2 md:items-center lg:gap-12">
+            <div className="max-w-lg">
+              <h3 className="font-serif text-xl font-bold text-slate-900 sm:text-2xl">
+                Grade 10 uniform photo
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+                This school prize-giving photo shows the blue top with the
+                school crest and the blue-and-white checked skirt. Open the
+                full-size photo to see the shade and check pattern.
+              </p>
+              <Link
+                href="/explore#boarding"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
               >
-                Full-size photo
-                <span className="sr-only">(opens in a new tab)</span>
-                <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
-              </a>
-            </figcaption>
-          </figure>
+                Boarding and uniform overview
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <figure className="m-0 w-full max-w-sm justify-self-center overflow-hidden rounded-md border border-slate-200 bg-slate-bg">
+              <Image
+                src={uniformPhoto}
+                alt="A student at prize giving wearing a blue top with the school crest and a blue-and-white checked skirt"
+                width={960}
+                height={1280}
+                quality={95}
+                sizes="(max-width: 430px) calc(100vw - 74px), 384px"
+                className="block h-auto w-full"
+              />
+              <figcaption className="flex items-center justify-between gap-3 border-t border-slate-200 px-3 text-sm sm:px-4">
+                <span className="text-xs text-slate-600">School prize giving</span>
+                <a
+                  href={uniformPhoto}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+                >
+                  Full-size photo
+                  <span className="sr-only">(opens in a new tab)</span>
+                  <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+                </a>
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
         {/* Questions */}

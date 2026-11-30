@@ -18,6 +18,18 @@ Place each photograph at the exact path below (keep filenames lowercase) and reb
 | `public/images/school/about-prize-1.jpg` and `about-prize-2.jpg` | Prize-giving photographs on `/about` | Portrait JPGs |
 | `public/images/principal.jpg` | Mrs. Florence Wahito Thumbi, Chief Principal, on `/` | `514 × 528 px` portrait JPG |
 
+### Uniform references (`/admissions#uniform`)
+
+The five supplied photos are displayed by `src/components/admissions/UniformItemPhotos.tsx`. Keep filenames, captions, and intrinsic dimensions in sync when replacing a photo. The school prize-giving photograph remains a separate reference.
+
+| File path | Uniform item | Supplied size |
+| --- | --- | --- |
+| `public/images/uniform/grey-tracksuit-white-stripes.jpg` | Grey tracksuit with white stripes | `457 × 427 px` |
+| `public/images/uniform/white-socks-navy-blue-stripes.jpg` | White socks with two navy blue stripes at the top | `250 × 381 px` |
+| `public/images/uniform/white-socks-royal-blue-stripes.jpg` | White socks with two royal blue stripes at the top | `397 × 295 px` |
+| `public/images/uniform/navy-pullover-white-stripes.jpg` | Navy blue pullover with two white stripes on the neck, cuffs and waist | `305 × 392 px` |
+| `public/images/uniform/navy-pullover-sky-blue-stripes.jpg` | Navy blue pullover with two sky blue stripes on the neck, cuffs and waist | `546 × 367 px` |
+
 ### Temporary pathway track images (Gemini-generated)
 
 These three images are temporary Gemini-generated artwork for the `/academics` pathway track cards. Replace them with suitable school photographs when those are available.

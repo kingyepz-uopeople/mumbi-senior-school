@@ -67,7 +67,7 @@ export default function ContactPage() {
                 Joining Grade 10?
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-blue-100/85 sm:text-base">
-                Find the reporting date, school fees, and a uniform photo in the
+                Find the reporting date, school fees, and uniform photos in the
                 Grade 10 admissions guide. Confirm the latest details with the
                 school office before travelling, shopping, or paying fees.
               </p>
@@ -84,7 +84,7 @@ export default function ContactPage() {
                 href="/admissions#uniform"
                 className="inline-flex min-h-11 items-center justify-center px-5 py-2.5 rounded-full border border-white/60 text-sm font-semibold text-white hover:bg-white/10"
               >
-                Uniform photo
+                Uniform guide
               </Link>
             </div>
           </div>
