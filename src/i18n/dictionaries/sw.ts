@@ -404,16 +404,33 @@ const sw: Dictionary = {
     step3Detail:
       'Shule iko {location}. Thibitisha muda wako wa kufika na mahali pa kujisajili kabla ya kusafiri.',
     uniformBody:
-      'Wanafunzi wa Gredi 10 huvaa shati jeupe lenye mikono mifupi na kola, lenye nembo ya Mumbi Girls Senior School, pamoja na skirti yenye mistari ya bluu na nyeupe. Tumia picha hizi unaponunua ili upate shati, beji, na muundo sahihi wa skirti.',
+      'Wanafunzi wa Gredi 10 huvaa shati jeupe lenye mikono mifupi na kola, lenye nembo ya Mumbi Girls Senior School, pamoja na skirti yenye mistari ya bluu na nyeupe. Seti pia inajumuisha suti ya michezo ya kijivu yenye mistari myeupe, soksi zilizoidhinishwa, na sweta ya navy. Tumia picha hizi unaponunua ili upate vitu sahihi.',
     uniformConfirm:
       'Thibitisha orodha kamili ya sare ya {year} na ofisi ya shule kabla ya kununua vitu vingine. Skrini zinaweza kubadilisha rangi na kivuli cha kitambaa.',
     uniformShirtCaption: 'Shati lenye nembo ya shule',
     uniformSkirtCaption: 'Skirti yenye mistari ya bluu na nyeupe',
+    uniformTracksuitCaption: 'Suti ya michezo ya kijivu — Mistari myeupe kwenye mikono/miguu',
+    uniformSocksNavyCaption: 'Soksi nyeupe — Mistari miwili ya navy blue juu',
+    uniformSocksRoyalCaption: 'Soksi nyeupe — Mistari miwili ya royal blue juu',
+    uniformPulloverWhiteCaption:
+      'Sweta ya navy blue — Mistari myeupe kwenye shingo, mikono, na kiuno',
+    uniformPulloverSkyCaption:
+      'Sweta ya navy blue — Mistari ya sky blue kwenye shingo, mikono, na kiuno',
     uniformFullSize: 'Picha kamili',
     uniformShirtAlt:
       'Shati jeupe la shule la Gredi 10 lenye mikono mifupi na nembo ya Mumbi Girls Senior School iliyoshonwa kwenye mfuko wa kushoto wa kifua',
     uniformSkirtAlt:
       'Skirti ya Gredi 10 yenye mikunjo na mistari ya bluu na nyeupe, yenye ukanda wa kiuno uliolainishwa',
+    uniformTracksuitAlt:
+      'Suti ya michezo ya kijivu yenye jaketi na suruali zinazolingana, zenye mistari miwili myeupe kwenye mikono na nje ya miguu',
+    uniformSocksNavyAlt:
+      'Soksi nyeupe za shule za urefu wa goti zenye mistari miwili ya navy blue karibu na sehemu ya juu',
+    uniformSocksRoyalAlt:
+      'Soksi nyeupe za shule za urefu wa kifundo zenye mistari miwili ya royal blue karibu na sehemu ya juu',
+    uniformPulloverWhiteAlt:
+      'Sweta ya shule ya navy blue yenye V-neck na mistari miwili myeupe kwenye shingo, mikono, na kiuno, pamoja na nembo ya shule kwenye kifua cha kushoto',
+    uniformPulloverSkyAlt:
+      'Sweta ya shule ya navy blue yenye V-neck na mistari miwili ya sky blue kwenye shingo, mikono, na kiuno, pamoja na nembo ya shule kwenye kifua cha kushoto',
   },
   explore: {
     kicker: 'Bweni na Maisha ya Ziada',

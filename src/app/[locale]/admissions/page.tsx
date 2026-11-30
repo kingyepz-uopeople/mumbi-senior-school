@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import { Suspense } from 'react';
 import { ArrowUpRight, MapPin, ReceiptText } from 'lucide-react';
 import { ArrowDown, ArrowRight, CalendarDays } from '@/components/icons';
 import { grade10Intake } from '@/data/admissions';
@@ -12,8 +13,58 @@ import { buildPageMetadata } from '@/lib/site';
 
 const placementPortalUrl = 'https://placement.education.go.ke/';
 const schoolOfficeHref = '/contact#school-office';
-const uniformShirtPhoto = '/images/school/grade-10-uniform-shirt.jpg';
-const uniformSkirtPhoto = '/images/school/grade-10-uniform-skirt.jpg';
+
+const uniformPhotos = [
+  {
+    src: '/images/school/grade-10-uniform-shirt.jpg',
+    width: 768,
+    height: 1024,
+    captionKey: 'uniformShirtCaption',
+    altKey: 'uniformShirtAlt',
+  },
+  {
+    src: '/images/school/grade-10-uniform-skirt.jpg',
+    width: 768,
+    height: 1024,
+    captionKey: 'uniformSkirtCaption',
+    altKey: 'uniformSkirtAlt',
+  },
+  {
+    src: '/images/school/uniform-grey-tracksuit.jpg',
+    width: 457,
+    height: 427,
+    captionKey: 'uniformTracksuitCaption',
+    altKey: 'uniformTracksuitAlt',
+  },
+  {
+    src: '/images/school/uniform-socks-navy.jpg',
+    width: 250,
+    height: 381,
+    captionKey: 'uniformSocksNavyCaption',
+    altKey: 'uniformSocksNavyAlt',
+  },
+  {
+    src: '/images/school/uniform-socks-royal.jpg',
+    width: 397,
+    height: 295,
+    captionKey: 'uniformSocksRoyalCaption',
+    altKey: 'uniformSocksRoyalAlt',
+  },
+  {
+    src: '/images/school/uniform-pullover-white-stripes.jpg',
+    width: 1024,
+    height: 764,
+    captionKey: 'uniformPulloverWhiteCaption',
+    altKey: 'uniformPulloverWhiteAlt',
+  },
+  {
+    src: '/images/school/uniform-pullover-sky-stripes.jpg',
+    width: 1024,
+    height: 764,
+    captionKey: 'uniformPulloverSkyCaption',
+    altKey: 'uniformPulloverSkyAlt',
+  },
+] as const;
 
 export const metadata: Metadata = buildPageMetadata({
   title: `Grade 10 Admissions ${grade10Intake.year}`,
@@ -21,7 +72,41 @@ export const metadata: Metadata = buildPageMetadata({
   path: '/admissions',
 });
 
-export default async function AdmissionsPage({
+function AdmissionsFallback() {
+  return (
+    <div className="bg-slate-bg" aria-busy="true">
+      <section
+        data-dark-surface
+        className="bg-primary-dark py-14 text-white sm:py-20 lg:py-24"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mb-3 h-3 w-28 rounded bg-white/20" />
+          <div className="h-12 w-full max-w-xl rounded bg-white/25 sm:h-14" />
+          <div className="mt-4 h-16 max-w-xl rounded bg-white/15" />
+        </div>
+      </section>
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+        <p role="status" className="text-sm font-medium text-slate-600">
+          Loading admissions…
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function AdmissionsPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  return (
+    <Suspense fallback={<AdmissionsFallback />}>
+      <AdmissionsContent params={params} />
+    </Suspense>
+  );
+}
+
+async function AdmissionsContent({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -274,9 +359,9 @@ export default async function AdmissionsPage({
           id="uniform"
           aria-labelledby="uniform-heading"
           data-reveal=""
-          className="scroll-mt-4 grid items-start gap-6 rounded-lg border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-9 md:grid-cols-[1fr_1fr] md:items-center lg:gap-12"
+          className="scroll-mt-4 rounded-lg border border-slate-200 bg-white px-5 py-6 shadow-sm sm:px-8 sm:py-9"
         >
-          <div className="max-w-lg">
+          <div className="max-w-2xl">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
               {a.uniformHeading}
             </p>
@@ -304,60 +389,38 @@ export default async function AdmissionsPage({
             </LocaleLink>
           </div>
 
-          <div className="grid w-full grid-cols-2 gap-3 justify-self-center sm:gap-4">
-            <figure className="m-0 overflow-hidden rounded-md border border-slate-200 bg-slate-bg">
-              <Image
-                src={uniformShirtPhoto}
-                alt={a.uniformShirtAlt}
-                width={768}
-                height={1024}
-                quality={95}
-                sizes="(max-width: 768px) 42vw, 220px"
-                className="block h-auto w-full"
-              />
-              <figcaption className="border-t border-slate-200 px-2 py-2 sm:px-3">
-                <span className="block text-[0.7rem] leading-snug text-slate-600 sm:text-xs">
-                  {a.uniformShirtCaption}
-                </span>
-                <a
-                  href={uniformShirtPhoto}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4 hover:text-primary-dark sm:text-sm"
-                >
-                  {a.uniformFullSize}
-                  <span className="sr-only">{dict.common.opensNewTab}</span>
-                  <ArrowUpRight strokeWidth={1.75} className="size-3.5 shrink-0" aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
-
-            <figure className="m-0 overflow-hidden rounded-md border border-slate-200 bg-slate-bg">
-              <Image
-                src={uniformSkirtPhoto}
-                alt={a.uniformSkirtAlt}
-                width={768}
-                height={1024}
-                quality={95}
-                sizes="(max-width: 768px) 42vw, 220px"
-                className="block h-auto w-full"
-              />
-              <figcaption className="border-t border-slate-200 px-2 py-2 sm:px-3">
-                <span className="block text-[0.7rem] leading-snug text-slate-600 sm:text-xs">
-                  {a.uniformSkirtCaption}
-                </span>
-                <a
-                  href={uniformSkirtPhoto}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4 hover:text-primary-dark sm:text-sm"
-                >
-                  {a.uniformFullSize}
-                  <span className="sr-only">{dict.common.opensNewTab}</span>
-                  <ArrowUpRight strokeWidth={1.75} className="size-3.5 shrink-0" aria-hidden="true" />
-                </a>
-              </figcaption>
-            </figure>
+          <div className="mt-6 grid w-full grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+            {uniformPhotos.map((photo) => (
+              <figure
+                key={photo.src}
+                className="m-0 overflow-hidden rounded-md border border-slate-200 bg-slate-bg"
+              >
+                <Image
+                  src={photo.src}
+                  alt={a[photo.altKey]}
+                  width={photo.width}
+                  height={photo.height}
+                  quality={95}
+                  sizes="(max-width: 768px) 42vw, (max-width: 1024px) 28vw, 220px"
+                  className="block aspect-[4/5] h-auto w-full object-contain bg-white"
+                />
+                <figcaption className="border-t border-slate-200 px-2 py-2 sm:px-3">
+                  <span className="block text-[0.7rem] leading-snug text-slate-600 sm:text-xs">
+                    {a[photo.captionKey]}
+                  </span>
+                  <a
+                    href={photo.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary underline underline-offset-4 hover:text-primary-dark sm:text-sm"
+                  >
+                    {a.uniformFullSize}
+                    <span className="sr-only">{dict.common.opensNewTab}</span>
+                    <ArrowUpRight strokeWidth={1.75} className="size-3.5 shrink-0" aria-hidden="true" />
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </section>
 

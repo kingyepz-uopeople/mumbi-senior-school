@@ -400,16 +400,33 @@ const en = {
     step3Detail:
       'The school is in {location}. Confirm your arrival time and where to check in before travelling.',
     uniformBody:
-      'Grade 10 learners wear a white short-sleeved collared shirt with the embroidered Mumbi Girls Senior School crest, paired with the blue-and-white checked pleated skirt. Use these photos when shopping so you buy the correct shirt, badge, and skirt pattern.',
+      'Grade 10 learners wear a white short-sleeved collared shirt with the embroidered Mumbi Girls Senior School crest, paired with the blue-and-white checked pleated skirt. The set also includes the grey tracksuit with white stripes, approved socks, and the navy pullover. Use these photos when shopping so you buy the correct items.',
     uniformConfirm:
       'Confirm the full {year} uniform list with the school office before you buy other items. Screens can change colour and fabric shade.',
     uniformShirtCaption: 'Shirt with school crest',
     uniformSkirtCaption: 'Blue-and-white checked skirt',
+    uniformTracksuitCaption: 'Grey tracksuit — White sleeve/leg stripes',
+    uniformSocksNavyCaption: 'White socks — Two navy blue top stripes',
+    uniformSocksRoyalCaption: 'White socks — Two royal blue top stripes',
+    uniformPulloverWhiteCaption:
+      'Navy blue pullover — White stripes on neck, cuffs, waist',
+    uniformPulloverSkyCaption:
+      'Navy blue pullover — Sky blue stripes on neck, cuffs, waist',
     uniformFullSize: 'Full-size photo',
     uniformShirtAlt:
       'White short-sleeved Grade 10 school shirt with the Mumbi Girls Senior School crest embroidered on the left chest pocket',
     uniformSkirtAlt:
       'Blue-and-white checked pleated Grade 10 school skirt with a flat waistband',
+    uniformTracksuitAlt:
+      'Grey athletic tracksuit jacket and matching pants with two white stripes along the sleeves and outer pant legs',
+    uniformSocksNavyAlt:
+      'White knee-high school socks with two navy blue horizontal stripes near the top cuff',
+    uniformSocksRoyalAlt:
+      'White crew-length school socks with two royal blue horizontal stripes near the top cuff',
+    uniformPulloverWhiteAlt:
+      'Navy blue V-neck school pullover with two white stripes on the neck, cuffs, and waist, and the school crest on the left chest',
+    uniformPulloverSkyAlt:
+      'Navy blue V-neck school pullover with two sky blue stripes on the neck, cuffs, and waist, and the school crest on the left chest',
   },
   explore: {
     kicker: 'Boarding & Co-Curricular Life',

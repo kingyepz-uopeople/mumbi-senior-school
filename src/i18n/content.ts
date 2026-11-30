@@ -227,11 +227,11 @@ const boardingSw: Record<string, LocalizedBoardingFields> = {
   uniform: {
     title: 'Sare Rasmi ya Shule',
     description:
-      'Wanafunzi huvaa sare rasmi ya Mumbi Girls Senior School wakati wa darasa na shughuli rasmi. Wanafunzi wa Gredi 10 huvaa shati jeupe lenye mikono mifupi na nembo ya shule iliyoshonwa. Orodha kamili hutolewa katika maelekezo ya kujiunga.',
+      'Wanafunzi huvaa sare rasmi ya Mumbi Girls Senior School wakati wa darasa na shughuli rasmi. Wanafunzi wa Gredi 10 huvaa shati jeupe lenye mikono mifupi na nembo ya shule, skirti yenye mistari, soksi zilizoidhinishwa, suti ya michezo ya kijivu, na sweta ya navy. Orodha kamili hutolewa katika maelekezo ya kujiunga.',
     highlights: [
       'Shati jeupe lenye mikono mifupi na kola, lenye nembo ya Mumbi Girls kwenye mfuko wa kifua',
-      'Skirti yenye mikunjo na mistari ya bluu na nyeupe, soksi zilizoidhinishwa, na viatu vyeusi vya ngozi vyenye kamba',
-      'Kitanda cha michezo na vitu vingine vilivyotajwa katika maelekezo ya kujiunga',
+      'Skirti yenye mikunjo na mistari ya bluu na nyeupe, soksi zenye mistari ya navy au royal blue, na viatu vyeusi vya ngozi vyenye kamba',
+      'Suti ya michezo ya kijivu yenye mistari myeupe, sweta ya navy yenye mistari, na vitu vingine vilivyotajwa katika maelekezo ya kujiunga',
     ],
   },
   welfare: {
