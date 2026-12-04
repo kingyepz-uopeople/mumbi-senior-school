@@ -579,7 +579,7 @@ export const departments: Department[] = [
   {
     id: 'mathematics',
     name: 'Mathematics',
-    hod: 'Mr. James Mwangi',
+    hod: 'Mr. Kibugi',
     description:
       'Core and elective mathematics instruction supporting STEM, Business Studies, and national examination classes.',
     subjects: ['Mathematics', 'Additional Mathematics', 'Statistics'],
@@ -588,7 +588,7 @@ export const departments: Department[] = [
   {
     id: 'sciences',
     name: 'Sciences',
-    hod: 'Dr. Susan Wanjiru',
+    hod: 'Mrs. Maina',
     description:
       'Theory and scheduled practical lessons in Physics, Chemistry, Biology, and Computer Science laboratories.',
     subjects: ['Physics', 'Chemistry', 'Biology', 'Computer Science'],
@@ -597,7 +597,7 @@ export const departments: Department[] = [
   {
     id: 'languages',
     name: 'Languages',
-    hod: 'Mrs. Janet Njoki',
+    hod: "Mr. Wang'ombe",
     description:
       'Language, composition, and set-book literature teaching in English, Kiswahili, and French.',
     subjects: ['English', 'Kiswahili', 'Literature', 'Fasihi', 'French'],
@@ -606,7 +606,7 @@ export const departments: Department[] = [
   {
     id: 'humanities',
     name: 'Humanities',
-    hod: 'Mr. Patrick Githinji',
+    hod: 'Mr. Maina P',
     description:
       'Instruction in History and Government, Geography, Religious Education, and Business Studies.',
     subjects: [
@@ -621,7 +621,7 @@ export const departments: Department[] = [
   {
     id: 'technical',
     name: 'Technical & Applied',
-    hod: 'Mrs. Esther Wambui',
+    hod: 'Mr. Kuria',
     description:
       'Practical and project-based classes in Agriculture, Home Science, Art and Design, Music, and Computer Studies.',
     subjects: [

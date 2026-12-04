@@ -1,5 +1,6 @@
 import type { Locale } from '@/i18n/config';
 import {
+  departments,
   boardingSections as boardingSectionsEn,
   clubs as clubsEn,
   dailyRoutine as dailyRoutineEn,
@@ -14,6 +15,7 @@ import type {
   BoardingSection,
   Club,
   DailyRoutineItem,
+  Department,
   GamesDepartmentMessage,
   NewsItem,
 } from '@/types';
@@ -445,4 +447,51 @@ const boardingMatronSw: Pick<BoardingMatronMessage, 'role' | 'heading' | 'messag
 export function getBoardingMatron(locale: Locale): BoardingMatronMessage {
   if (locale !== 'sw') return boardingMatronEn;
   return { ...boardingMatronEn, ...boardingMatronSw };
+}
+
+type DepartmentCopy = Pick<Department, "name" | "description" | "subjects">;
+
+const departmentsSw: Record<string, DepartmentCopy> = {
+  mathematics: {
+    name: "Hisabati",
+    description:
+      "Mafunzo ya hisabati ya msingi na ya kuchagua yanayosaidia STEM, Biashara na madarasa ya mitihani ya kitaifa.",
+    subjects: ["Hisabati", "Hisabati ya Ziada", "Takwimu"],
+  },
+  sciences: {
+    name: "Sayansi",
+    description:
+      "Masomo ya nadharia na vipindi vya vitendo vilivyoratibiwa katika maabara ya Fizikia, Kemia, Biolojia na Sayansi ya Kompyuta.",
+    subjects: ["Fizikia", "Kemia", "Biolojia", "Sayansi ya Kompyuta"],
+  },
+  languages: {
+    name: "Lugha",
+    description:
+      "Ufundishaji wa lugha, utunzi na fasihi ya vitabu teule katika Kiingereza, Kiswahili na Kifaransa.",
+    subjects: ["Kiingereza", "Kiswahili", "Literature", "Fasihi", "Kifaransa"],
+  },
+  humanities: {
+    name: "Masomo ya Kijamii",
+    description:
+      "Mafunzo ya Historia na Serikali, Jiografia, Elimu ya Dini na Biashara.",
+    subjects: ["Historia na Serikali", "Jiografia", "CRE", "IRE", "Biashara"],
+  },
+  technical: {
+    name: "Ufundi na Masomo ya Vitendo",
+    description:
+      "Madarasa ya vitendo na miradi katika Kilimo, Sayansi ya Nyumbani, Sanaa na Ubunifu, Muziki na Masomo ya Kompyuta.",
+    subjects: [
+      "Kilimo",
+      "Sayansi ya Nyumbani",
+      "Sanaa na Ubunifu",
+      "Muziki",
+      "Masomo ya Kompyuta",
+    ],
+  },
+};
+
+/** Departments with locale-specific name, description and subjects (HOD names unchanged). */
+export function getDepartments(locale: Locale): Department[] {
+  if (locale !== "sw") return departments;
+  return departments.map((d) => ({ ...d, ...(departmentsSw[d.id] ?? {}) }));
 }
