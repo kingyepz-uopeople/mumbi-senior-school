@@ -10,6 +10,7 @@ import DirectionsLink from '@/components/shared/DirectionsLink';
 import LocaleLink from '@/i18n/LocaleLink';
 import { fill, getLocaleDictionary } from '@/i18n/server';
 import { buildPageMetadata } from '@/lib/site';
+import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 
 const placementPortalUrl = 'https://placement.education.go.ke/';
 const schoolOfficeHref = '/contact#school-office';
@@ -381,7 +382,7 @@ async function AdmissionsContent({
               <p>{fill(a.uniformConfirm, { year })}</p>
             </div>
             <LocaleLink
-              href="/explore#boarding"
+              href={STUDENT_LIFE_ROUTES.boarding}
               className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
             >
               {a.boardingUniform}
