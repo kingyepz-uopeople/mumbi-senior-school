@@ -28,7 +28,7 @@ interface WelcomeLetterProps {
   action: { href: string; label: string };
 }
 
-function WelcomeLetter({
+export function WelcomeLetter({
   id,
   seed,
   kicker,
@@ -144,24 +144,6 @@ export default function LeadershipMessages() {
             className: 'object-center',
           }}
           action={{ href: '/about/leadership', label: h.principalAction }}
-        />
-        <div className="border-t border-slate-200" aria-hidden="true" />
-        <WelcomeLetter
-          id="dean-welcome-heading"
-          seed="about-dean-welcome"
-          kicker={h.deanKicker}
-          title={h.deanTitle}
-          paragraphs={getWelcomeParagraphs(locale, 'dean')}
-          name="Mr. Kiruri"
-          role={fill(h.deanRole, { name: schoolInfo.name })}
-          photo={{
-            src: '/images/school/dean-of-studies.jpg',
-            alt: 'Mr. Kiruri, Dean of Studies, holding a trophy beside the school KCSE target banner',
-            width: 900,
-            height: 1600,
-            className: 'object-[center_18%]',
-          }}
-          action={{ href: '/academics', label: h.deanAction }}
         />
       </div>
     </section>

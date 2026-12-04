@@ -12,7 +12,7 @@ export const navigation: NavItem[] = [
     href: '/about',
     children: [
       { label: 'School History', href: SCHOOL_ROUTES.history },
-      { label: 'Messages from our leadership', href: SCHOOL_ROUTES.leadershipMessages },
+      { label: "Messages from our Chief Principal's Desk", href: SCHOOL_ROUTES.leadershipMessages },
       { label: 'Motto, Mission & Vision', href: SCHOOL_ROUTES.mission },
       { label: 'School Anthem', href: SCHOOL_ROUTES.anthem },
       { label: 'Principals, BOM & Council', href: SCHOOL_ROUTES.leadership },
@@ -22,8 +22,8 @@ export const navigation: NavItem[] = [
     label: 'Academics',
     href: '/academics',
     children: [
-      { label: 'CBC Senior School Pathways', href: '/academics#pathways' },
       { label: 'Academic Departments', href: '/academics#departments' },
+      { label: 'CBC Senior School Pathways', href: '/academics#pathways' },
       { label: '2026 KCSE Target & Dean of Studies', href: '/academics#kcse-target' },
       { label: 'KCSE Results by Year', href: '/academics#kcse-results' },
       { label: 'KCSE Roll of Honour', href: '/academics#wall-of-fame' },
