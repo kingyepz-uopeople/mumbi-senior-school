@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import KcseResults from '@/components/academics/KcseResults';
 import KcseTarget from '@/components/academics/KcseTarget';
 import DeanMessage from '@/components/academics/DeanMessage';
@@ -121,9 +120,9 @@ export default async function AcademicsPage({
       >
         <SectionStemBackdrop variant="stem" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-7">
-              <div data-reveal="" className="max-w-2xl mb-8">
+          <div>
+            <div>
+              <div data-reveal="" className="max-w-3xl mb-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
                   {dict.academics.pathwaysKicker}
                 </p>
@@ -143,19 +142,6 @@ export default async function AcademicsPage({
                 <PathwaysTabs idPrefix="academics-pathway" />
               </div>
             </div>
-
-            <figure data-reveal="" className="m-0 lg:col-span-5">
-              <div className="relative w-full aspect-16/9 overflow-hidden bg-slate-100 border border-slate-300">
-                <Image
-                  src="/images/school/academics-study.jpg"
-                  alt="Students studying together at classroom tables"
-                  width={1599}
-                  height={899}
-                  sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 40vw, 500px"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </figure>
           </div>
         </div>
       </section>
