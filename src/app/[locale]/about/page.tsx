@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import CoreValuesReveal from '@/components/about/CoreValuesReveal';
+import LeadershipMessages from '@/components/about/LeadershipMessages';
 import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
 import PageHero from '@/components/shared/PageHero';
 import RegistryLogo from '@/components/shared/RegistryLogo';
@@ -297,6 +298,8 @@ export default async function AboutPage({
           </div>
         </div>
       </section>
+
+      <LeadershipMessages />
 
       {/* 3. Campus */}
       <section

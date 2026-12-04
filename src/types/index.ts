@@ -140,6 +140,16 @@ export interface DownloadItem {
   fileUrl: string;
 }
 
+export interface Tender {
+  id: string;
+  title: string;
+  reference: string;
+  /** Closing date in DD/MM/YYYY. */
+  closingDate: string;
+  fileUrl: string;
+  fileSize?: string;
+}
+
 export interface GalleryImage {
   id: number;
   src: string;

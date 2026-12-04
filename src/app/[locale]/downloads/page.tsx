@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import DownloadsBrowser from '@/components/downloads/DownloadsBrowser';
+import TendersSection from '@/components/downloads/TendersSection';
 import LocaleLink from '@/i18n/LocaleLink';
 import { getLocaleDictionary } from '@/i18n/server';
 import { buildPageMetadata } from '@/lib/site';
@@ -7,7 +8,7 @@ import { buildPageMetadata } from '@/lib/site';
 export const metadata: Metadata = buildPageMetadata({
   title: 'Downloads & Circulars',
   description:
-    'Term circulars, Grade 10 joining instructions, the fee structure, examination timetables, newsletters, and departmental holiday assignments from Mumbi Girls Senior School.',
+    'Term circulars, Grade 10 joining instructions, the fee structure, examination timetables, newsletters, departmental holiday assignments, and tenders from Mumbi Girls Senior School.',
   path: '/downloads',
 });
 
@@ -53,6 +54,8 @@ export default async function DownloadsPage({
           </p>
         </div>
       </section>
+
+      <TendersSection />
     </div>
   );
 }
