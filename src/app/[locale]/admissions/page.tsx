@@ -53,7 +53,7 @@ const uniformPhotos = [
   {
     src: '/images/school/uniform-pullover-white-stripes.jpg',
     width: 1024,
-    height: 764,
+    height: 765,
     captionKey: 'uniformPulloverWhiteCaption',
     altKey: 'uniformPulloverWhiteAlt',
   },
