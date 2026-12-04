@@ -4,7 +4,6 @@ import CoreValuesReveal from '@/components/about/CoreValuesReveal';
 import LeadershipMessages from '@/components/about/LeadershipMessages';
 import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
 import PageHero from '@/components/shared/PageHero';
-import RegistryLogo from '@/components/shared/RegistryLogo';
 import SectionStemBackdrop from '@/components/shared/SectionStemBackdrop';
 import {
   ABOUT_KCSE_MEAN_SCALE,
@@ -161,14 +160,14 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* 2. History & School Registry */}
+      {/* 2. History */}
       <section
         id="history"
         aria-labelledby="about-history-heading"
         className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
       >
         <SectionStemBackdrop variant="history" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div data-reveal="" className="lg:col-span-7 max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
               {a.historyKicker}
@@ -195,107 +194,25 @@ export default async function AboutPage({
             </div>
           </div>
 
-          {/* Registry Sidebar */}
-          <aside
+          <figure
             data-reveal=""
             data-reveal-delay="1"
-            aria-label={a.officialRegistration}
-            className="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-12"
+            className="m-0 lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-12"
           >
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 pb-3 border-b border-slate-300">
-              {a.officialRegistration}
-            </p>
-            <dl className="divide-y divide-slate-200 text-sm">
-              <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{a.officialName}</dt>
-                <dd className="font-serif font-bold text-base text-slate-900 mt-0.5">
-                  {schoolInfo.name}
-                </dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{a.foundationStone}</dt>
-                <dd className="font-medium text-slate-900 mt-0.5">
-                  {schoolInfo.foundedOn}
-                </dd>
-                <dd className="text-slate-700 mt-1 text-xs leading-relaxed">
-                  {a.laidBy} {schoolInfo.founder}
-                </dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{a.category}</dt>
-                <dd className="font-medium text-slate-900 mt-0.5">
-                  {dict.school.category}
-                </dd>
-              </div>
-              <div className="py-3.5 flex items-center justify-between gap-4 tabular-nums">
-                <div>
-                  <dt className="text-xs text-slate-600">{dict.footer.knecCode}</dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">
-                    {schoolInfo.knecCode}
-                  </dd>
-                </div>
-                <RegistryLogo agency="knec" size="card" surface="light" />
-              </div>
-              <div className="py-3.5 flex flex-wrap items-center justify-between gap-4 tabular-nums">
-                <div>
-                  <dt className="text-xs text-slate-600">{dict.footer.moeReg}</dt>
-                  <dd className="font-semibold text-slate-900 mt-0.5">
-                    {schoolInfo.moeReg}
-                  </dd>
-                </div>
-                <RegistryLogo agency="moe" size="card" surface="light" />
-              </div>
-              <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{a.physicalLocation}</dt>
-                <dd className="text-slate-800 mt-0.5">
-                  {schoolInfo.physicalLocation}
-                </dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{a.postalAddress}</dt>
-                <dd className="text-slate-800 mt-0.5">
-                  {schoolInfo.postalAddress}
-                </dd>
-              </div>
-              <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{a.officeHours}</dt>
-                <dd className="text-slate-800 mt-0.5">
-                  {dict.officeHours.full}
-                </dd>
-              </div>
-            </dl>
-          </aside>
-
-          <div className="lg:col-span-12 grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8">
-            <figure data-reveal="" className="m-0">
-              <div className="relative w-full aspect-3/4 overflow-hidden bg-slate-100 border border-slate-300">
-                <Image
-                  src="/images/school/foundation-plaque.jpg"
-                  alt="Foundation stone plaque laid by Hon. Dr. J. G. Kiano on 9 November 1968"
-                  width={960}
-                  height={1280}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 600px"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <figcaption className="mt-2 text-xs text-slate-600">
-                {a.foundationCaption}
-              </figcaption>
-            </figure>
-
-            <figure data-reveal="" data-reveal-delay="1" className="m-0">
-              <div className="relative w-full aspect-3/4 overflow-hidden bg-slate-100 border border-slate-300">
-                <Image
-                  src="/images/school/about-prize-2.jpg"
-                  alt="Student accepting a trophy during prize giving"
-                  width={1200}
-                  height={1600}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 600px"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </figure>
-          </div>
+            <div className="relative w-full aspect-4/3 overflow-hidden bg-slate-100 border border-slate-300">
+              <Image
+                src="/images/school/foundation-plaque.jpg"
+                alt="Foundation stone plaque laid by Hon. Dr. J. G. Kiano on 9 November 1968"
+                width={1024}
+                height={768}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-xs text-slate-600">
+              {a.foundationCaption}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
