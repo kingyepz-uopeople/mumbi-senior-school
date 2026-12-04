@@ -244,7 +244,7 @@ const en = {
     glanceAcres: 'Campus',
     glanceAcresValue: 'Approx. 12 acres',
     glanceEnrolment: 'Student population',
-    glanceEnrolmentValue: '1,000+',
+    glanceEnrolmentValue: '1,200+',
     glanceEnrolmentDetail: 'Girls across Grade 10, Form Three and Form Four',
     glanceCategory: 'School category',
     glanceCategoryValue: 'C2 Extra-County',
@@ -273,11 +273,11 @@ const en = {
     statusPathways:
       'Mumbi Gee offers the three senior-school pathways: STEM, Social Sciences, and Arts & Sports Science.',
     statusPopulation:
-      'The school has a population of over 1,000 girls across its senior classes, including Grade 10, Form Three and Form Four. Form Four candidates have recently completed their KCSE examinations.',
+      'The school has a population of {population} girls across its senior classes, including Grade 10, Form Three and Form Four. Form Four candidates have recently completed their KCSE examinations.',
     performanceKicker: 'National Examinations',
     performanceHeading: 'Academic performance',
     performanceBody:
-      'Mumbi Girls has continued to register notable performance in national examinations. It recorded a mean score of 7.1 in the 2023 KCSE, improving to 7.5 in 2024, before recording 7.2 in the 2025 KCSE. The school is projecting improved performance this year, with a target mean score of 8.5 and above.',
+      'Mumbi Girls has continued to register notable performance in national examinations. It recorded a mean score of {mean2023} in the 2023 KCSE, {mean2024} in 2024, and {mean2025} in the 2025 KCSE. The school is projecting improved performance this year, with a target mean score of {target}.',
     performanceYear: 'Year',
     performanceMean: 'Mean score',
     performanceNote: 'Note',

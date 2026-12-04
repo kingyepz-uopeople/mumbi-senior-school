@@ -247,7 +247,7 @@ const sw: Dictionary = {
     glanceAcres: 'Eneo la shule',
     glanceAcresValue: 'Takriban ekari 12',
     glanceEnrolment: 'Idadi ya wanafunzi',
-    glanceEnrolmentValue: '1,000+',
+    glanceEnrolmentValue: '1,200+',
     glanceEnrolmentDetail: 'Wasichana katika Gredi 10, Form Three na Form Four',
     glanceCategory: 'Aina ya shule',
     glanceCategoryValue: 'C2 Extra-County',
@@ -267,7 +267,7 @@ const sw: Dictionary = {
     campusKicker: 'Eneo la Shule',
     campusHeading: 'Eneo letu la shule',
     campusBody:
-      'Shule inakaa kwenye ardhi ya takriban ekari 12, yenye madarasa, mabweni, maabara, uwanja wa michezo, majumba ya mikutano na shamba la shule.',
+      'Shule iko kwenye eneo la takriban ekari 12, lenye madarasa, mabweni, maabara, uwanja wa michezo, kumbi na shamba la shule.',
     statusKicker: 'Hadhi na Njia',
     statusHeading: 'Hadhi ya Extra-County na njia za Shule ya Upili',
     statusExtraCounty:
@@ -276,23 +276,23 @@ const sw: Dictionary = {
     statusPathways:
       'Mumbi Gee inatoa njia tatu za shule ya upili: STEM, Sayansi za Jamii, na Sanaa na Sayansi ya Michezo.',
     statusPopulation:
-      'Shule ina idadi ya zaidi ya wasichana 1,000 katika madarasa yake ya upili, ikiwa ni pamoja na Gredi 10, Form Three na Form Four. Wagombea wa Form Four wamemaliza hivi karibuni mitihani yao ya KCSE.',
+      'Shule ina idadi ya wasichana {population} katika madarasa yake ya upili, ikiwa ni pamoja na Gredi 10, Form Three na Form Four. Wanafunzi wa Form Four wamemaliza hivi karibuni mitihani yao ya KCSE.',
     performanceKicker: 'Mitihani ya Kitaifa',
     performanceHeading: 'Matokeo ya kielimu',
     performanceBody:
-      'Mumbi Girls imeendelea kurekodi matokeo mashuhuri katika mitihani ya kitaifa. Ilipata wastani wa 7.1 katika KCSE ya 2023, ikaboresha hadi 7.5 mwaka 2024, kisha 7.2 katika KCSE ya 2025. Shule inatarajia matokeo bora mwaka huu, kwa lengo la wastani wa 8.5 na zaidi.',
+      'Mumbi Girls imeendelea kurekodi matokeo mashuhuri katika mitihani ya kitaifa. Ilipata wastani wa {mean2023} katika KCSE ya 2023, {mean2024} mwaka 2024, na {mean2025} katika KCSE ya 2025. Shule inatarajia matokeo bora mwaka huu, kwa lengo la wastani wa {target}.',
     performanceYear: 'Mwaka',
     performanceMean: 'Wastani',
     performanceNote: 'Maelezo',
     performanceResult: 'Matokeo',
     performanceTarget: 'Lengo',
     performanceCaption:
-      'Wastani wa shule kama ulivyorekodiwa katika mitihani ya KCSE ya 2023–2025. Kiasi cha 2026 ni lengo la utendaji wa shule, si matokeo yaliyochapishwa. Wastani unaonyeshwa katika kipimo cha pointi 12.',
+      'Wastani wa shule kama ulivyorekodiwa katika mitihani ya KCSE ya 2023–2025. Wastani wa 2026 ni lengo la utendaji wa shule, si matokeo yaliyochapishwa. Wastani unaonyeshwa katika kipimo cha pointi 12.',
     performanceViewResults: 'Tazama matokeo ya kina ya KCSE',
     lifeKicker: 'Maisha ya Wanafunzi',
     lifeHeading: 'Zaidi ya darasa',
     lifeBody:
-      'Zaidi ya masomo, wanafunzi wanashiriki katika michezo, athletics, muziki, drama, uanamitindo, midahalo, skauti, shughuli za uongozi na matukio mengine ya shule, yakisaidia kukuza vipaji na kuwaandaa kwa maisha baada ya darasa.',
+      'Zaidi ya masomo, wanafunzi wanashiriki katika michezo, riala, muziki, drama, uanamitindo, midahalo, skauti, shughuli za uongozi na matukio mengine ya shule, ili kukuza vipaji na kuwaandaa kwa maisha baada ya darasa.',
     alumniKicker: 'Wahitimu Wetu',
     alumniHeading: 'Wanafunzi wa zamani, urithi unaoendelea',
     alumniFields:

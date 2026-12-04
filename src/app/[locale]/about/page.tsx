@@ -44,6 +44,11 @@ export default async function AboutPage({
 }) {
   const { dict } = await getLocaleDictionary(params);
   const a = dict.about;
+  const kcseMeanByYear = Object.fromEntries(
+    aboutKcseMeans.map((row) => [row.year, row.meanLabel]),
+  );
+  const kcseTargetMean =
+    aboutKcseMeans.find((row) => row.kind === 'target')?.meanLabel ?? '';
 
   const glanceItems = [
     {
@@ -56,7 +61,7 @@ export default async function AboutPage({
     },
     {
       label: a.glanceEnrolment,
-      value: a.glanceEnrolmentValue,
+      value: aboutProfile.population,
       detail: a.glanceEnrolmentDetail,
     },
     {
@@ -348,7 +353,11 @@ export default async function AboutPage({
                 })}
               </p>
               <p>{a.statusPathways}</p>
-              <p>{a.statusPopulation}</p>
+              <p>
+                {fill(a.statusPopulation, {
+                  population: aboutProfile.population,
+                })}
+              </p>
             </div>
           </div>
         </div>
@@ -375,7 +384,12 @@ export default async function AboutPage({
             </BlurRevealHeading>
             <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
             <p className="text-slate-700 text-base leading-relaxed">
-              {a.performanceBody}
+              {fill(a.performanceBody, {
+                mean2023: kcseMeanByYear[2023] ?? '',
+                mean2024: kcseMeanByYear[2024] ?? '',
+                mean2025: kcseMeanByYear[2025] ?? '',
+                target: kcseTargetMean,
+              })}
             </p>
           </div>
 

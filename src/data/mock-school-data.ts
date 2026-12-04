@@ -22,7 +22,13 @@ import {
   CBCPathway,
 } from '@/types';
 import { MOE_2027_CALENDAR } from '@/data/academic-calendar';
-import { formatCPlusShare, kcse2024, kcse2025 } from '@/data/kcse';
+import {
+  formatCPlusShare,
+  kcse2024,
+  kcse2025,
+  kcse2026Target,
+  kcseReports,
+} from '@/data/kcse';
 
 // ── School Profile ──────────────────────────────────────────
 const campusTownship = "Murang'a Township";
@@ -115,14 +121,35 @@ export const schoolInfo: SchoolInfo = {
   domain: 'mumbiseniorschool.sc.ke',
 };
 
-// ── About page profile (Ian’s Dec 2026 school write-up) ─────
+// ── About page profile ──────────────────────────────────────
 // Proper names, years and figures only. Narrative copy lives in the dictionaries.
+// KCSE means and the current-year target are read from src/data/kcse.ts.
+const ABOUT_KCSE_RESULT_YEARS = [2023, 2024, 2025] as const;
+
+function formatAboutKcseMean(points: number): string {
+  return points.toFixed(2);
+}
+
 export const aboutKcseMeans = [
-  { year: 2023, meanLabel: '7.1', barValue: 7.1, kind: 'result' },
-  { year: 2024, meanLabel: '7.5', barValue: 7.5, kind: 'result' },
-  { year: 2025, meanLabel: '7.2', barValue: 7.2, kind: 'result' },
-  { year: 2026, meanLabel: '8.5+', barValue: 8.5, kind: 'target' },
-] as const;
+  ...ABOUT_KCSE_RESULT_YEARS.map((year) => {
+    const report = kcseReports.find((entry) => entry.year === year);
+    if (!report) {
+      throw new Error(`Missing KCSE report for ${year}`);
+    }
+    return {
+      year,
+      meanLabel: formatAboutKcseMean(report.meanPoints),
+      barValue: report.meanPoints,
+      kind: 'result' as const,
+    };
+  }),
+  {
+    year: kcse2026Target.year,
+    meanLabel: kcse2026Target.schoolMean,
+    barValue: Number.parseFloat(kcse2026Target.schoolMean),
+    kind: 'target' as const,
+  },
+];
 
 /** KCSE school-mean scale used to size the About page performance bars. */
 export const ABOUT_KCSE_MEAN_SCALE = 12;
@@ -131,7 +158,7 @@ export const aboutProfile = {
   popularName: 'Mumbi Gee',
   established: schoolInfo.founded,
   campusAcres: 12,
-  population: '1,000+',
+  population: '1,200+',
   extraCountyYear: 2015,
   pathwayCount: 3,
   kiharuC2Peers: ['Weithaga Boys', 'Kianderi Girls', 'Kirogo Boys'] as const,
