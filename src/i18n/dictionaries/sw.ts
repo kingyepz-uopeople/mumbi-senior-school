@@ -475,6 +475,7 @@ const sw: Dictionary = {
     meets: 'Hukutana:',
     messageFrom: 'Ujumbe kutoka kwa {role}',
     patronMessageLabel: 'Ujumbe kutoka kwa Mlinzi',
+    patronMessagesHeading: 'Ujumbe kutoka kwa Walinzi wetu',
     videoComingSoon: 'Video ya shughuli inakuja hivi karibuni.',
     boardingWelfare: 'Bweni na ustawi',
     sectionsAria: 'Sehemu za maisha ya wanafunzi',

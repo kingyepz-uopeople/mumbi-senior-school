@@ -183,6 +183,8 @@ const faithSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Ushirika wa katikati ya wiki; ibada ya Jumapili 8:00 asubuhi hadi 11:30 asubuhi',
     description:
       'Ibada ya Kikristo ya madhehebu mbalimbali, somo la Biblia, mazoezi ya kwaya, na ushirika wa wenza.',
+    // Add Swahili paragraphs here once Mr. Kihato supplies the English message:
+    // patronMessage: ['aya ya kwanza', 'aya ya pili'],
   },
   ca: {
     name: 'Catholic Association (CA)',
@@ -191,6 +193,8 @@ const faithSw: Record<string, LocalizedClubFields> = {
       'Sala za katikati ya wiki kulingana na ratiba yao; Misa ya Jumapili 7:30 asubuhi hadi 10:30 asubuhi',
     description:
       'Ushirika wa wanafunzi Wakatoliki wenye sala ya kila wiki, maandalizi ya liturujia, na shughuli za huduma.',
+    // Add Swahili paragraphs here once Mrs. Maina supplies the English message:
+    // patronMessage: ['aya ya kwanza', 'aya ya pili'],
   },
   muslim: {
     name: 'Muslim Student Association',
