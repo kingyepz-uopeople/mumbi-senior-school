@@ -1,10 +1,10 @@
 # School Photographs Guide (`public/images`)
 
-All imagery is served locally and displayed with `next/image`. Campus and gallery photographs are in `public/images/school/`. The homepage uses the supplied portrait of Mrs. Florence Wahito Thumbi at `public/images/principal.jpg`, with a neutral fallback if the file is missing.
+All imagery is served locally and displayed with `next/image`. Campus and gallery photographs are in `public/images/school/`. The About page uses the supplied portrait of Mrs. Florence Wahito Thumbi at `public/images/principal.png`, with a neutral fallback if the file is missing.
 
 ## How to add or replace photographs
 
-Place each photograph at the exact path below (keep filenames lowercase) and rebuild or redeploy the site. The pages detect the campus and principal photo slots automatically; the gallery and feature images reference their paths in the source. If the principal portrait changes size or proportions, update its dimensions and frame ratio in `src/components/home/PrincipalWelcome.tsx`.
+Place each photograph at the exact path below (keep filenames lowercase) and rebuild or redeploy the site. The pages detect the campus and principal photo slots automatically; the gallery and feature images reference their paths in the source. If the principal portrait changes size or proportions, update its dimensions and frame ratio in `src/components/about/LeadershipMessages.tsx`.
 
 ### Core school photographs
 
@@ -16,7 +16,7 @@ Place each photograph at the exact path below (keep filenames lowercase) and reb
 | `public/images/school/dean-of-studies.jpg` | Mr. Kiruri, Dean of Studies, beside the KCSE target on `/academics#kcse-target` | `900 × 1600 px` portrait JPG |
 | `public/images/school/boarding-1.jpg` and `boarding-2.jpg` | Boarding corridor and wash area on `/student-life/boarding` | `1600 × 900 px` landscape JPGs |
 | `public/images/school/about-prize-1.jpg` and `about-prize-2.jpg` | Prize-giving photographs on `/about` | Portrait JPGs |
-| `public/images/principal.jpg` | Mrs. Florence Wahito Thumbi, Chief Principal, on `/` | `514 × 528 px` portrait JPG |
+| `public/images/principal.png` | Mrs. Florence Wahito Thumbi, Chief Principal, on `/about#leadership-messages` | portrait PNG |
 
 ### Temporary pathway track images (Gemini-generated)
 

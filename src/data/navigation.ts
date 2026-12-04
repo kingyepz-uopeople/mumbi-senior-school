@@ -11,6 +11,7 @@ export const navigation: NavItem[] = [
     href: '/about',
     children: [
       { label: 'School History', href: '/about#history' },
+      { label: 'Messages from our leadership', href: '/about#leadership-messages' },
       { label: 'Motto, Mission & Vision', href: '/about#mission' },
       { label: 'School Anthem', href: '/about#anthems' },
       { label: 'Principals, BOM & Council', href: '/about#leadership' },

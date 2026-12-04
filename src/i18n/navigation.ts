@@ -20,6 +20,10 @@ export function getNavigation(dict: Dictionary): NavItem[] {
       href: '/about',
       children: [
         { label: dict.nav.aboutHistory, href: '/about#history' },
+        {
+          label: dict.nav.aboutLeadershipMessages,
+          href: '/about#leadership-messages',
+        },
         { label: dict.nav.aboutMission, href: '/about#mission' },
         { label: dict.nav.aboutAnthems, href: '/about#anthems' },
         { label: dict.nav.aboutLeadership, href: '/about#leadership' },

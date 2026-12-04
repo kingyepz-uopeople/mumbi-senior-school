@@ -41,13 +41,13 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
    - Homepage hero with the school crest, motto, provenance (`Murang'a Township · Est. 1968`), school particulars, and a campus photo background (`public/images/school/hero-assembly.jpg`).
    - A hero shortcut to the For parents index, with links to Grade 10 reporting, the uniform guide, fees, resources, KCSE results, and school contacts.
    - Key school figures (Established 1968, 1,200+ students, 2025 KCSE mean of 7.1926 (C+), 3 CBC Senior School pathways).
-   - Chief Principal's welcome message and portrait of Mrs. Florence Wahito Thumbi (`public/images/principal.jpg`).
    - Motto, Mission, Vision, and the school’s 12 Core Values, with a link to their full descriptions.
    - 3-tab CBC Senior School Pathways overview (Grades 10–12).
    - Filterable KCSE Roll of Honour table.
    - School office notices, circulars, and downloads register.
 3. **About Us (`/about`):**
    - Historical background and transition to Mumbi Girls Senior School.
+   - Welcome messages from the Chief Principal, Mrs. Florence Wahito Thumbi, and the Dean of Studies, Mr. Kiruri (`/about#leadership-messages`).
    - All 12 Core Values with their existing descriptions in editorial rows, serif names, blue icons, and hairline separators. Staggered scroll reveals use only opacity/transform via `ScrollRevealObserver`, with a static reduced-motion fallback.
    - Dual School Anthems card (English *School Anthem* & Kiswahili *Wimbo wa Shule*).
    - Roll of Principals timeline (1968 to Present).
@@ -71,6 +71,7 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
 6. **Downloads & Resources Hub (`/downloads`):**
    - Client-side search and instant filter pills by Category, Target Class/Level, and Subject.
    - One-click file downloads with file size, upload date (`DD/MM/YYYY`), and uploader department.
+   - Tenders section (`/downloads#tenders`). Add official notices to `tenders` in `src/data/mock-school-data.ts`; the page shows that there are no open tenders when the list is empty.
 7. **Photo & Media Gallery (`/gallery`):**
    - Filterable campus and event albums with an interactive lightbox viewer.
 8. **Contact & Inquiries (`/contact`):**

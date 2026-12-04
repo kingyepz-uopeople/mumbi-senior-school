@@ -101,20 +101,36 @@ function WelcomeLetter({
   );
 }
 
-export default function WelcomeMessages() {
+export default function LeadershipMessages() {
   const { locale, dict } = useLocale();
+  const a = dict.about;
   const h = dict.home;
 
   return (
     <section
-      aria-label={h.welcomeAria}
-      className="relative bg-slate-bg py-16 sm:py-24"
+      id="leadership-messages"
+      aria-labelledby="about-leadership-messages-heading"
+      className="relative scroll-mt-28 border-b border-slate-200 bg-white py-16 sm:py-24"
     >
       <SectionStemBackdrop variant="welcome" />
       <div className="relative mx-auto max-w-7xl space-y-16 px-4 sm:space-y-20 sm:px-6">
+        <div data-reveal="" className="max-w-3xl">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+            {a.leadershipMessagesKicker}
+          </p>
+          <BlurRevealHeading
+            id="about-leadership-messages-heading"
+            seed="about-leadership-messages"
+            className="font-serif text-2xl font-bold text-slate-900 sm:text-3xl"
+          >
+            {a.leadershipMessagesHeading}
+          </BlurRevealHeading>
+          <div className="mt-4 h-0.5 w-10 bg-accent" aria-hidden="true" />
+        </div>
+
         <WelcomeLetter
           id="principal-welcome-heading"
-          seed="home-principal-welcome"
+          seed="about-principal-welcome"
           kicker={h.principalKicker}
           title={fill(h.principalTitle, { name: schoolInfo.name })}
           paragraphs={getWelcomeParagraphs(locale, 'principal')}
@@ -127,12 +143,12 @@ export default function WelcomeMessages() {
             height: 1052,
             className: 'object-center',
           }}
-          action={{ href: '/about', label: h.principalAction }}
+          action={{ href: '/about#leadership', label: h.principalAction }}
         />
         <div className="border-t border-slate-200" aria-hidden="true" />
         <WelcomeLetter
           id="dean-welcome-heading"
-          seed="home-dean-welcome"
+          seed="about-dean-welcome"
           kicker={h.deanKicker}
           title={h.deanTitle}
           paragraphs={getWelcomeParagraphs(locale, 'dean')}

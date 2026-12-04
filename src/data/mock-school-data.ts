@@ -18,6 +18,7 @@ import {
   DailyRoutineItem,
   BoardingSection,
   DownloadItem,
+  Tender,
   GalleryAlbum,
   CBCPathway,
 } from '@/types';
@@ -1086,6 +1087,23 @@ export const downloads: DownloadItem[] = [
     fileUrl: '#',
   },
 ];
+
+// ── Tenders ─────────────────────────────────────────────────
+// Add an open tender by appending an object to this list. It appears on
+// /downloads#tenders (English) and /sw/downloads#tenders (Kiswahili).
+// Leave the array empty when there are no open tenders; the page shows
+// "There are no open tenders at present." Do not invent documents.
+//
+// Example entry (replace every field with the official notice):
+// {
+//   id: 'tender-yyyy-01',
+//   title: 'Official title as issued by the school',
+//   reference: 'Official reference number',
+//   closingDate: 'DD/MM/YYYY',
+//   fileUrl: '/downloads/tenders/official-filename.pdf',
+//   fileSize: '1.2 MB',
+// }
+export const tenders: Tender[] = [];
 
 // ── Gallery Albums ──────────────────────────────────────────
 // Supplied school photographs live under `public/images/school/`.
