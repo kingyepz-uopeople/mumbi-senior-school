@@ -99,7 +99,7 @@ export default function FoundationalPillars() {
             </ol>
 
             <LocaleLink
-              href="/about#core-values"
+              href="/about/mission#core-values"
               className="mt-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 hover:text-primary-dark hover:underline"
             >
               {dict.home.readCoreValues}

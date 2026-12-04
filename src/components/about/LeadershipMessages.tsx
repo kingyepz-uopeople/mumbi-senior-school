@@ -143,7 +143,7 @@ export default function LeadershipMessages() {
             height: 1052,
             className: 'object-center',
           }}
-          action={{ href: '/about#leadership', label: h.principalAction }}
+          action={{ href: '/about/leadership', label: h.principalAction }}
         />
         <div className="border-t border-slate-200" aria-hidden="true" />
         <WelcomeLetter

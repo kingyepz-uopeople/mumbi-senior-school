@@ -1,5 +1,6 @@
 import type { Dictionary } from '@/i18n/dictionaries/en';
 import type { NavItem } from '@/types';
+import { SCHOOL_ROUTES } from '@/data/school-routes';
 import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 
 export function navItemIsActive(pathname: string, item: NavItem): boolean {
@@ -19,14 +20,14 @@ export function getNavigation(dict: Dictionary): NavItem[] {
       label: dict.nav.about,
       href: '/about',
       children: [
-        { label: dict.nav.aboutHistory, href: '/about#history' },
+        { label: dict.nav.aboutHistory, href: SCHOOL_ROUTES.history },
         {
           label: dict.nav.aboutLeadershipMessages,
-          href: '/about#leadership-messages',
+          href: SCHOOL_ROUTES.leadershipMessages,
         },
-        { label: dict.nav.aboutMission, href: '/about#mission' },
-        { label: dict.nav.aboutAnthems, href: '/about#anthems' },
-        { label: dict.nav.aboutLeadership, href: '/about#leadership' },
+        { label: dict.nav.aboutMission, href: SCHOOL_ROUTES.mission },
+        { label: dict.nav.aboutAnthems, href: SCHOOL_ROUTES.anthem },
+        { label: dict.nav.aboutLeadership, href: SCHOOL_ROUTES.leadership },
       ],
     },
     {

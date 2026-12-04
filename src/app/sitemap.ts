@@ -9,6 +9,11 @@ const LATEST_CONTENT_DATE = new Date('2026-11-26T00:00:00.000Z');
 const staticPaths = [
   '',
   '/about',
+  '/about/history',
+  '/about/leadership-messages',
+  '/about/mission',
+  '/about/anthem',
+  '/about/leadership',
   '/academics',
   '/admissions',
   '/student-life',

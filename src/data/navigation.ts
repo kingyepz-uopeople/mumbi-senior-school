@@ -2,6 +2,7 @@
 // Navigation Configuration
 // ============================================================
 import { NavItem } from '@/types';
+import { SCHOOL_ROUTES } from '@/data/school-routes';
 import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 
 export const navigation: NavItem[] = [
@@ -10,11 +11,11 @@ export const navigation: NavItem[] = [
     label: 'School',
     href: '/about',
     children: [
-      { label: 'School History', href: '/about#history' },
-      { label: 'Messages from our leadership', href: '/about#leadership-messages' },
-      { label: 'Motto, Mission & Vision', href: '/about#mission' },
-      { label: 'School Anthem', href: '/about#anthems' },
-      { label: 'Principals, BOM & Council', href: '/about#leadership' },
+      { label: 'School History', href: SCHOOL_ROUTES.history },
+      { label: 'Messages from our leadership', href: SCHOOL_ROUTES.leadershipMessages },
+      { label: 'Motto, Mission & Vision', href: SCHOOL_ROUTES.mission },
+      { label: 'School Anthem', href: SCHOOL_ROUTES.anthem },
+      { label: 'Principals, BOM & Council', href: SCHOOL_ROUTES.leadership },
     ],
   },
   {
