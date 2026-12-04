@@ -507,6 +507,8 @@ const sw: Dictionary = {
     eveningTimes: 'Jioni katika mabweni',
   },
   studentLifePage: {
+    moreKicker: 'Zaidi kutoka Maisha ya Wanafunzi',
+    overviewLink: 'Muhtasari wa Maisha ya Wanafunzi',
     kicker: 'Bweni na Maisha ya Ziada',
     title: 'Maisha ya Wanafunzi katika Mumbi Girls',
     subtitle:

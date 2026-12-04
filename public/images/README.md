@@ -14,7 +14,7 @@ Place each photograph at the exact path below (keep filenames lowercase) and reb
 | `public/images/school/gallery-campus-gate.jpg` | Main gate on `/contact` and in the School Serenity Environ album | `1600 × 900 px` landscape JPG |
 | `public/images/school/academics-study.jpg` | Feature image on `/academics` | `1599 × 899 px` landscape JPG |
 | `public/images/school/dean-of-studies.jpg` | Mr. Kiruri, Dean of Studies, beside the KCSE target on `/academics#kcse-target` | `900 × 1600 px` portrait JPG |
-| `public/images/school/boarding-1.jpg` and `boarding-2.jpg` | Boarding corridor and wash area on `/explore#boarding` | `1600 × 900 px` landscape JPGs |
+| `public/images/school/boarding-1.jpg` and `boarding-2.jpg` | Boarding corridor and wash area on `/student-life/boarding` | `1600 × 900 px` landscape JPGs |
 | `public/images/school/about-prize-1.jpg` and `about-prize-2.jpg` | Prize-giving photographs on `/about` | Portrait JPGs |
 | `public/images/principal.jpg` | Mrs. Florence Wahito Thumbi, Chief Principal, on `/` | `514 × 528 px` portrait JPG |
 

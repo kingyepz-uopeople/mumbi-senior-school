@@ -2,6 +2,7 @@
 // Navigation Configuration
 // ============================================================
 import { NavItem } from '@/types';
+import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 
 export const navigation: NavItem[] = [
   { label: 'Home', href: '/' },
@@ -31,11 +32,11 @@ export const navigation: NavItem[] = [
     label: 'Student Life',
     href: '/student-life',
     children: [
-      { label: 'Clubs & Movements', href: '/explore#clubs' },
-      { label: 'Sports & Games', href: '/explore#sports' },
-      { label: 'Daily Routine', href: '/explore#routine' },
-      { label: 'Chaplaincy & Faith', href: '/explore#faith' },
-      { label: 'Boarding & Uniform', href: '/explore#boarding' },
+      { label: 'Clubs & Movements', href: STUDENT_LIFE_ROUTES.clubs },
+      { label: 'Sports & Games', href: STUDENT_LIFE_ROUTES.sports },
+      { label: 'Daily Routine', href: STUDENT_LIFE_ROUTES.routine },
+      { label: 'Chaplaincy & Faith', href: STUDENT_LIFE_ROUTES.faith },
+      { label: 'Boarding & Uniform', href: STUDENT_LIFE_ROUTES.boarding },
     ],
   },
   { label: 'Downloads', href: '/downloads' },

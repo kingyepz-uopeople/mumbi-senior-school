@@ -503,6 +503,8 @@ const en = {
     eveningTimes: 'Evening in the dormitories',
   },
   studentLifePage: {
+    moreKicker: 'More from Student Life',
+    overviewLink: 'Student Life overview',
     kicker: 'Boarding & Co-Curricular Life',
     title: 'Student Life at Mumbi Girls',
     subtitle:

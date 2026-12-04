@@ -7,6 +7,7 @@ import SectionStemBackdrop from '@/components/shared/SectionStemBackdrop';
 import LocaleLink from '@/i18n/LocaleLink';
 import { getLocaleDictionary } from '@/i18n/server';
 import { buildPageMetadata } from '@/lib/site';
+import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 
 export async function generateMetadata({
   params,
@@ -38,31 +39,31 @@ export default async function StudentLifeLandingPage({
       n: '01',
       title: dict.nav.clubs,
       detail: e.clubsIntro,
-      href: '/explore#clubs',
+      href: STUDENT_LIFE_ROUTES.clubs,
     },
     {
       n: '02',
       title: dict.nav.sports,
       detail: e.sportsIntro,
-      href: '/explore#sports',
+      href: STUDENT_LIFE_ROUTES.sports,
     },
     {
       n: '03',
       title: dict.nav.routine,
       detail: e.routineIntro,
-      href: '/explore#routine',
+      href: STUDENT_LIFE_ROUTES.routine,
     },
     {
       n: '04',
       title: dict.nav.faith,
       detail: e.faithIntro,
-      href: '/explore#faith',
+      href: STUDENT_LIFE_ROUTES.faith,
     },
     {
       n: '05',
       title: dict.nav.boarding,
       detail: e.boardingIntro,
-      href: '/explore#boarding',
+      href: STUDENT_LIFE_ROUTES.boarding,
     },
   ] as const;
 
