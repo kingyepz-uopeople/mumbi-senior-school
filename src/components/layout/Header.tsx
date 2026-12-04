@@ -22,9 +22,11 @@ function useBarePathname() {
 function DesktopDropdown({
   item,
   isActive,
+  alignEnd = false,
 }: {
   item: NavItem;
   isActive: boolean;
+  alignEnd?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -93,13 +95,15 @@ function DesktopDropdown({
   };
 
   if (!item.children?.length) {
+    if (!item.href) return null;
+
     return (
       <LocaleLink
         href={item.href}
         aria-current={isActive ? 'page' : undefined}
-        className={`relative px-3 py-2 rounded-full text-sm font-medium transition-colors text-white ${
+        className={`relative whitespace-nowrap px-2.5 py-2 rounded-full text-sm font-medium transition-colors text-white xl:px-3 ${
           isActive
-            ? 'after:content-[""] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-white'
+            ? 'after:content-[""] after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-white xl:after:left-3 xl:after:right-3'
             : 'text-white/90 hover:text-white hover:bg-primary-dark/60'
         }`}
       >
@@ -108,31 +112,33 @@ function DesktopDropdown({
     );
   }
 
-  return (
-    <div
-      ref={containerRef}
-      className="relative flex items-center"
-      onMouseEnter={openMenu}
-      onMouseLeave={scheduleClose}
-      onBlur={handleBlur}
-    >
-      <div
-        className={`relative inline-flex items-center rounded-full transition-colors ${
-          isActive
-            ? 'after:content-[""] after:absolute after:left-3 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-white'
-            : 'hover:bg-primary-dark/60'
-        }`}
-      >
-        <LocaleLink
-          href={item.href}
-          aria-current={isActive ? 'page' : undefined}
-          onClick={() => setOpen(false)}
-          className={`pl-3 pr-1 py-2 rounded-full text-sm font-medium transition-colors ${
-            isActive ? 'text-white' : 'text-white/90 hover:text-white'
+  const menuPanel = open ? (
+        <div
+          id={menuId}
+          data-light-surface
+          className={`absolute top-full z-50 w-60 pt-1.5 ${
+            alignEnd ? 'right-0' : 'left-0'
           }`}
         >
-          {item.label}
-        </LocaleLink>
+          <ul className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-300 border-t-2 border-t-primary bg-white py-1.5 shadow-lg">
+            {item.children.map((child) => (
+              <li key={child.href ?? child.label}>
+                {child.href ? (
+                <LocaleLink
+                  href={child.href}
+                  onClick={() => setOpen(false)}
+                  className="block px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-primary focus-visible:outline-primary focus-visible:-outline-offset-2"
+                >
+                  {child.label}
+                </LocaleLink>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+  ) : null;
+
+  const chevronButton = (
         <button
           ref={toggleRef}
           type="button"
@@ -163,29 +169,73 @@ function DesktopDropdown({
             aria-hidden="true"
           />
         </button>
-      </div>
+  );
 
-      {open && (
-        <div
-          id={menuId}
-          data-light-surface
-          className="absolute top-full left-0 pt-1.5 w-60 z-50"
+  return (
+    <div
+      ref={containerRef}
+      className="relative flex items-center"
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
+      onBlur={handleBlur}
+    >
+      {item.href ? (
+      <div
+        className={`relative inline-flex items-center rounded-full transition-colors ${
+          isActive
+            ? 'after:content-[""] after:absolute after:left-2.5 after:right-2 after:bottom-0.5 after:h-0.5 after:bg-white xl:after:left-3 xl:after:right-2.5'
+            : 'hover:bg-primary-dark/60'
+        }`}
+      >
+        <LocaleLink
+          href={item.href}
+          aria-current={isActive ? 'page' : undefined}
+          onClick={() => setOpen(false)}
+          className={`whitespace-nowrap rounded-full py-2 pr-1 pl-2.5 text-sm font-medium transition-colors xl:pl-3 ${
+            isActive ? 'text-white' : 'text-white/90 hover:text-white'
+          }`}
         >
-          <ul className="bg-white rounded-xl overflow-hidden shadow-lg border border-slate-300 border-t-2 border-t-primary py-1.5 divide-y divide-slate-100">
-            {item.children.map((child) => (
-              <li key={child.href}>
-                <LocaleLink
-                  href={child.href}
-                  onClick={() => setOpen(false)}
-                  className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-primary focus-visible:outline-primary focus-visible:-outline-offset-2 transition-colors"
-                >
-                  {child.label}
-                </LocaleLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+          {item.label}
+        </LocaleLink>
+        {chevronButton}
+      </div>
+      ) : (
+      <button
+        ref={toggleRef}
+        type="button"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls={menuId}
+        onClick={() => setOpen((prev) => !prev)}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            setOpen(true);
+            requestAnimationFrame(() => {
+              const firstLink =
+                containerRef.current?.querySelector<HTMLAnchorElement>(
+                  `#${CSS.escape(menuId)} a`
+                );
+              firstLink?.focus();
+            });
+          }
+        }}
+        className={`relative inline-flex items-center gap-0.5 whitespace-nowrap rounded-full py-2 pr-2 pl-2.5 text-sm font-medium transition-colors xl:pl-3 ${
+          isActive
+            ? 'text-white after:absolute after:right-2 after:bottom-0.5 after:left-2.5 after:h-0.5 after:bg-white after:content-[""] xl:after:left-3'
+            : 'text-white/90 hover:bg-primary-dark/60 hover:text-white'
+        }`}
+      >
+        <span>{item.label}</span>
+        <ChevronDown
+          className={`h-3.5 w-3.5 transition-transform duration-150 ${
+            open ? 'rotate-180' : ''
+          }`}
+          aria-hidden="true"
+        />
+      </button>
       )}
+      {menuPanel}
     </div>
   );
 }
@@ -327,7 +377,7 @@ function MobileNavDrawer({
           {navigation.map((item) => {
             const isActive = navItemIsActive(pathname, item);
             const isExpanded = expandedItems.has(item.label);
-            const sectionId = `mobile-sub-${item.href.replace(/\W+/g, '')}`;
+            const sectionId = `mobile-sub-${(item.href ?? item.label).replace(/\W+/g, '')}`;
 
             if (item.children?.length) {
               return (
@@ -337,6 +387,7 @@ function MobileNavDrawer({
                       isActive ? 'bg-primary text-white' : ''
                     }`}
                   >
+                    {item.href ? (
                     <LocaleLink
                       href={item.href}
                       aria-current={isActive ? 'page' : undefined}
@@ -349,6 +400,21 @@ function MobileNavDrawer({
                     >
                       {item.label}
                     </LocaleLink>
+                    ) : (
+                    <button
+                      type="button"
+                      aria-expanded={isExpanded}
+                      aria-controls={sectionId}
+                      onClick={() => toggleExpand(item.label)}
+                      className={`flex min-h-11 min-w-0 flex-1 items-center px-3.5 py-2.5 text-left text-sm font-medium transition-colors ${
+                        isActive
+                          ? 'font-semibold text-white'
+                          : 'text-slate-800 hover:text-primary'
+                      }`}
+                    >
+                      {item.label}
+                    </button>
+                    )}
                     <button
                       type="button"
                       aria-expanded={isExpanded}
@@ -375,7 +441,8 @@ function MobileNavDrawer({
                       id={sectionId}
                       className="mt-1 mb-2 ml-3 space-y-0.5 border-l border-slate-300 pl-3"
                     >
-                      {item.children.map((child) => (
+                      {item.children.map((child) =>
+                        child.href ? (
                         <li key={child.href}>
                           <LocaleLink
                             href={child.href}
@@ -385,12 +452,15 @@ function MobileNavDrawer({
                             {child.label}
                           </LocaleLink>
                         </li>
-                      ))}
+                        ) : null
+                      )}
                     </ul>
                   )}
                 </div>
               );
             }
+
+            if (!item.href) return null;
 
             return (
               <div key={item.label} className="py-1">
@@ -468,7 +538,7 @@ export default function Header() {
       {/* Safe-area padding keeps the crest clear of the status bar in standalone mode */}
       <div className="bg-primary pt-[env(safe-area-inset-top)]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex h-16 items-center justify-between gap-3">
+          <div className="flex h-16 items-center justify-between gap-3 overflow-x-clip">
             <LocaleLink
               href="/"
               onClick={() => {
@@ -476,7 +546,7 @@ export default function Header() {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
-              className="flex min-w-0 items-center gap-3 rounded-xs py-1"
+              className="flex min-w-0 max-w-[min(100%,18rem)] items-center gap-3 rounded-xs py-1 xl:max-w-none"
             >
               <Image
                 src="/images/mumbi-logo.png"
@@ -502,13 +572,14 @@ export default function Header() {
             <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
               <nav
                 aria-label={dict.a11y.primaryNav}
-                className="hidden items-center gap-0.5 lg:flex"
+                className="hidden flex-nowrap items-center gap-0.5 lg:flex"
               >
-                {navigation.map((item) => (
+                {navigation.map((item, index) => (
                   <DesktopDropdown
-                    key={item.href}
+                    key={item.href ?? item.label}
                     item={item}
                     isActive={navItemIsActive(pathname, item)}
+                    alignEnd={index === navigation.length - 1}
                   />
                 ))}
               </nav>

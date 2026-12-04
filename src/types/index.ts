@@ -4,7 +4,8 @@
 
 export interface NavItem {
   label: string;
-  href: string;
+  /** Omit on a grouping item such as More, which has children but no page of its own. */
+  href?: string;
   children?: NavItem[];
 }
 

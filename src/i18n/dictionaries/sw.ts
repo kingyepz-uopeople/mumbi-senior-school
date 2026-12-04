@@ -40,7 +40,8 @@ const sw: Dictionary = {
   },
   nav: {
     home: 'Nyumbani',
-    about: 'Kuhusu',
+    about: 'Shule',
+    more: 'Zaidi',
     aboutHistory: 'Historia ya Shule',
     aboutMission: 'Kauli Mbiu, Dhamira na Maono',
     aboutAnthems: 'Wimbo wa Shule',
