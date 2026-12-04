@@ -171,7 +171,7 @@ function DesktopDropdown({
           data-light-surface
           className="absolute top-full left-0 pt-1.5 w-60 z-50"
         >
-          <ul className="bg-white rounded-sm shadow-lg border border-slate-300 border-t-2 border-t-primary py-1.5 divide-y divide-slate-100">
+          <ul className="bg-white rounded-xl overflow-hidden shadow-lg border border-slate-300 border-t-2 border-t-primary py-1.5 divide-y divide-slate-100">
             {item.children.map((child) => (
               <li key={child.href}>
                 <LocaleLink

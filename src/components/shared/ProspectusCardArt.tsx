@@ -23,7 +23,7 @@ export type ProspectusArtKey =
   | 'handball'
   | 'badminton'
   | 'christian-union'
-  | 'young-christian-students'
+  | 'catholic-association'
   | 'sda-fellowship'
   | 'muslim-association'
   | 'dining-hall'
@@ -326,7 +326,7 @@ const ART: Record<ProspectusArtKey, ReactNode> = {
       </g>
     </>
   ),
-  'young-christian-students': (
+  'catholic-association': (
     <>
       <g {...PRIMARY_STROKE}>
         <path d="M55 25h50m-45 0v12l-11 36a13 13 0 0 0 13 17h36a13 13 0 0 0 13-17l-11-36V25" />

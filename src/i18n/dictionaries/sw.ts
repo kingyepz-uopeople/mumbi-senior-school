@@ -406,7 +406,7 @@ const sw: Dictionary = {
     step3Detail:
       'Shule iko {location}. Thibitisha muda wako wa kufika na mahali pa kujisajili kabla ya kusafiri.',
     uniformBody:
-      'Wanafunzi wa Gredi 10 huvaa shati jeupe lenye mikono mifupi na kola, lenye nembo ya Mumbi Girls Senior School, pamoja na skirti yenye mistari ya bluu na nyeupe. Seti pia inajumuisha suti ya michezo ya kijivu yenye mistari myeupe, soksi zilizoidhinishwa, na sweta ya navy. Tumia picha hizi unaponunua ili upate vitu sahihi.',
+      'Wanafunzi wa Gredi 10 huvaa shati jeupe lenye mikono mifupi na kola, lenye nembo ya Mumbi Girls Senior School, pamoja na skirti yenye mistari ya bluu na nyeupe. Seti pia inajumuisha suti ya michezo ya kijivu yenye mistari myeupe, soksi zilizoidhinishwa, na sweta ya navy blue yenye mistari myeupe kwenye shingo, mikono, na kiuno. Tumia picha hizi unaponunua ili upate vitu sahihi.',
     uniformConfirm:
       'Thibitisha orodha kamili ya sare ya {year} na ofisi ya shule kabla ya kununua vitu vingine. Skrini zinaweza kubadilisha rangi na kivuli cha kitambaa.',
     uniformShirtCaption: 'Shati lenye nembo ya shule',
@@ -498,6 +498,13 @@ const sw: Dictionary = {
     boardingPhoto3Caption: 'Basi la shule',
     boardingPhoto3Alt:
       'Basi la shule la rangi ya njano la Mumbi Girls High School limeland katika kampasi',
+    viewPhotos: 'Tazama picha',
+    viewPhotosHint: 'Picha za eneo la bweni hufunguka kwenye kitazamaji.',
+    photoViewerLabel: 'Picha za eneo la bweni',
+    photoCounter: 'Picha {current} kati ya {total}',
+    openSection: 'Soma zaidi',
+    mealTimes: 'Nyakati za chakula',
+    eveningTimes: 'Jioni katika mabweni',
   },
   studentLifePage: {
     kicker: 'Bweni na Maisha ya Ziada',

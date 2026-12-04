@@ -3,12 +3,14 @@ import {
   boardingSections as boardingSectionsEn,
   clubs as clubsEn,
   dailyRoutine as dailyRoutineEn,
+  boardingMatron as boardingMatronEn,
   faithGroups as faithGroupsEn,
   headOfGames as headOfGamesEn,
   newsItems as newsItemsEn,
   sports as sportsEn,
 } from '@/data/mock-school-data';
 import type {
+  BoardingMatronMessage,
   BoardingSection,
   Club,
   DailyRoutineItem,
@@ -22,7 +24,8 @@ type LocalizedClubFields = {
   category: string;
   meetingDay: string;
   mediaNote?: string;
-  patronMessage?: string[];
+  patron?: string;
+  patronMessage?: string[] | null;
 };
 
 type LocalizedBoardingFields = Pick<
@@ -177,23 +180,25 @@ const faithSw: Record<string, LocalizedClubFields> = {
   cu: {
     name: 'Christian Union (CU)',
     category: 'Imani',
-    meetingDay: 'Jumapili 09:00 na Jumatano 17:00',
+    meetingDay: 'Ushirika wa katikati ya wiki; ibada ya Jumapili 8:00 asubuhi hadi 11:30 asubuhi',
     description:
       'Ibada ya Kikristo ya madhehebu mbalimbali, somo la Biblia, mazoezi ya kwaya, na ushirika wa wenza.',
   },
-  ycs: {
-    name: 'Young Christian Students (YCS)',
+  ca: {
+    name: 'Catholic Association (CA)',
     category: 'Imani',
-    meetingDay: 'Jumapili 09:00 na Alhamisi 17:00',
+    meetingDay:
+      'Sala za katikati ya wiki kulingana na ratiba yao; Misa ya Jumapili 7:30 asubuhi hadi 10:30 asubuhi',
     description:
       'Ushirika wa wanafunzi Wakatoliki wenye sala ya kila wiki, maandalizi ya liturujia, na shughuli za huduma.',
   },
   muslim: {
     name: 'Muslim Student Association',
     category: 'Imani',
-    meetingDay: 'Ijumaa 13:00',
+    patron: 'Hakuna mlinzi kwa sasa',
+    meetingDay: 'Hufuata ratiba ya Msikiti wa Mji',
     description:
-      'Uzingatiaji wa sala uliopangwa, somo la Quran, na ushirika kwa wanafunzi Waislamu.',
+      'Wanafunzi Waislamu hufuata ratiba ya Msikiti wa Mji, ikiwemo ratiba ya iftar, jambo linaloruhusiwa na shule.',
   },
 };
 
@@ -296,6 +301,7 @@ function localizeClub(
     videoSrc: base.videoSrc,
     imageSrc: base.imageSrc,
     gallerySrcs: base.gallerySrcs,
+    patron: localized.patron ?? base.patron,
     patronMessage: localized.patronMessage ?? base.patronMessage,
   };
 }
@@ -420,4 +426,19 @@ export function getNewsItem(
   slug: string
 ): NewsItem | undefined {
   return getNewsItems(locale).find((item) => item.slug === slug);
+}
+
+const boardingMatronSw: Pick<BoardingMatronMessage, 'role' | 'heading' | 'message'> = {
+  role: 'Matron wa Bweni',
+  heading: 'Karibu kwenye bweni',
+  message: [
+    'Wazazi wapendwa na wanafunzi wapya wa bweni, karibuni Mumbi Girls Senior School. Kuondoka nyumbani ni hatua kubwa, na tunataka kila msichana ajisikie salama, ametulia, na anajaliwa hapa.',
+    'Mabweni yetu yanasimamiwa, na unaweza kila wakati kuleta wasiwasi wako, mkubwa au mdogo, kwa timu ya bweni. Tunamwomba kila mwanafunzi wa bweni kuweka eneo lake nadhifu, kufuata ratiba, na kuwajali marafiki zake.',
+    'Wazazi, asanteni kwa kutuamini kuwatunza binti zenu. Tunatazamia kukutana nanyi.',
+  ],
+};
+
+export function getBoardingMatron(locale: Locale): BoardingMatronMessage {
+  if (locale !== 'sw') return boardingMatronEn;
+  return { ...boardingMatronEn, ...boardingMatronSw };
 }
