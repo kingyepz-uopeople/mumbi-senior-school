@@ -115,6 +115,31 @@ export const schoolInfo: SchoolInfo = {
   domain: 'mumbiseniorschool.sc.ke',
 };
 
+// ── About page profile (Ian’s Dec 2026 school write-up) ─────
+// Proper names, years and figures only. Narrative copy lives in the dictionaries.
+export const aboutKcseMeans = [
+  { year: 2023, meanLabel: '7.1', barValue: 7.1, kind: 'result' },
+  { year: 2024, meanLabel: '7.5', barValue: 7.5, kind: 'result' },
+  { year: 2025, meanLabel: '7.2', barValue: 7.2, kind: 'result' },
+  { year: 2026, meanLabel: '8.5+', barValue: 8.5, kind: 'target' },
+] as const;
+
+/** KCSE school-mean scale used to size the About page performance bars. */
+export const ABOUT_KCSE_MEAN_SCALE = 12;
+
+export const aboutProfile = {
+  popularName: 'Mumbi Gee',
+  established: schoolInfo.founded,
+  campusAcres: 12,
+  population: '1,000+',
+  extraCountyYear: 2015,
+  pathwayCount: 3,
+  kiharuC2Peers: ['Weithaga Boys', 'Kianderi Girls', 'Kirogo Boys'] as const,
+  namesake: 'Jane Mumbi Kiano',
+  namesakeRelation: 'Dr. Julius Gikonyo Kiano',
+  alumniHighlight: 'Hon. Millicent Omanga',
+} as const;
+
 // ── Quick Facts ─────────────────────────────────────────────
 export const quickStats: QuickStat[] = [
   {

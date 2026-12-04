@@ -4,9 +4,11 @@ import CoreValuesReveal from '@/components/about/CoreValuesReveal';
 import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
 import PageHero from '@/components/shared/PageHero';
 import RegistryLogo from '@/components/shared/RegistryLogo';
-import ScrollHighlightText from '@/components/shared/ScrollHighlightText';
 import SectionStemBackdrop from '@/components/shared/SectionStemBackdrop';
 import {
+  ABOUT_KCSE_MEAN_SCALE,
+  aboutKcseMeans,
+  aboutProfile,
   bomChairpersons,
   governanceRoles,
   principals,
@@ -14,6 +16,7 @@ import {
   schoolInfo,
 } from '@/data/mock-school-data';
 import { fill } from '@/i18n/fill';
+import LocaleLink from '@/i18n/LocaleLink';
 import { getLocaleDictionary } from '@/i18n/server';
 import { buildPageMetadata } from '@/lib/site';
 
@@ -27,7 +30,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: dict.about.title,
-    description: `Discover the history, values, anthems, and leadership of ${schoolInfo.name}, located in ${schoolInfo.physicalLocation}.`,
+    description: `${schoolInfo.name}, popularly known as ${aboutProfile.popularName}, is a public C2 (Extra-County) girls' boarding school in Township Ward, Kiharu Constituency, near Murang'a Town, with a history dating back to ${schoolInfo.founded}.`,
     path: `/${locale}/about`,
   });
 }
@@ -40,18 +43,41 @@ export default async function AboutPage({
   params: Promise<{ locale: string }>;
 }) {
   const { dict } = await getLocaleDictionary(params);
+  const a = dict.about;
+
+  const glanceItems = [
+    {
+      label: a.glanceEstablished,
+      value: String(aboutProfile.established),
+    },
+    {
+      label: a.glanceAcres,
+      value: a.glanceAcresValue,
+    },
+    {
+      label: a.glanceEnrolment,
+      value: a.glanceEnrolmentValue,
+      detail: a.glanceEnrolmentDetail,
+    },
+    {
+      label: a.glanceCategory,
+      value: a.glanceCategoryValue,
+      detail: a.glanceCategoryDetail,
+    },
+    {
+      label: a.glancePathways,
+      value: a.glancePathwaysValue,
+      detail: a.glancePathwaysDetail,
+    },
+  ];
 
   return (
     <div className="bg-slate-bg">
       <PageHero
         variant="about"
-        kicker={dict.about.kicker}
+        kicker={a.kicker}
         title={schoolInfo.name}
-        subtitle={fill(dict.about.subtitle, {
-          category: dict.school.category,
-          location: schoolInfo.physicalLocation,
-          foundedOn: schoolInfo.foundedOn,
-        })}
+        subtitle={a.subtitle}
         meta={[
           `${dict.school.foundedLabel} ${schoolInfo.founded}`,
           `${dict.footer.knecCode} ${schoolInfo.knecCode}`,
@@ -60,48 +86,106 @@ export default async function AboutPage({
         ]}
       />
 
-      {/* 1. History & School Registry */}
+      {/* 1. Legacy lede and facts strip */}
+      <section
+        id="legacy"
+        aria-labelledby="about-legacy-heading"
+        className="relative scroll-mt-28 bg-white border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="history" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+          <div data-reveal="" className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.legacyKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-legacy-heading"
+              seed="about-legacy"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.legacyHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <p className="text-slate-700 text-base sm:text-lg leading-relaxed">
+              {fill(a.legacyLede, {
+                year: schoolInfo.founded,
+                motto: dict.school.motto,
+              })}
+            </p>
+          </div>
+
+          <div
+            data-reveal=""
+            data-reveal-delay="1"
+            className="mt-12 sm:mt-14"
+          >
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 mb-4">
+              {a.glanceKicker}
+            </p>
+            <dl
+              aria-label={a.glanceAria}
+              className="grid grid-cols-2 lg:grid-cols-5 border-y border-slate-200"
+            >
+              {glanceItems.map((item, index) => (
+                <div
+                  key={item.label}
+                  className={`py-6 sm:py-7 pr-4 ${
+                    index % 2 === 1 ? 'pl-5 sm:pl-6 border-l border-slate-200' : 'sm:pr-6'
+                  } ${
+                    index >= 2 ? 'border-t border-slate-200 lg:border-t-0' : ''
+                  } ${
+                    index >= 2 ? 'lg:pl-6 lg:border-l lg:border-slate-200' : ''
+                  }`}
+                >
+                  <dd className="font-serif text-2xl sm:text-3xl font-bold text-primary tracking-tight tabular-nums leading-tight">
+                    {item.value}
+                  </dd>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.1em] text-slate-800 mt-1.5">
+                    {item.label}
+                  </dt>
+                  {item.detail ? (
+                    <p className="text-xs text-slate-600 mt-1 leading-snug">
+                      {item.detail}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. History & School Registry */}
       <section
         id="history"
         aria-labelledby="about-history-heading"
-        className="relative scroll-mt-28 py-16 sm:py-20 bg-white border-b border-slate-200"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
       >
         <SectionStemBackdrop variant="history" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div data-reveal="" className="lg:col-span-7 max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
-              {dict.about.historyKicker}
+              {a.historyKicker}
             </p>
             <BlurRevealHeading
               id="about-history-heading"
               seed="about-history"
               className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
             >
-              {fill(dict.about.historyHeading, { year: schoolInfo.founded })}
+              {a.historyHeading}
             </BlurRevealHeading>
             <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
 
             <div className="space-y-4 text-slate-700 text-base leading-relaxed">
-              <ScrollHighlightText
-                seed="about-history-intro"
-                segments={[
-                  dict.about.historyIntroLead,
-                  { text: dict.about.historyIntroDate, strong: true },
-                  dict.about.historyIntroBy,
-                  { text: schoolInfo.founder, strong: true },
-                  dict.about.historyIntroTail,
-                  { text: 'Mumbi', em: true },
-                  dict.about.historyIntroMumbiNote,
-                ]}
-              />
               <p>
-                {fill(dict.about.historySupport, {
-                  category: dict.school.category,
-                  knec: schoolInfo.knecCode,
-                  moe: schoolInfo.moeReg,
+                {fill(a.historyOrigin, {
+                  year: schoolInfo.founded,
+                  date: a.historyOriginDate,
+                  founder: schoolInfo.founder,
                 })}
               </p>
-              <p>{dict.about.historyCbc}</p>
+              <p>{a.historyNamesake}</p>
+              <p>{a.historyPublic}</p>
             </div>
           </div>
 
@@ -109,30 +193,30 @@ export default async function AboutPage({
           <aside
             data-reveal=""
             data-reveal-delay="1"
-            aria-label="Official school registration particulars"
+            aria-label={a.officialRegistration}
             className="lg:col-span-5 lg:border-l lg:border-slate-200 lg:pl-12"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600 pb-3 border-b border-slate-300">
-              {dict.about.officialRegistration}
+              {a.officialRegistration}
             </p>
             <dl className="divide-y divide-slate-200 text-sm">
               <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{dict.about.officialName}</dt>
+                <dt className="text-xs text-slate-600">{a.officialName}</dt>
                 <dd className="font-serif font-bold text-base text-slate-900 mt-0.5">
                   {schoolInfo.name}
                 </dd>
               </div>
               <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{dict.about.foundationStone}</dt>
+                <dt className="text-xs text-slate-600">{a.foundationStone}</dt>
                 <dd className="font-medium text-slate-900 mt-0.5">
                   {schoolInfo.foundedOn}
                 </dd>
                 <dd className="text-slate-700 mt-1 text-xs leading-relaxed">
-                  {dict.about.laidBy} {schoolInfo.founder}
+                  {a.laidBy} {schoolInfo.founder}
                 </dd>
               </div>
               <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{dict.about.category}</dt>
+                <dt className="text-xs text-slate-600">{a.category}</dt>
                 <dd className="font-medium text-slate-900 mt-0.5">
                   {dict.school.category}
                 </dd>
@@ -156,19 +240,19 @@ export default async function AboutPage({
                 <RegistryLogo agency="moe" size="card" surface="light" />
               </div>
               <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{dict.about.physicalLocation}</dt>
+                <dt className="text-xs text-slate-600">{a.physicalLocation}</dt>
                 <dd className="text-slate-800 mt-0.5">
                   {schoolInfo.physicalLocation}
                 </dd>
               </div>
               <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{dict.about.postalAddress}</dt>
+                <dt className="text-xs text-slate-600">{a.postalAddress}</dt>
                 <dd className="text-slate-800 mt-0.5">
                   {schoolInfo.postalAddress}
                 </dd>
               </div>
               <div className="py-3.5">
-                <dt className="text-xs text-slate-600">{dict.about.officeHours}</dt>
+                <dt className="text-xs text-slate-600">{a.officeHours}</dt>
                 <dd className="text-slate-800 mt-0.5">
                   {dict.officeHours.full}
                 </dd>
@@ -189,7 +273,7 @@ export default async function AboutPage({
                 />
               </div>
               <figcaption className="mt-2 text-xs text-slate-600">
-                {dict.about.foundationCaption}
+                {a.foundationCaption}
               </figcaption>
             </figure>
 
@@ -209,7 +293,269 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* 2. Motto, Mission, Vision & Core Values */}
+      {/* 3. Campus */}
+      <section
+        id="campus"
+        aria-labelledby="about-campus-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-white border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="laboratory" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div data-reveal="" className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.campusKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-campus-heading"
+              seed="about-campus"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.campusHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <p className="text-slate-700 text-base leading-relaxed">
+              {a.campusBody}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Status and pathways */}
+      <section
+        id="status"
+        aria-labelledby="about-status-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="stem" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div data-reveal="" className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.statusKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-status-heading"
+              seed="about-status"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.statusHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <div className="space-y-4 text-slate-700 text-base leading-relaxed">
+              <p>
+                {fill(a.statusExtraCounty, {
+                  year: aboutProfile.extraCountyYear,
+                  peers: a.statusPeers,
+                })}
+              </p>
+              <p>{a.statusPathways}</p>
+              <p>{a.statusPopulation}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Academic performance */}
+      <section
+        id="academic-performance"
+        aria-labelledby="about-performance-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-white border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="honours" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div data-reveal="" className="max-w-3xl mb-10">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.performanceKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-performance-heading"
+              seed="about-performance"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.performanceHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <p className="text-slate-700 text-base leading-relaxed">
+              {a.performanceBody}
+            </p>
+          </div>
+
+          <div
+            data-reveal=""
+            className="max-w-3xl bg-white border border-slate-200 border-t-2 border-t-primary overflow-hidden"
+          >
+            <table className="w-full text-left border-collapse tabular-nums">
+              <caption className="sr-only">{a.performanceCaption}</caption>
+              <thead>
+                <tr className="bg-primary-dark text-white text-xs uppercase tracking-[0.08em]">
+                  <th scope="col" className="py-3 px-4 sm:px-5 font-semibold">
+                    {a.performanceYear}
+                  </th>
+                  <th scope="col" className="py-3 px-4 sm:px-5 font-semibold text-right">
+                    {a.performanceMean}
+                  </th>
+                  <th scope="col" className="py-3 px-4 sm:px-5 font-semibold">
+                    {a.performanceNote}
+                  </th>
+                  <th scope="col" className="py-3 px-4 sm:px-5 font-semibold hidden sm:table-cell">
+                    <span className="sr-only">{a.performanceMean}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 text-sm text-slate-800">
+                {aboutKcseMeans.map((row) => {
+                  const width = `${Math.min(
+                    100,
+                    (row.barValue / ABOUT_KCSE_MEAN_SCALE) * 100
+                  )}%`;
+                  const isTarget = row.kind === 'target';
+
+                  return (
+                    <tr
+                      key={row.year}
+                      className={isTarget ? 'bg-primary/[0.04]' : 'bg-white'}
+                    >
+                      <th
+                        scope="row"
+                        className="py-3.5 px-4 sm:px-5 font-serif font-bold text-slate-900"
+                      >
+                        {row.year}
+                      </th>
+                      <td className="py-3.5 px-4 sm:px-5 text-right font-semibold text-primary">
+                        {row.meanLabel}
+                      </td>
+                      <td className="py-3.5 px-4 sm:px-5">
+                        {isTarget ? (
+                          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-primary">
+                            {a.performanceTarget}
+                          </span>
+                        ) : (
+                          <span className="text-xs text-slate-600">
+                            {a.performanceResult}
+                          </span>
+                        )}
+                      </td>
+                      <td className="py-3.5 pr-4 sm:pr-5 hidden sm:table-cell w-[40%]">
+                        <div
+                          className="h-2 w-full bg-slate-100"
+                          aria-hidden="true"
+                        >
+                          <div
+                            className={
+                              isTarget
+                                ? 'h-2 bg-primary/45'
+                                : 'h-2 bg-primary'
+                            }
+                            style={{ width }}
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <p className="max-w-3xl mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            {a.performanceCaption}
+          </p>
+          <p className="mt-3">
+            <LocaleLink
+              href="/academics#kcse-results"
+              className="text-sm font-semibold text-primary hover:text-primary-dark underline-offset-4 hover:underline"
+            >
+              {a.performanceViewResults}
+            </LocaleLink>
+          </p>
+        </div>
+      </section>
+
+      {/* 6. Beyond the classroom */}
+      <section
+        id="beyond-classroom"
+        aria-labelledby="about-life-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="student-life" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div data-reveal="" className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.lifeKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-life-heading"
+              seed="about-life"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.lifeHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <p className="text-slate-700 text-base leading-relaxed">
+              {a.lifeBody}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Alumni */}
+      <section
+        id="alumni"
+        aria-labelledby="about-alumni-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-white border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="honours" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div data-reveal="" className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.alumniKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-alumni-heading"
+              seed="about-alumni"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.alumniHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <div className="space-y-4 text-slate-700 text-base leading-relaxed">
+              <p>{a.alumniFields}</p>
+              <blockquote className="border-l-2 border-primary pl-5 py-1 text-slate-800">
+                <p>{a.alumniHighlight}</p>
+              </blockquote>
+              <p>{a.alumniPride}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. What drives our progress */}
+      <section
+        id="progress"
+        aria-labelledby="about-progress-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="ethos" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div data-reveal="" className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+              {a.progressKicker}
+            </p>
+            <BlurRevealHeading
+              id="about-progress-heading"
+              seed="about-progress"
+              className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
+            >
+              {a.progressHeading}
+            </BlurRevealHeading>
+            <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
+            <p className="text-slate-700 text-base leading-relaxed">
+              {a.progressBody}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. Motto, Mission, Vision & Core Values */}
       <section
         id="mission"
         aria-labelledby="about-mission-heading"
@@ -281,7 +627,7 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* 3. School Anthem */}
+      {/* 10. School Anthem */}
       <section
         id="anthems"
         aria-labelledby="about-anthems-heading"
@@ -348,7 +694,7 @@ export default async function AboutPage({
         </div>
       </section>
 
-      {/* 4. Leadership & Governance */}
+      {/* 11. Leadership & Governance */}
       <section
         id="leadership"
         aria-labelledby="about-leadership-heading"
