@@ -155,7 +155,6 @@ export const aboutKcseMeans = [
 export const ABOUT_KCSE_MEAN_SCALE = 12;
 
 export const aboutProfile = {
-  popularName: 'Mumbi Gee',
   established: schoolInfo.founded,
   campusAcres: 12,
   population: '1,200+',

@@ -30,7 +30,7 @@ export async function generateMetadata({
 
   return buildPageMetadata({
     title: dict.about.title,
-    description: `${schoolInfo.name}, popularly known as ${aboutProfile.popularName}, is a public C2 (Extra-County) girls' boarding school in Township Ward, Kiharu Constituency, near Murang'a Town, with a history dating back to ${schoolInfo.founded}.`,
+    description: `${schoolInfo.name} is a public C2 (Extra-County) girls' boarding school in Township Ward, Kiharu Constituency, near Murang'a Town, with a history dating back to ${schoolInfo.founded}.`,
     path: `/${locale}/about`,
   });
 }
@@ -315,11 +315,30 @@ export default async function AboutPage({
               seed="about-campus"
               className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
             >
-              {a.campusHeading}
+              <a
+                href={schoolInfo.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-primary transition-colors"
+              >
+                {a.campusHeading}
+                <span className="sr-only"> {dict.common.opensNewTab}</span>
+              </a>
             </BlurRevealHeading>
             <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
             <p className="text-slate-700 text-base leading-relaxed">
               {a.campusBody}
+            </p>
+            <p className="mt-5">
+              <a
+                href={schoolInfo.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-primary hover:text-primary-dark underline-offset-4 hover:underline"
+              >
+                {a.campusMapsLink}
+                <span className="sr-only"> {dict.common.opensNewTab}</span>
+              </a>
             </p>
           </div>
         </div>
@@ -501,11 +520,24 @@ export default async function AboutPage({
               seed="about-life"
               className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-4"
             >
-              {a.lifeHeading}
+              <LocaleLink
+                href="/student-life"
+                className="hover:text-primary transition-colors"
+              >
+                {a.lifeHeading}
+              </LocaleLink>
             </BlurRevealHeading>
             <div className="w-10 h-0.5 bg-accent mb-6" aria-hidden="true" />
             <p className="text-slate-700 text-base leading-relaxed">
               {a.lifeBody}
+            </p>
+            <p className="mt-5">
+              <LocaleLink
+                href="/student-life"
+                className="text-sm font-semibold text-primary hover:text-primary-dark underline-offset-4 hover:underline"
+              >
+                {a.lifeExploreLink}
+              </LocaleLink>
             </p>
           </div>
         </div>

@@ -233,11 +233,11 @@ const en = {
     kicker: 'About the School',
     title: 'About the School',
     subtitle:
-      "A public C2 (Extra-County) girls' boarding school, popularly known as Mumbi Gee, in Township Ward, Kiharu Constituency, near Murang'a Town.",
+      "A public C2 (Extra-County) girls' boarding school in Township Ward, Kiharu Constituency, near Murang'a Town.",
     legacyKicker: 'Our Legacy',
     legacyHeading: 'A school with a legacy',
     legacyLede:
-      'Mumbi Girls Senior School, popularly known as Mumbi Gee, is a public C2 (Extra-County) girls\' boarding school with a history dating back to {year}. Located in Township Ward, Kiharu Constituency, near Murang\'a Town, it is committed to academic excellence, discipline and character development — a commitment held in the motto "{motto}".',
+      'Mumbi Girls Senior School is a public C2 (Extra-County) girls\' boarding school with a history dating back to {year}. Located in Township Ward, Kiharu Constituency, near Murang\'a Town, it is committed to academic excellence, discipline and character development — a commitment held in the motto "{motto}".',
     glanceKicker: 'At a glance',
     glanceAria: 'School facts at a glance',
     glanceEstablished: 'Established',
@@ -265,13 +265,14 @@ const en = {
     campusHeading: 'Our campus',
     campusBody:
       'The school sits on approximately 12 acres of land, hosting classrooms, dormitories, laboratories, playing fields, halls and a school farm.',
+    campusMapsLink: 'View on Google Maps',
     statusKicker: 'Status & Pathways',
     statusHeading: 'Extra-County standing and Senior School pathways',
     statusExtraCounty:
       'Mumbi Girls was promoted to Extra-County status in {year}, a significant milestone in its growth and development. Under the Competency-Based Education (CBE) system, it is classified as C2 (Extra-County), making it one of the four C2 schools in Kiharu Constituency alongside {peers}.',
     statusPeers: 'Weithaga Boys, Kianderi Girls and Kirogo Boys',
     statusPathways:
-      'Mumbi Gee offers the three senior-school pathways: STEM, Social Sciences, and Arts & Sports Science.',
+      'Mumbi Girls Senior School offers the three senior-school pathways: STEM, Social Sciences, and Arts & Sports Science.',
     statusPopulation:
       'The school has a population of {population} girls across its senior classes, including Grade 10, Form Three and Form Four. Form Four candidates have recently completed their KCSE examinations.',
     performanceKicker: 'National Examinations',
@@ -290,14 +291,15 @@ const en = {
     lifeHeading: 'Beyond the classroom',
     lifeBody:
       'Beyond academics, students participate in sports, athletics, music, drama, modelling, debates, scouting, leadership activities and other school events, helping nurture talents and prepare them for life beyond the classroom.',
+    lifeExploreLink: 'View student life',
     alumniKicker: 'Our Alumni',
     alumniHeading: 'Former students, a continuing legacy',
     alumniFields:
-      'Over the years, Mumbi Gee has produced notable alumni who have excelled in journalism, politics, engineering, medicine, law, education, business, finance, public service and entrepreneurship.',
+      'Over the years, Mumbi Girls Senior School has produced notable alumni who have excelled in journalism, politics, engineering, medicine, law, education, business, finance, public service and entrepreneurship.',
     alumniHighlight:
       "Among its notable former students is Hon. Millicent Omanga, a former nominated Senator, whose journey in leadership and public service is an example of the diverse paths taken by the school's alumni.",
     alumniPride:
-      "The school takes pride in its former students, whose achievements continue to bring recognition to the institution and inspire the younger generation. From the classrooms of Mumbi Gee to different corners of the country and beyond, its former students continue to carry the school's legacy.",
+      "The school takes pride in its former students, whose achievements continue to bring recognition to the institution and inspire the younger generation. From the classrooms of Mumbi Girls Senior School to different corners of the country and beyond, its former students continue to carry the school's legacy.",
     progressKicker: 'Our Community',
     progressHeading: 'What drives our progress',
     progressBody:
