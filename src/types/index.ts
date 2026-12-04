@@ -87,13 +87,25 @@ export interface Club {
   imageSrc?: string;
   /** Optional extra team / activity photographs shown under the sport card. */
   gallerySrcs?: string[];
-  /** Optional short message from the sport patron / coach. */
-  patronMessage?: string[];
+  /**
+   * Optional short message from the patron / coach. Leave `null` (or omit) and
+   * nothing renders; paragraphs supplied by the patron appear on the card.
+   */
+  patronMessage?: string[] | null;
 }
 
 export interface GamesDepartmentMessage {
   role: string;
   name: string;
+  message: string[];
+}
+
+export interface BoardingMatronMessage {
+  role: string;
+  /** Display name, shown as "Name, Role". */
+  name: string;
+  /** Short heading shown above the welcome text. */
+  heading: string;
   message: string[];
 }
 

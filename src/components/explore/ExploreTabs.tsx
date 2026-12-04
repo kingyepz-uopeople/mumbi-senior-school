@@ -2,15 +2,18 @@
 
 import { useMemo, useState, type ReactNode } from 'react';
 import Image from 'next/image';
+import { ArrowRight } from '@/components/icons';
 import BoardingPhotos from '@/components/explore/BoardingPhotos';
 import SportActivityVideo from '@/components/explore/SportActivityVideo';
 import { fill } from '@/i18n/fill';
 import { useLocale } from '@/i18n/locale-context';
+import LocaleLink from '@/i18n/LocaleLink';
 import ProspectusCardArt, {
   type ProspectusArtKey,
 } from '@/components/shared/ProspectusCardArt';
 import SpotlightCardGroup from '@/components/shared/SpotlightCardGroup';
 import {
+  getBoardingMatron,
   getBoardingSections,
   getClubs,
   getDailyRoutine,
@@ -107,8 +110,27 @@ const SPORT_PHOTOS: Record<string, { src: string; alt: string }> = {
 
 const FAITH_ART: Record<string, ProspectusArtKey> = {
   cu: 'christian-union',
-  ycs: 'young-christian-students',
+  ca: 'catholic-association',
   muslim: 'muslim-association',
+};
+
+/** Where each boarding card leads. The uniform already has its own section on the admissions page. */
+const BOARDING_HREF: Record<string, string> = {
+  meals: '/explore#boarding-dining',
+  uniform: '/admissions#uniform',
+  welfare: '/explore#boarding-welfare',
+};
+
+/** Anchor ids of the detail sections on this page. */
+const BOARDING_ANCHOR: Record<string, string> = {
+  meals: 'boarding-dining',
+  welfare: 'boarding-welfare',
+};
+
+/** Times from the published boarding timetable that belong with each detail section. */
+const BOARDING_TIMES: Record<string, string[]> = {
+  meals: ['06:30', '10:00', '12:40', '18:30'],
+  welfare: ['21:30', '22:00'],
 };
 
 const BOARDING_ART: Record<string, ProspectusArtKey> = {
@@ -158,6 +180,31 @@ function SectionIntro({
   );
 }
 
+function CardShell({
+  href,
+  children,
+}: {
+  href?: string;
+  children: ReactNode;
+}) {
+  if (href) {
+    return (
+      <LocaleLink
+        href={href}
+        data-card-cycle
+        className="pathway-preview-card explore-card-link h-full no-underline"
+      >
+        {children}
+      </LocaleLink>
+    );
+  }
+  return (
+    <div data-card-cycle className="pathway-preview-card h-full">
+      {children}
+    </div>
+  );
+}
+
 function LifePreviewCard({
   index,
   code,
@@ -169,6 +216,8 @@ function LifePreviewCard({
   chipsLabel,
   chips,
   footer,
+  href,
+  hrefLabel,
 }: {
   index: number;
   code: string;
@@ -180,9 +229,12 @@ function LifePreviewCard({
   chipsLabel?: string;
   chips?: string[];
   footer?: ReactNode;
+  /** When set, the whole card is one link to this destination. */
+  href?: string;
+  hrefLabel?: string;
 }) {
   return (
-    <div data-card-cycle className="pathway-preview-card h-full">
+    <CardShell href={href}>
       <div className="pathway-preview-photo">
         {photo ? (
           <Image
@@ -247,8 +299,39 @@ function LifePreviewCard({
             </div>
           </div>
         ) : null}
+        {href && hrefLabel ? (
+          <span className="explore-card-cta mt-5 text-sm font-semibold text-primary">
+            {hrefLabel}
+            <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+          </span>
+        ) : null}
       </div>
-    </div>
+    </CardShell>
+  );
+}
+
+function PatronMessageBlock({
+  label,
+  patron,
+  message,
+}: {
+  label: string;
+  patron: string;
+  message?: string[] | null;
+}) {
+  if (!message || message.length === 0) return null;
+  return (
+    <aside className="mt-4 border border-slate-200 border-l-2 border-l-primary bg-slate-bg/70 px-3.5 py-3">
+      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
+        {label}
+      </p>
+      <p className="mt-1 text-xs font-semibold text-slate-800">{patron}</p>
+      <div className="mt-2 space-y-2 text-sm leading-relaxed text-slate-600">
+        {message.map((paragraph) => (
+          <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+        ))}
+      </div>
+    </aside>
   );
 }
 
@@ -280,6 +363,7 @@ export default function ExploreTabs() {
     () => getBoardingSections(locale),
     [locale]
   );
+  const matron = useMemo(() => getBoardingMatron(locale), [locale]);
   const clubs = useMemo(() => getClubs(locale), [locale]);
   const dailyRoutine = useMemo(() => getDailyRoutine(locale), [locale]);
 
@@ -297,6 +381,17 @@ export default function ExploreTabs() {
     },
     { id: 'evening', label: e.evening, range: SCHEDULE_FILTER_RANGES.evening },
   ];
+
+  const boardingDetails = boardingSections
+    .map((section, index) => ({
+      section,
+      number: String(index + 1).padStart(2, '0'),
+      times: dailyRoutine.filter((item) =>
+        (BOARDING_TIMES[section.id] ?? []).includes(item.time)
+      ),
+      timesLabel: section.id === 'meals' ? e.mealTimes : e.eveningTimes,
+    }))
+    .filter(({ section }) => BOARDING_ANCHOR[section.id]);
 
   const [routineFilter, setRoutineFilter] = useState<RoutineFilterId>('all');
   const filteredRoutine = useMemo(
@@ -390,21 +485,11 @@ export default function ExploreTabs() {
                   chips={[sport.patron, sport.meetingDay]}
                   footer={
                     <>
-                      {sport.patronMessage && sport.patronMessage.length > 0 ? (
-                        <aside className="mt-4 border border-slate-200 border-l-2 border-l-primary bg-slate-bg/70 px-3.5 py-3">
-                          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
-                            {e.patronMessageLabel}
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-slate-800">
-                            {sport.patron}
-                          </p>
-                          <div className="mt-2 space-y-2 text-sm leading-relaxed text-slate-600">
-                            {sport.patronMessage.map((paragraph) => (
-                              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-                            ))}
-                          </div>
-                        </aside>
-                      ) : null}
+                      <PatronMessageBlock
+                        label={e.patronMessageLabel}
+                        patron={sport.patron}
+                        message={sport.patronMessage}
+                      />
 
                       {sport.videoSrc && activityPhoto ? (
                         <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -501,6 +586,13 @@ export default function ExploreTabs() {
                 artKind={FAITH_ART[group.id]}
                 chipsLabel={e.patron}
                 chips={[group.patron, group.meetingDay]}
+                footer={
+                  <PatronMessageBlock
+                    label={e.patronMessageLabel}
+                    patron={group.patron}
+                    message={group.patronMessage}
+                  />
+                }
               />
             </article>
           ))}
@@ -519,9 +611,34 @@ export default function ExploreTabs() {
           description={e.boardingIntro}
         />
 
-        <div className="mb-8">
-          <BoardingPhotos />
-        </div>
+        <aside
+          data-reveal=""
+          aria-label={fill(e.messageFrom, { role: matron.role })}
+          className="mb-10 border border-t-2 border-slate-200 border-t-primary bg-white/70 p-5 sm:p-7"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-primary">
+            {fill(e.messageFrom, { role: matron.role })}
+          </p>
+          <h3 className="mt-2 font-serif text-xl font-bold text-slate-900 sm:text-2xl">
+            {matron.heading}
+          </h3>
+          <div className="mt-4 max-w-3xl space-y-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+            {matron.message.map((paragraph) => (
+              <p key={paragraph.slice(0, 48)}>{paragraph}</p>
+            ))}
+          </div>
+          <p className="mt-4 text-sm font-semibold text-slate-900">
+            <span className="mr-1.5 text-primary" aria-hidden="true">
+              —
+            </span>
+            {matron.name === matron.role
+              ? matron.role
+              : `${matron.name}, ${matron.role}`}
+          </p>
+          <div className="mt-6 border-t border-slate-200 pt-5">
+            <BoardingPhotos />
+          </div>
+        </aside>
 
         <SpotlightCardGroup
           cardCount={boardingSections.length}
@@ -543,6 +660,8 @@ export default function ExploreTabs() {
                 title={section.title}
                 description={section.description}
                 artKind={BOARDING_ART[section.id]}
+                href={BOARDING_HREF[section.id]}
+                hrefLabel={e.openSection}
                 footer={
                   <ul className="mt-4 space-y-2 text-xs text-slate-700 sm:text-sm">
                     {section.highlights.map((point) => (
@@ -562,6 +681,68 @@ export default function ExploreTabs() {
             </article>
           ))}
         </SpotlightCardGroup>
+
+        <div className="mt-14 space-y-12 sm:mt-16 sm:space-y-14">
+          {boardingDetails.map(({ section, number, times, timesLabel }) => (
+            <article
+              key={section.id}
+              id={BOARDING_ANCHOR[section.id]}
+              aria-labelledby={`${BOARDING_ANCHOR[section.id]}-heading`}
+              className="scroll-mt-28 grid gap-6 border-t border-slate-200 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-12"
+            >
+              <div>
+                <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+                  {number} · {e.boardingWelfare}
+                </p>
+                <h3
+                  id={`${BOARDING_ANCHOR[section.id]}-heading`}
+                  className="font-serif text-xl font-bold text-slate-900 sm:text-2xl"
+                >
+                  {section.title}
+                </h3>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                  {section.description}
+                </p>
+                <ul className="mt-4 max-w-2xl space-y-2 text-sm text-slate-700 sm:text-base">
+                  {section.highlights.map((point) => (
+                    <li key={point} className="flex items-baseline gap-2">
+                      <span
+                        className="select-none font-bold text-primary"
+                        aria-hidden="true"
+                      >
+                        –
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {times.length > 0 ? (
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
+                    {timesLabel}
+                  </p>
+                  <ol className="mt-3 divide-y divide-slate-200 border-y border-slate-200">
+                    {times.map((item) => (
+                      <li
+                        key={item.time}
+                        className="flex items-baseline gap-4 py-2.5 text-sm"
+                      >
+                        <time
+                          dateTime={item.time}
+                          className="w-14 shrink-0 font-semibold tabular-nums text-primary-dark"
+                        >
+                          {item.time}
+                        </time>
+                        <span className="text-slate-700">{item.activity}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </div>
       </section>
 
       <section

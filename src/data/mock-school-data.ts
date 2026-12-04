@@ -14,6 +14,7 @@ import {
   Department,
   Club,
   GamesDepartmentMessage,
+  BoardingMatronMessage,
   DailyRoutineItem,
   BoardingSection,
   DownloadItem,
@@ -666,6 +667,17 @@ export const headOfGames: GamesDepartmentMessage = {
   ],
 };
 
+export const boardingMatron: BoardingMatronMessage = {
+  role: 'Boarding Matron',
+  name: 'Ann',
+  heading: 'Welcome to boarding',
+  message: [
+    'Dear parents and new boarders, welcome to Mumbi Girls Senior School. Leaving home is a big step, and we want every girl to feel safe, settled and cared for here.',
+    'Our dormitories are supervised, and you can always bring a worry, big or small, to the boarding team. We ask each boarder to keep her space tidy, follow the timetable and look out for her friends.',
+    'Parents, thank you for trusting us with your daughters. We look forward to meeting you.',
+  ],
+};
+
 export const sports: Club[] = [
   {
     id: 'volleyball',
@@ -811,31 +823,38 @@ export const faithGroups: Club[] = [
     id: 'cu',
     name: 'Christian Union (CU)',
     category: 'Faith',
-    patron: 'Mrs. Rachael Mukami',
-    meetingDay: 'Sunday 09:00 & Wednesday 17:00',
+    patron: 'Mr. Alex Kihato',
+    meetingDay: 'Midweek fellowship; Sunday service 8:00 a.m. to 11:30 a.m.',
     description:
       'Interdenominational Christian worship, Bible study, choir practice, and peer fellowship.',
     icon: 'Cross',
+    // Message from the patron: add paragraphs here once Mr. Kihato supplies them.
+    patronMessage: null,
   },
   {
-    id: 'ycs',
-    name: 'Young Christian Students (YCS)',
+    id: 'ca',
+    name: 'Catholic Association (CA)',
     category: 'Faith',
-    patron: 'Sr. Cecilia Wangeci',
-    meetingDay: 'Sunday 09:00 & Thursday 17:00',
+    patron: 'Mrs. Maina',
+    meetingDay:
+      'Midweek prayers according to their programme; Sunday Mass 7:30 a.m. to 10:30 a.m.',
     description:
       'Catholic student fellowship holding weekly prayer, liturgy preparation, and service activities.',
     icon: 'Heart',
+    // Message from the patron: add paragraphs here once Mrs. Maina supplies them.
+    patronMessage: null,
   },
   {
     id: 'muslim',
     name: 'Muslim Student Association',
     category: 'Faith',
-    patron: 'Mrs. Fatma Hassan',
-    meetingDay: 'Friday 13:00',
+    patron: 'No patron at present',
+    meetingDay: 'Follows the Mji Mosque timetable',
     description:
-      'Scheduled prayer observance, Quran study, and fellowship for Muslim students.',
+      'Muslim students follow the Mji Mosque timetable, including the iftar timetable, which the school allows.',
     icon: 'Moon',
+    // No patron yet, so there is no patron message.
+    patronMessage: null,
   },
 ];
 
@@ -857,11 +876,11 @@ export const boardingSections: BoardingSection[] = [
     id: 'uniform',
     title: 'Official School Uniform',
     description:
-      'Students wear the official Mumbi Girls Senior School uniform during classes and official functions. Grade 10 learners wear a white short-sleeved shirt with the embroidered school crest, checked skirt, approved socks, grey tracksuit, and navy pullover. Full item lists are issued in the joining instructions.',
+      'Students wear the official Mumbi Girls Senior School uniform during classes and official functions. Grade 10 learners wear a white short-sleeved shirt with the embroidered school crest, checked skirt, approved socks, grey tracksuit, and navy blue pullover with white stripes on the neck, cuffs, and waist. Full item lists are issued in the joining instructions.',
     highlights: [
       'White short-sleeved collared shirt with the Mumbi Girls crest on the chest pocket',
       'Blue-and-white checked pleated skirt, navy or royal blue striped socks, and black lace-up leather shoes',
-      'Grey tracksuit with white stripes, navy pullover with stripe trim, and any additional items named in the joining instructions',
+      'Grey tracksuit with white stripes, navy blue pullover with white stripes on the neck, cuffs and waist, and any additional items named in the joining instructions',
     ],
     icon: 'Shirt',
   },
