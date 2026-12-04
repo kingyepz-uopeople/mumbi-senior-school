@@ -3,10 +3,10 @@ import type { NavItem } from '@/types';
 import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 
 export function navItemIsActive(pathname: string, item: NavItem): boolean {
-  if (pathname === item.href) return true;
+  if (item.href && pathname === item.href) return true;
   return (
     item.children?.some((child) => {
-      const path = child.href.split('#')[0] || '/';
+      const path = (child.href ?? '').split('#')[0] || '/';
       return path !== '/' && pathname === path;
     }) ?? false
   );
@@ -64,9 +64,14 @@ export function getNavigation(dict: Dictionary): NavItem[] {
         { label: dict.nav.boarding, href: STUDENT_LIFE_ROUTES.boarding },
       ],
     },
-    { label: dict.nav.downloads, href: '/downloads' },
-    { label: dict.nav.news, href: '/news' },
-    { label: dict.nav.gallery, href: '/gallery' },
-    { label: dict.nav.contact, href: '/contact' },
+    {
+      label: dict.nav.more,
+      children: [
+        { label: dict.nav.downloads, href: '/downloads' },
+        { label: dict.nav.news, href: '/news' },
+        { label: dict.nav.gallery, href: '/gallery' },
+        { label: dict.nav.contact, href: '/contact' },
+      ],
+    },
   ];
 }

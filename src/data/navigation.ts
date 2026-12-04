@@ -7,7 +7,7 @@ import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 export const navigation: NavItem[] = [
   { label: 'Home', href: '/' },
   {
-    label: 'About',
+    label: 'School',
     href: '/about',
     children: [
       { label: 'School History', href: '/about#history' },
@@ -40,8 +40,13 @@ export const navigation: NavItem[] = [
       { label: 'Boarding & Uniform', href: STUDENT_LIFE_ROUTES.boarding },
     ],
   },
-  { label: 'Downloads', href: '/downloads' },
-  { label: 'News', href: '/news' },
-  { label: 'Gallery', href: '/gallery' },
-  { label: 'Contact', href: '/contact' },
+  {
+    label: 'More',
+    children: [
+      { label: 'Downloads', href: '/downloads' },
+      { label: 'News', href: '/news' },
+      { label: 'Gallery', href: '/gallery' },
+      { label: 'Contact', href: '/contact' },
+    ],
+  },
 ];

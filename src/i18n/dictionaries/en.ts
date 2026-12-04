@@ -38,7 +38,8 @@ const en = {
   },
   nav: {
     home: 'Home',
-    about: 'About',
+    about: 'School',
+    more: 'More',
     aboutHistory: 'School History',
     aboutMission: 'Motto, Mission & Vision',
     aboutAnthems: 'School Anthem',
