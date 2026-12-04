@@ -42,11 +42,6 @@ export default async function AcademicsPage({
         kicker={dict.academics.kicker}
         title={dict.academics.title}
         subtitle={dict.academics.subtitle}
-        meta={[
-          `${dict.footer.knecCode} ${schoolInfo.knecCode}`,
-          dict.academics.metaPathways,
-          dict.academics.metaDepartments,
-        ]}
       />
 
       {/* 1. Academic Departments Directory, opening with the Dean of Studies */}
