@@ -234,8 +234,6 @@ const en = {
   about: {
     kicker: 'About the School',
     title: 'About the School',
-    subtitle:
-      "A public C2 (Extra-County) girls' boarding school in Township Ward, Kiharu Constituency, near Murang'a Town.",
     legacyKicker: 'Our Legacy',
     legacyHeading: 'A school with a legacy',
     legacyLede:

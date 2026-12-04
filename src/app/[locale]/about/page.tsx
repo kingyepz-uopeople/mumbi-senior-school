@@ -78,18 +78,7 @@ export default async function AboutPage({
 
   return (
     <div className="bg-slate-bg">
-      <PageHero
-        variant="about"
-        kicker={a.kicker}
-        title={schoolInfo.name}
-        subtitle={a.subtitle}
-        meta={[
-          `${dict.school.foundedLabel} ${schoolInfo.founded}`,
-          `${dict.footer.knecCode} ${schoolInfo.knecCode}`,
-          `${dict.footer.moeReg} ${schoolInfo.moeReg}`,
-          schoolInfo.postalAddress,
-        ]}
-      />
+      <PageHero variant="about" textless title={schoolInfo.name} />
 
       {/* 1. Legacy lede and facts strip */}
       <section

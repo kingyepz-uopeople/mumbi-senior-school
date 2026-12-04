@@ -21,6 +21,8 @@ export interface PageHeroProps {
   meta?: string[];
   /** Curated, low-opacity animated school/STEM line-art backdrop preset */
   variant: Exclude<HeroBackdropVariant, 'home'>;
+  /** Hide all visible text (band + backdrop only); h1 stays for screen readers */
+  textless?: boolean;
   /** Semantic landmark wrapper (`section` on index pages, `header` on articles) */
   as?: 'section' | 'header';
   /** Inner container width (`wide` = 80rem, `narrow` = 56rem for notice articles) */
@@ -42,6 +44,7 @@ export default function PageHero({
   subtitle,
   meta,
   variant,
+  textless = false,
   as: Tag = 'section',
   maxWidth = 'wide',
 }: PageHeroProps) {
@@ -58,6 +61,18 @@ export default function PageHero({
   const headingClassName = isNarrow
     ? 'font-serif text-2xl sm:text-4xl font-bold text-white leading-tight'
     : 'font-serif text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-white leading-[1.15] max-w-3xl';
+
+  if (textless) {
+    return (
+      <Tag
+        data-dark-surface
+        className="relative overflow-hidden bg-primary text-white border-b border-primary-dark h-28 sm:h-36"
+      >
+        <HeroStemBackdrop variant={variant} />
+        <h1 className="sr-only">{title}</h1>
+      </Tag>
+    );
+  }
 
   return (
     <Tag

@@ -237,8 +237,6 @@ const sw: Dictionary = {
   about: {
     kicker: 'Kuhusu Shule',
     title: 'Kuhusu Shule',
-    subtitle:
-      "Shule ya bweni ya wasichana ya umma C2 (Extra-County) iliyoko Wadi ya Township, Eneo Bunge la Kiharu, karibu na Mji wa Murang'a.",
     legacyKicker: 'Urithi Wetu',
     legacyHeading: 'Shule yenye urithi',
     legacyLede:
