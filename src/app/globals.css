@@ -2435,37 +2435,32 @@ input[type='search']::-webkit-search-decoration {
   appearance: none;
 }
 
-/* ── Document monograms & hover sweep (/downloads) ──────────
- * A large serif file-type monogram (PDF / DOC) sits before each title; on
- * hover or keyboard focus a thin crest-blue progress bar sweeps across the
- * row's baseline. Both effects are transform/opacity only.
+/* ── Document type icons & hover sweep (/downloads) ─────────
+ * A colour UXWing file-type icon sits on a small #F8FAFC card before each
+ * title; on hover or keyboard focus the card lifts slightly and a thin
+ * crest-blue progress bar sweeps across the row's baseline.
  */
-.doc-monogram {
+.doc-type-icon {
   display: grid;
   width: 2.9rem;
   height: 3.4rem;
   flex: 0 0 auto;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 34%);
   border-radius: 0.3rem;
-  background: rgb(255 255 255 / 8%);
-  color: #fff;
-  font-family: var(--font-source-serif), Georgia, serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1;
-  transition:
-    transform 320ms var(--ease-editorial),
-    background-color 320ms var(--ease-editorial),
-    border-color 320ms var(--ease-editorial);
+  background: #f8fafc;
+  box-shadow: 0 0 0 1px rgb(15 23 42 / 10%);
+  transition: transform 320ms var(--ease-editorial);
 }
 
-.editorial-row:hover .doc-monogram,
-.editorial-row:focus-visible .doc-monogram {
-  border-color: rgb(255 255 255 / 70%);
-  background: rgb(255 255 255 / 16%);
-  transform: translate3d(0, -2px, 0) rotate(-1.5deg);
+.doc-type-icon svg {
+  display: block;
+  width: 2.05rem;
+  height: 2.5rem;
+}
+
+.editorial-row:hover .doc-type-icon,
+.editorial-row:focus-visible .doc-type-icon {
+  transform: translate3d(0, -2px, 0);
 }
 
 .doc-sweep {
@@ -2500,7 +2495,7 @@ input[type='search']::-webkit-search-decoration {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .doc-monogram,
+  .doc-type-icon,
   .doc-sweep::after {
     transition: none !important;
     transform: none !important;

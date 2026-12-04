@@ -2,15 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import { Check, Download, RotateCcw, Search, X } from '@/components/icons';
+import FileTypeIcon, { fileKind } from '@/components/downloads/FileTypeIcon';
 import { downloads, schoolInfo } from '@/data/mock-school-data';
 import { fill } from '@/i18n/fill';
 import { useLocale } from '@/i18n/locale-context';
 import { parseDateKE } from '@/lib/utils';
 import type { DownloadItem } from '@/types';
-
-function fileTypeMonogram(item: DownloadItem): 'PDF' | 'DOC' {
-  return item.category === 'Holiday Assignment' ? 'DOC' : 'PDF';
-}
 
 export default function DownloadsBrowser() {
   const { dict } = useLocale();
@@ -205,9 +202,7 @@ export default function DownloadsBrowser() {
               data-reveal-delay={(index % 6) + 1}
             >
               <span className="flex min-w-0 items-center gap-4">
-                <span className="doc-monogram" aria-hidden="true">
-                  {fileTypeMonogram(item)}
-                </span>
+                <FileTypeIcon kind={fileKind(item)} />
                 <span className="min-w-0">
                   <span className="block font-serif text-lg font-semibold leading-snug text-white sm:text-xl">
                     {item.title}
