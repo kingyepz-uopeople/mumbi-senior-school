@@ -233,20 +233,75 @@ const en = {
     kicker: 'About the School',
     title: 'About the School',
     subtitle:
-      'A {category} in {location}. Foundation stone laid on {foundedOn}.',
+      "A public C2 (Extra-County) girls' boarding school, popularly known as Mumbi Gee, in Township Ward, Kiharu Constituency, near Murang'a Town.",
+    legacyKicker: 'Our Legacy',
+    legacyHeading: 'A school with a legacy',
+    legacyLede:
+      'Mumbi Girls Senior School, popularly known as Mumbi Gee, is a public C2 (Extra-County) girls\' boarding school with a history dating back to {year}. Located in Township Ward, Kiharu Constituency, near Murang\'a Town, it is committed to academic excellence, discipline and character development — a commitment held in the motto "{motto}".',
+    glanceKicker: 'At a glance',
+    glanceAria: 'School facts at a glance',
+    glanceEstablished: 'Established',
+    glanceAcres: 'Campus',
+    glanceAcresValue: 'Approx. 12 acres',
+    glanceEnrolment: 'Student population',
+    glanceEnrolmentValue: '1,200+',
+    glanceEnrolmentDetail: 'Girls across Grade 10, Form Three and Form Four',
+    glanceCategory: 'School category',
+    glanceCategoryValue: 'C2 Extra-County',
+    glanceCategoryDetail: 'Promoted in 2015',
+    glancePathways: 'Senior School pathways',
+    glancePathwaysValue: '3',
+    glancePathwaysDetail: 'STEM, Social Sciences, and Arts & Sports Science',
     historyKicker: 'School History',
-    historyHeading: 'Educating Girls Since {year}',
-    historyIntroLead:
-      'The foundation stone of Mumbi Girls Secondary School was laid on ',
-    historyIntroDate: '9 November 1968',
-    historyIntroBy: ' by ',
-    historyIntroTail:
-      ". The school was established to expand public secondary schooling for girls in Murang'a and the wider region, and carries the name ",
-    historyIntroMumbiNote: ', the matriarch of the Agikuyu people.',
-    historySupport:
-      'Supported for more than five decades by successive Boards of Management, parents, teaching and non-teaching staff, and the Ministry of Education, the institution operates today as a registered {category} (KNEC Centre Code {knec}, Ministry of Education Registration {moe}) with a boarding enrolment of over 1,200 students.',
-    historyCbc:
-      "In line with Kenya's Competency-Based Curriculum (CBC), the school admits Senior School students in Grades 10 to 12 across three pathways — STEM, Social Sciences, and Arts & Sports Science — alongside a full boarding timetable of supervised study, sports, clubs, and chaplaincy.",
+    historyHeading: 'Our history',
+    historyOrigin:
+      "The school's history dates back to {year}, during the years when Kiharu was known as Mbiri. The foundation stone of Mumbi Girls Secondary School was laid on {date} by {founder}",
+    historyOriginDate: '9 November 1968',
+    historyNamesake:
+      "The school is named after the late Jane Mumbi Kiano, wife of the late Dr. Julius Gikonyo Kiano, who played a significant role in the development of education and community institutions in Murang'a.",
+    historyPublic:
+      'Unlike many older schools in the region established under missionary sponsorship, Mumbi Girls was established as a government-sponsored public institution.',
+    campusKicker: 'The Campus',
+    campusHeading: 'Our campus',
+    campusBody:
+      'The school sits on approximately 12 acres of land, hosting classrooms, dormitories, laboratories, playing fields, halls and a school farm.',
+    statusKicker: 'Status & Pathways',
+    statusHeading: 'Extra-County standing and Senior School pathways',
+    statusExtraCounty:
+      'Mumbi Girls was promoted to Extra-County status in {year}, a significant milestone in its growth and development. Under the Competency-Based Education (CBE) system, it is classified as C2 (Extra-County), making it one of the four C2 schools in Kiharu Constituency alongside {peers}.',
+    statusPeers: 'Weithaga Boys, Kianderi Girls and Kirogo Boys',
+    statusPathways:
+      'Mumbi Gee offers the three senior-school pathways: STEM, Social Sciences, and Arts & Sports Science.',
+    statusPopulation:
+      'The school has a population of {population} girls across its senior classes, including Grade 10, Form Three and Form Four. Form Four candidates have recently completed their KCSE examinations.',
+    performanceKicker: 'National Examinations',
+    performanceHeading: 'Academic performance',
+    performanceBody:
+      'Mumbi Girls has continued to register notable performance in national examinations. It recorded a mean score of {mean2023} in the 2023 KCSE, {mean2024} in 2024, and {mean2025} in the 2025 KCSE. The school is projecting improved performance this year, with a target mean score of {target}.',
+    performanceYear: 'Year',
+    performanceMean: 'Mean score',
+    performanceNote: 'Note',
+    performanceResult: 'Result',
+    performanceTarget: 'Target',
+    performanceCaption:
+      'School mean scores as recorded for the 2023–2025 KCSE examinations. The 2026 figure is a school performance target, not a published examination result. Means are shown on the 12-point scale.',
+    performanceViewResults: 'View detailed KCSE results',
+    lifeKicker: 'Student Life',
+    lifeHeading: 'Beyond the classroom',
+    lifeBody:
+      'Beyond academics, students participate in sports, athletics, music, drama, modelling, debates, scouting, leadership activities and other school events, helping nurture talents and prepare them for life beyond the classroom.',
+    alumniKicker: 'Our Alumni',
+    alumniHeading: 'Former students, a continuing legacy',
+    alumniFields:
+      'Over the years, Mumbi Gee has produced notable alumni who have excelled in journalism, politics, engineering, medicine, law, education, business, finance, public service and entrepreneurship.',
+    alumniHighlight:
+      "Among its notable former students is Hon. Millicent Omanga, a former nominated Senator, whose journey in leadership and public service is an example of the diverse paths taken by the school's alumni.",
+    alumniPride:
+      "The school takes pride in its former students, whose achievements continue to bring recognition to the institution and inspire the younger generation. From the classrooms of Mumbi Gee to different corners of the country and beyond, its former students continue to carry the school's legacy.",
+    progressKicker: 'Our Community',
+    progressHeading: 'What drives our progress',
+    progressBody:
+      "The school's continued progress is attributed to good management, dedicated teachers, supportive parents, community involvement, discipline among students and a culture that encourages girls to work towards their full potential.",
     foundationStone: 'Foundation Stone',
     laidBy: 'Laid by',
     foundationCaption: 'Foundation stone · 9 November 1968 · Hon. Dr. J. G. Kiano',

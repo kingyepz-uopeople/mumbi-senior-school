@@ -236,20 +236,75 @@ const sw: Dictionary = {
     kicker: 'Kuhusu Shule',
     title: 'Kuhusu Shule',
     subtitle:
-      '{category} iliyoko {location}. Jiwe la msingi liliwekwa tarehe {foundedOn}.',
+      "Shule ya bweni ya wasichana ya umma C2 (Extra-County), inayojulikana kama Mumbi Gee, iliyoko Wadi ya Township, Eneo Bunge la Kiharu, karibu na Mji wa Murang'a.",
+    legacyKicker: 'Urithi Wetu',
+    legacyHeading: 'Shule yenye urithi',
+    legacyLede:
+      'Mumbi Girls Senior School, inayojulikana kama Mumbi Gee, ni shule ya bweni ya wasichana ya umma C2 (Extra-County) yenye historia inayoanzia mwaka {year}. Ikiwa katika Wadi ya Township, Eneo Bunge la Kiharu, karibu na Mji wa Murang\'a, inajitolea kwa ubora wa kielimu, nidhamu na malezi ya tabia — dhamira inayoshikiliwa katika kauli mbiu "{motto}".',
+    glanceKicker: 'Kwa ufupi',
+    glanceAria: 'Ukweli wa shule kwa ufupi',
+    glanceEstablished: 'Ilianzishwa',
+    glanceAcres: 'Eneo la shule',
+    glanceAcresValue: 'Takriban ekari 12',
+    glanceEnrolment: 'Idadi ya wanafunzi',
+    glanceEnrolmentValue: '1,200+',
+    glanceEnrolmentDetail: 'Wasichana katika Gredi 10, Form Three na Form Four',
+    glanceCategory: 'Aina ya shule',
+    glanceCategoryValue: 'C2 Extra-County',
+    glanceCategoryDetail: 'Ilipandishwa hadhi mwaka 2015',
+    glancePathways: 'Njia za Shule ya Upili',
+    glancePathwaysValue: '3',
+    glancePathwaysDetail: 'STEM, Sayansi za Jamii, na Sanaa na Sayansi ya Michezo',
     historyKicker: 'Historia ya Shule',
-    historyHeading: 'Kuelimisha Wasichana Tangu {year}',
-    historyIntroLead:
-      'Jiwe la msingi la Mumbi Girls Secondary School liliwekwa tarehe ',
-    historyIntroDate: '9 Novemba 1968',
-    historyIntroBy: ' na ',
-    historyIntroTail:
-      '. Shule ilianzishwa kupanua elimu ya upili ya umma kwa wasichana Murang’a na eneo panzi, na inabeba jina ',
-    historyIntroMumbiNote: ', mama wa taifa la Agikuyu.',
-    historySupport:
-      'Ikiungwa mkono kwa zaidi ya miongo mitano na Halmashauri mfululizo za Usimamizi, wazazi, walimu na wafanyakazi wasio wa kufundisha, na Wizara ya Elimu, taasisi hii leo inafanya kazi kama {category} iliyosajiliwa (Nambari ya Kituo cha KNEC {knec}, Usajili wa Wizara ya Elimu {moe}) yenye wanafunzi wa bweni zaidi ya 1,200.',
-    historyCbc:
-      'Kulingana na Mtaala wa Uwezo wa Kenya (CBC), shule inakubali wanafunzi wa Shule ya Upili katika Gredi 10 hadi 12 katika njia tatu — STEM, Sayansi za Jamii, na Sanaa na Sayansi ya Michezo — pamoja na ratiba kamili ya bweni ya masomo yaliyosimamiwa, michezo, vilabu, na chaplaincy.',
+    historyHeading: 'Historia yetu',
+    historyOrigin:
+      'Historia ya shule inaanza mwaka {year}, katika miaka ambapo Kiharu ilikuwa ikijulikana kama Mbiri. Jiwe la msingi la Mumbi Girls Secondary School liliwekwa tarehe {date} na {founder}',
+    historyOriginDate: '9 Novemba 1968',
+    historyNamesake:
+      "Shule inaitwa kwa heshima ya marehemu Jane Mumbi Kiano, mke wa marehemu Dk. Julius Gikonyo Kiano, aliyecheza nafasi muhimu katika maendeleo ya elimu na taasisi za jamii Murang'a.",
+    historyPublic:
+      'Tofauti na shule nyingi za zamani katika eneo hili zilizoanzishwa chini ya udhamini wa misheni, Mumbi Girls ilianzishwa kama taasisi ya umma iliyofadhiliwa na serikali.',
+    campusKicker: 'Eneo la Shule',
+    campusHeading: 'Eneo letu la shule',
+    campusBody:
+      'Shule iko kwenye eneo la takriban ekari 12, lenye madarasa, mabweni, maabara, uwanja wa michezo, kumbi na shamba la shule.',
+    statusKicker: 'Hadhi na Njia',
+    statusHeading: 'Hadhi ya Extra-County na njia za Shule ya Upili',
+    statusExtraCounty:
+      'Mumbi Girls ilipandishwa hadhi ya Extra-County mwaka {year}, hatua muhimu katika ukuaji na maendeleo yake. Chini ya mfumo wa Competency-Based Education (CBE), imeainishwa kama C2 (Extra-County), na kuifanya mojawapo ya shule nne za C2 katika Eneo Bunge la Kiharu pamoja na {peers}.',
+    statusPeers: 'Weithaga Boys, Kianderi Girls na Kirogo Boys',
+    statusPathways:
+      'Mumbi Gee inatoa njia tatu za shule ya upili: STEM, Sayansi za Jamii, na Sanaa na Sayansi ya Michezo.',
+    statusPopulation:
+      'Shule ina idadi ya wasichana {population} katika madarasa yake ya upili, ikiwa ni pamoja na Gredi 10, Form Three na Form Four. Wanafunzi wa Form Four wamemaliza hivi karibuni mitihani yao ya KCSE.',
+    performanceKicker: 'Mitihani ya Kitaifa',
+    performanceHeading: 'Matokeo ya kielimu',
+    performanceBody:
+      'Mumbi Girls imeendelea kurekodi matokeo mashuhuri katika mitihani ya kitaifa. Ilipata wastani wa {mean2023} katika KCSE ya 2023, {mean2024} mwaka 2024, na {mean2025} katika KCSE ya 2025. Shule inatarajia matokeo bora mwaka huu, kwa lengo la wastani wa {target}.',
+    performanceYear: 'Mwaka',
+    performanceMean: 'Wastani',
+    performanceNote: 'Maelezo',
+    performanceResult: 'Matokeo',
+    performanceTarget: 'Lengo',
+    performanceCaption:
+      'Wastani wa shule kama ulivyorekodiwa katika mitihani ya KCSE ya 2023–2025. Wastani wa 2026 ni lengo la utendaji wa shule, si matokeo yaliyochapishwa. Wastani unaonyeshwa katika kipimo cha pointi 12.',
+    performanceViewResults: 'Tazama matokeo ya kina ya KCSE',
+    lifeKicker: 'Maisha ya Wanafunzi',
+    lifeHeading: 'Zaidi ya darasa',
+    lifeBody:
+      'Zaidi ya masomo, wanafunzi wanashiriki katika michezo, riala, muziki, drama, uanamitindo, midahalo, skauti, shughuli za uongozi na matukio mengine ya shule, ili kukuza vipaji na kuwaandaa kwa maisha baada ya darasa.',
+    alumniKicker: 'Wahitimu Wetu',
+    alumniHeading: 'Wanafunzi wa zamani, urithi unaoendelea',
+    alumniFields:
+      'Kwa miaka mingi, Mumbi Gee imetoa wahitimu mashuhuri waliofanikiwa katika uandishi wa habari, siasa, uhandisi, udaktari, sheria, elimu, biashara, fedha, utumishi wa umma na ujasiriamali.',
+    alumniHighlight:
+      'Miongoni mwa wanafunzi wake wa zamani mashuhuri ni Mhe. Millicent Omanga, aliyekuwa Seneta teule, ambaye safari yake katika uongozi na utumishi wa umma ni mfano wa njia mbalimbali walizochukua wahitimu wa shule.',
+    alumniPride:
+      'Shule inajivunia wanafunzi wake wa zamani, ambao mafanikio yao yanaendelea kuleta sifa kwa taasisi na kuwatia moyo kizazi kipya. Kutoka katika madarasa ya Mumbi Gee hadi pembe mbalimbali za nchi na kwingineko, wanafunzi wake wa zamani wanaendelea kubeba urithi wa shule.',
+    progressKicker: 'Jamii Yetu',
+    progressHeading: 'Yanayochochea maendeleo yetu',
+    progressBody:
+      'Maendeleo endelevu ya shule yanatokana na usimamizi bora, walimu waliojitolea, wazazi wanaounga mkono, ushiriki wa jamii, nidhamu miongoni mwa wanafunzi, na utamaduni unaowahimiza wasichana kufikia uwezo wao kamili.',
     foundationStone: 'Jiwe la Msingi',
     laidBy: 'Liliwekwa na',
     foundationCaption:
