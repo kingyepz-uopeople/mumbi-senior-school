@@ -34,11 +34,11 @@ export function getNavigation(dict: Dictionary): NavItem[] {
       label: dict.nav.academics,
       href: '/academics',
       children: [
-        { label: dict.nav.academicsPathways, href: '/academics#pathways' },
         {
           label: dict.nav.academicsDepartments,
           href: '/academics#departments',
         },
+        { label: dict.nav.academicsPathways, href: '/academics#pathways' },
         {
           label: dict.nav.academicsKcseTarget,
           href: '/academics#kcse-target',

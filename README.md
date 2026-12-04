@@ -47,7 +47,7 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
    - School office notices, circulars, and downloads register.
 3. **About Us (`/about`):**
    - Historical background and transition to Mumbi Girls Senior School.
-   - Welcome messages from the Chief Principal, Mrs. Florence Wahito Thumbi, and the Dean of Studies, Mr. Kiruri (`/about#leadership-messages`).
+   - Messages from our Chief Principal's Desk: welcome from Mrs. Florence Wahito Thumbi (`/about/leadership-messages`). The Dean of Studies, Mr. Kiruri, opens Academic Departments (`/academics#departments`).
    - All 12 Core Values with their existing descriptions in editorial rows, serif names, blue icons, and hairline separators. Staggered scroll reveals use only opacity/transform via `ScrollRevealObserver`, with a static reduced-motion fallback.
    - Dual School Anthems card (English *School Anthem* & Kiswahili *Wimbo wa Shule*).
    - Roll of Principals timeline (1968 to Present).

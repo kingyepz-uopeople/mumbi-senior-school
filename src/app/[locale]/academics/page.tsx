@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import KcseResults from '@/components/academics/KcseResults';
 import KcseTarget from '@/components/academics/KcseTarget';
+import DeanMessage from '@/components/academics/DeanMessage';
 import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
 import PageHero from '@/components/shared/PageHero';
 import SectionStemBackdrop from '@/components/shared/SectionStemBackdrop';
@@ -48,54 +49,7 @@ export default async function AcademicsPage({
         ]}
       />
 
-      {/* 1. CBC Pathways */}
-      <section
-        id="pathways"
-        aria-labelledby="academics-pathways-heading"
-        className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
-      >
-        <SectionStemBackdrop variant="stem" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-            <div className="lg:col-span-7">
-              <div data-reveal="" className="max-w-2xl mb-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
-                  {dict.academics.pathwaysKicker}
-                </p>
-                <BlurRevealHeading
-                  id="academics-pathways-heading"
-                  seed="academics-pathways"
-                  className="font-serif text-2xl sm:text-3xl font-bold text-slate-900"
-                >
-                  {dict.academics.pathwaysHeading}
-                </BlurRevealHeading>
-                <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
-                  {fill(dict.academics.pathwaysIntro, { name: schoolInfo.name })}
-                </p>
-              </div>
-
-              <div data-reveal="" data-reveal-delay="1">
-                <PathwaysTabs idPrefix="academics-pathway" />
-              </div>
-            </div>
-
-            <figure data-reveal="" className="m-0 lg:col-span-5">
-              <div className="relative w-full aspect-16/9 overflow-hidden bg-slate-100 border border-slate-300">
-                <Image
-                  src="/images/school/academics-study.jpg"
-                  alt="Students studying together at classroom tables"
-                  width={1599}
-                  height={899}
-                  sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 40vw, 500px"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </figure>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. Academic Departments Directory */}
+      {/* 1. Academic Departments Directory, opening with the Dean of Studies */}
       <section
         id="departments"
         aria-labelledby="academics-departments-heading"
@@ -103,6 +57,9 @@ export default async function AcademicsPage({
       >
         <SectionStemBackdrop variant="laboratory" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="mb-14 border-b border-slate-200 pb-14 sm:mb-16 sm:pb-16">
+            <DeanMessage />
+          </div>
           <div data-reveal="" className="max-w-2xl mb-10">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
               {dict.academics.departmentsKicker}
@@ -151,6 +108,53 @@ export default async function AcademicsPage({
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. CBC Pathways */}
+      <section
+        id="pathways"
+        aria-labelledby="academics-pathways-heading"
+        className="relative scroll-mt-28 py-16 sm:py-20 bg-slate-bg border-b border-slate-200"
+      >
+        <SectionStemBackdrop variant="stem" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-7">
+              <div data-reveal="" className="max-w-2xl mb-8">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary mb-2">
+                  {dict.academics.pathwaysKicker}
+                </p>
+                <BlurRevealHeading
+                  id="academics-pathways-heading"
+                  seed="academics-pathways"
+                  className="font-serif text-2xl sm:text-3xl font-bold text-slate-900"
+                >
+                  {dict.academics.pathwaysHeading}
+                </BlurRevealHeading>
+                <p className="text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                  {fill(dict.academics.pathwaysIntro, { name: schoolInfo.name })}
+                </p>
+              </div>
+
+              <div data-reveal="" data-reveal-delay="1">
+                <PathwaysTabs idPrefix="academics-pathway" />
+              </div>
+            </div>
+
+            <figure data-reveal="" className="m-0 lg:col-span-5">
+              <div className="relative w-full aspect-16/9 overflow-hidden bg-slate-100 border border-slate-300">
+                <Image
+                  src="/images/school/academics-study.jpg"
+                  alt="Students studying together at classroom tables"
+                  width={1599}
+                  height={899}
+                  sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 40vw, 500px"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </figure>
           </div>
         </div>
       </section>
