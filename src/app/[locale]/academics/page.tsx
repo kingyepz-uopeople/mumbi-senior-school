@@ -7,7 +7,8 @@ import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
 import PageHero from '@/components/shared/PageHero';
 import SectionStemBackdrop from '@/components/shared/SectionStemBackdrop';
 import { PathwaysTabs } from '@/components/home/PathwaysPreview';
-import { departments, schoolInfo } from '@/data/mock-school-data';
+import { schoolInfo } from '@/data/mock-school-data';
+import { getDepartments } from '@/i18n/content';
 import { fill } from '@/i18n/fill';
 import { getLocaleDictionary } from '@/i18n/server';
 import { buildPageMetadata } from '@/lib/site';
@@ -32,7 +33,7 @@ export default async function AcademicsPage({
 }: {
   params: Promise<{ locale: string }>;
 }) {
-  const { dict } = await getLocaleDictionary(params);
+  const { locale, dict } = await getLocaleDictionary(params);
 
   return (
     <div className="bg-slate-bg">
@@ -77,7 +78,7 @@ export default async function AcademicsPage({
           </div>
 
           <div className="border-t-2 border-primary divide-y divide-slate-200 border-b border-slate-200">
-            {departments.map((dept) => (
+            {getDepartments(locale).map((dept) => (
               <article
                 key={dept.id}
                 data-reveal=""
