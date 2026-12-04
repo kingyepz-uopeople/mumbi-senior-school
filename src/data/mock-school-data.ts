@@ -828,7 +828,8 @@ export const faithGroups: Club[] = [
     description:
       'Interdenominational Christian worship, Bible study, choir practice, and peer fellowship.',
     icon: 'Cross',
-    // Message from the patron: add paragraphs here once Mr. Kihato supplies them.
+    // Message from the patron: once Mr. Kihato supplies it, use
+    // patronMessage: ['First paragraph.', 'Second paragraph.'],
     patronMessage: null,
   },
   {
@@ -841,7 +842,8 @@ export const faithGroups: Club[] = [
     description:
       'Catholic student fellowship holding weekly prayer, liturgy preparation, and service activities.',
     icon: 'Heart',
-    // Message from the patron: add paragraphs here once Mrs. Maina supplies them.
+    // Message from the patron: once Mrs. Maina supplies it, use
+    // patronMessage: ['First paragraph.', 'Second paragraph.'],
     patronMessage: null,
   },
   {

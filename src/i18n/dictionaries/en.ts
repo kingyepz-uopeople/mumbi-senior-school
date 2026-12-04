@@ -471,6 +471,7 @@ const en = {
     meets: 'Meets:',
     messageFrom: 'Message from the {role}',
     patronMessageLabel: 'Message from the Patron',
+    patronMessagesHeading: 'Messages from our Patrons',
     videoComingSoon: 'Activity video coming soon.',
     boardingWelfare: 'Boarding & welfare',
     sectionsAria: 'Student life sections',
