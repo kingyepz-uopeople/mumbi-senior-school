@@ -4,16 +4,26 @@ import Image from 'next/image';
 import { Target } from 'lucide-react';
 import { ArrowRight } from '@/components/icons';
 import { kcse2026Target } from '@/data/kcse';
+import { useRef, type CSSProperties } from 'react';
+import KcseCountUp from '@/components/shared/KcseCountUp';
+import { useScrollRevealOnce } from '@/components/shared/useScrollRevealOnce';
 import { useLocale } from '@/i18n/locale-context';
 import { fill } from '@/i18n/fill';
+import { KCSE_TARGET_ACCENT, kcseYearColor } from '@/lib/kcse-year-colors';
 
 export default function KcseTarget() {
   const { dict } = useLocale();
   const { year, schoolMean } = kcse2026Target;
+  const yearColor = kcseYearColor(year);
+  const rootRef = useRef<HTMLElement>(null);
+  const { phase, progressFor } = useScrollRevealOnce(rootRef, { itemCount: 1, threshold: 0.35 });
 
   return (
     <section
+      ref={rootRef}
       id="kcse-target"
+      data-kcse-reveal=""
+      data-state={phase}
       aria-labelledby="kcse-target-heading"
       className="scroll-mt-4 border-b border-slate-200 bg-white py-12 sm:py-16"
     >
@@ -37,8 +47,25 @@ export default function KcseTarget() {
                 {fill(dict.academics.kcseTargetHeading, { year })}
               </h2>
               <p className="mt-4 font-serif text-6xl leading-none font-bold tracking-tight tabular-nums sm:text-7xl lg:text-[5.5rem]">
-                {schoolMean}
+                <KcseCountUp value={schoolMean} progress={progressFor(0)} />
               </p>
+              <span
+                className="mt-4 block h-1.5 w-28 kcse-bar origin-left"
+                data-bar-kind="target"
+                style={
+                  {
+                    backgroundColor: yearColor.bar,
+                    '--kcse-year-bar': yearColor.bar,
+                    position: 'relative',
+                  } as CSSProperties
+                }
+                aria-hidden="true"
+              >
+                <span
+                  className="absolute top-1/2 right-0 h-3 w-0.5 -translate-y-1/2"
+                  style={{ backgroundColor: KCSE_TARGET_ACCENT }}
+                />
+              </span>
               <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-blue-100">
                 {dict.academics.targetMean}
               </p>

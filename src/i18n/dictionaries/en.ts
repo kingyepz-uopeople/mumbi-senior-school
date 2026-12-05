@@ -370,7 +370,7 @@ const en = {
     entries: 'Entries',
     mean: 'Mean',
     grade: 'Grade',
-    cPlusLegend: 'Dark blue marks C+ or higher',
+    cPlusLegend: 'Darker bars mark C+ or higher',
     fourYearTrend: 'Four-Year Trend (2022–2025)',
     multiYearSummary: 'Multi-Year KCSE Summary',
     multiYearBody:

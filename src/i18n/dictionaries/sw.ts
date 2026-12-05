@@ -374,7 +374,7 @@ const sw: Dictionary = {
     entries: 'Idadi',
     mean: 'Wastani',
     grade: 'Gredi',
-    cPlusLegend: 'Bluu iliyokolea inaonyesha C+ au juu',
+    cPlusLegend: 'Rangi iliyokolea inaonyesha C+ au juu',
     fourYearTrend: 'Mwelekeo wa Miaka Minne (2022–2025)',
     multiYearSummary: 'Muhtasari wa KCSE wa Miaka Mingi',
     multiYearBody:

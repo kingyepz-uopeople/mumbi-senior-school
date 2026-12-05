@@ -2931,12 +2931,12 @@ input[type='search']::-webkit-search-decoration {
   text-underline-offset: 4px;
 }
 
-/* ── KCSE mean-score trend table (About / School History) ─────
- * Visible at the final width and figures by default (SSR, no-JS, crawlers).
- * When JS is present and motion is allowed, rows fade/slide in and bars grow
- * from the left once, on scroll into view. Disabled under reduced motion.
- * Keyframes use `backwards` so the from-state applies during stagger delay,
- * even if the playing state is set in the same frame as the observer.
+/* ── KCSE reveal (About trend table + Academics results) ─────
+ * Final figures and bar widths are in the HTML by default (SSR, no-JS,
+ * crawlers). When JS is present and motion is allowed, rows fade/slide in
+ * and bars grow from the left once on scroll into view. Year colours are
+ * applied inline; the 2026 target bar is a lighter striped treatment.
+ * Disabled under prefers-reduced-motion and print.
  */
 @keyframes kcse-mean-row-in {
   from {
@@ -2959,11 +2959,13 @@ input[type='search']::-webkit-search-decoration {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  [data-kcse-reveal][data-state='playing'] .kcse-reveal-row,
   [data-kcse-means][data-state='playing'] .kcse-mean-row {
     animation: kcse-mean-row-in 480ms var(--ease-editorial) var(--row-delay, 0ms)
       backwards;
   }
 
+  [data-kcse-reveal][data-state='playing'] .kcse-bar,
   [data-kcse-means][data-state='playing'] .kcse-mean-bar {
     transform-origin: left center;
     animation: kcse-mean-bar-in var(--bar-duration, 1000ms) var(--ease-editorial)
@@ -2971,7 +2973,18 @@ input[type='search']::-webkit-search-decoration {
   }
 }
 
+.kcse-bar[data-bar-kind='target'] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--kcse-year-bar) 0 5px,
+    color-mix(in srgb, var(--kcse-year-bar) 55%, white) 5px 10px
+  );
+  background-color: var(--kcse-year-bar);
+}
+
 @media (prefers-reduced-motion: reduce), print {
+  [data-kcse-reveal] .kcse-reveal-row,
+  [data-kcse-reveal] .kcse-bar,
   [data-kcse-means] .kcse-mean-row,
   [data-kcse-means] .kcse-mean-bar {
     animation: none !important;
