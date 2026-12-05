@@ -57,14 +57,18 @@ const CLUB_LOGOS: Record<
     width: 2428,
     height: 2383,
   },
-  // Best official mark found: profile image of the Kenya National Drama &
-  // Film Festival YouTube channel, https://www.youtube.com/@kenyanationaldramafilmfestival
-  // (https://yt3.googleusercontent.com/i-2ZNEZr8PL6Ri84CfKcxa0RM-UqRad4ne--oub-wFdvLwecmkurIyA86Wtwk9fgm_TzmUeYcw=s1024-c-k-c0x00ffffff-no-rj)
+  // School-designed Drama & Theatre seal, based on the official Mumbi Girls
+  // Senior School logo in public/images/mumbi-logo.png (same option A style
+  // as the Journalism Club crest). The previous file was the official KNDFF
+  // YouTube avatar, which is a low-quality black square. No cleaner official
+  // high-res KNDFF mark was found on the Ministry of Education pages or
+  // official festival channels. Theatre-masks icon (UXWing "culture-cinema"):
+  //   https://uxwing.com/culture-cinema-icon/
   drama: {
-    src: '/images/clubs/kenya-national-drama-film-festival.png',
-    alt: 'Kenya National Drama and Film Festival logo',
-    width: 1024,
-    height: 1024,
+    src: '/images/clubs/mumbi-drama-theatre.png',
+    alt: 'Mumbi Girls Senior School Drama & Theatre crest',
+    width: 800,
+    height: 800,
   },
   // School-designed Journalism Club seal, based on the official Mumbi Girls
   // Senior School logo in public/images/mumbi-logo.png (Ian approved option A,
