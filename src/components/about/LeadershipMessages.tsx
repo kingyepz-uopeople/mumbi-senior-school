@@ -18,7 +18,7 @@ interface WelcomeLetterProps {
   paragraphs: string[];
   name: string;
   role: string;
-  photo: {
+  photo?: {
     src: string;
     alt: string;
     width: number;
@@ -39,6 +39,55 @@ export function WelcomeLetter({
   photo,
   action,
 }: WelcomeLetterProps) {
+  const letter = (
+    <>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+        {kicker}
+      </p>
+      <BlurRevealHeading
+        id={id}
+        seed={seed}
+        className="font-serif text-2xl leading-tight font-bold text-slate-900 sm:text-3xl lg:text-4xl"
+      >
+        {title}
+      </BlurRevealHeading>
+      <div className="mt-4 mb-6 h-0.5 w-10 bg-accent" aria-hidden="true" />
+
+      <div className="space-y-4 text-base leading-relaxed text-slate-700">
+        {paragraphs.map((paragraph) => (
+          <p key={paragraph.slice(0, 32)}>{paragraph}</p>
+        ))}
+      </div>
+
+      <div className="mt-8 flex flex-col justify-between gap-4 border-t border-slate-300 pt-6 sm:flex-row sm:items-end">
+        <div>
+          <p className="font-serif text-lg font-bold text-slate-900">{name}</p>
+          <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.1em] text-slate-600">
+            {role}
+          </p>
+        </div>
+        <LocaleLink
+          href={action.href}
+          className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-dark hover:underline hover:underline-offset-4"
+        >
+          <span>{action.label}</span>
+          <ArrowRight
+            className="h-4 w-4 shrink-0 stroke-[1.75]"
+            aria-hidden="true"
+          />
+        </LocaleLink>
+      </div>
+    </>
+  );
+
+  if (!photo) {
+    return (
+      <article className="max-w-3xl">
+        <div data-reveal="">{letter}</div>
+      </article>
+    );
+  }
+
   return (
     <article className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
       <div data-reveal="" className="w-full max-w-xs md:col-span-4">
@@ -60,42 +109,7 @@ export function WelcomeLetter({
       </div>
 
       <div data-reveal="" data-reveal-delay="1" className="max-w-2xl md:col-span-8">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-          {kicker}
-        </p>
-        <BlurRevealHeading
-          id={id}
-          seed={seed}
-          className="font-serif text-2xl leading-tight font-bold text-slate-900 sm:text-3xl lg:text-4xl"
-        >
-          {title}
-        </BlurRevealHeading>
-        <div className="mt-4 mb-6 h-0.5 w-10 bg-accent" aria-hidden="true" />
-
-        <div className="space-y-4 text-base leading-relaxed text-slate-700">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)}>{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-col justify-between gap-4 border-t border-slate-300 pt-6 sm:flex-row sm:items-end">
-          <div>
-            <p className="font-serif text-lg font-bold text-slate-900">{name}</p>
-            <p className="mt-0.5 text-xs font-medium uppercase tracking-[0.1em] text-slate-600">
-              {role}
-            </p>
-          </div>
-          <LocaleLink
-            href={action.href}
-            className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-primary-dark hover:underline hover:underline-offset-4"
-          >
-            <span>{action.label}</span>
-            <ArrowRight
-              className="h-4 w-4 shrink-0 stroke-[1.75]"
-              aria-hidden="true"
-            />
-          </LocaleLink>
-        </div>
+        {letter}
       </div>
     </article>
   );
@@ -136,13 +150,6 @@ export default function LeadershipMessages() {
           paragraphs={getWelcomeParagraphs(locale, 'principal')}
           name="Mrs. Florence Wahito Thumbi"
           role={fill(h.principalRole, { name: schoolInfo.name })}
-          photo={{
-            src: '/images/principal.png',
-            alt: `Portrait of Mrs. Florence Wahito Thumbi, Chief Principal of ${schoolInfo.name}`,
-            width: 1024,
-            height: 1052,
-            className: 'object-center',
-          }}
           action={{ href: '/about/leadership', label: h.principalAction }}
         />
       </div>

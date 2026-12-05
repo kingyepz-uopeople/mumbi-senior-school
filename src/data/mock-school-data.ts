@@ -516,7 +516,6 @@ export const principals: Principal[] = [
     name: 'Mrs. Florence Wahito Thumbi',
     period: 'January 2025 – Present',
     isCurrent: true,
-    image: '/images/principal.png',
   },
 ];
 
