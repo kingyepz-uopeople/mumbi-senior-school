@@ -528,9 +528,11 @@ const sw: Dictionary = {
     schoolDay: 'Siku ya shule',
     evening: 'Jioni',
     showingActivities: 'Inaonyesha {shown} kati ya {total} shughuli',
-    clubsKicker: 'Vikundi vya Alasiri na Wikendi',
+    clubsKicker: 'Vikundi vya Alasiri ya Alhamisi',
     clubsHeading: 'Vilabu na Harakati zilizo na Sare',
     clubsIntro: 'Vikundi vya wanafunzi, vilabu vya huduma, na harakati zilizo na sare.',
+    clubsScheduleNote:
+      'Vilabu hukutana kila Alhamisi kuanzia 16:30. Baadhi ya shughuli hufuata kalenda ya shughuli za ziada ya Wizara ya Elimu.',
     meets: 'Hukutana:',
     messageFrom: 'Ujumbe kutoka kwa {role}',
     patronMessageLabel: 'Ujumbe kutoka kwa Mlinzi',

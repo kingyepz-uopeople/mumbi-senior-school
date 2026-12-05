@@ -524,9 +524,11 @@ const en = {
     schoolDay: 'School day',
     evening: 'Evening',
     showingActivities: 'Showing {shown} of {total} activities',
-    clubsKicker: 'Afternoon & Weekend Societies',
+    clubsKicker: 'Thursday Afternoon Societies',
     clubsHeading: 'Clubs & Uniformed Movements',
     clubsIntro: 'Student societies, service clubs, and uniformed movements.',
+    clubsScheduleNote:
+      'Clubs meet on Thursdays from 4:30 pm. Some activities follow the Ministry of Education co-curricular calendar.',
     meets: 'Meets:',
     messageFrom: 'Message from the {role}',
     patronMessageLabel: 'Message from the Patron',

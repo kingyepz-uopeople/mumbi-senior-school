@@ -642,7 +642,7 @@ export const clubs: Club[] = [
     name: 'Scout Association',
     category: 'Movement',
     patron: 'Ms. Ndathi',
-    meetingDay: 'Saturday, 14:00',
+    meetingDay: 'Thursday, 16:30',
     description:
       'Parade drills, campcraft, outdoor skills, and community service under the Kenya Scouts Association programme.',
     icon: 'Compass',
@@ -652,7 +652,7 @@ export const clubs: Club[] = [
     name: 'St. John Ambulance',
     category: 'Movement',
     patron: 'Mr. David Maina',
-    meetingDay: 'Saturday, 14:00',
+    meetingDay: 'Thursday, 16:30',
     description:
       'First-aid certification, emergency response drills, and duty cover during school sports and assemblies.',
     icon: 'HeartPulse',
@@ -662,7 +662,7 @@ export const clubs: Club[] = [
     name: 'Kenya Red Cross',
     category: 'Movement',
     patron: 'Mrs. Agnes Njeri',
-    meetingDay: 'Wednesday, 16:30',
+    meetingDay: 'Thursday, 16:30',
     description:
       'First-aid awareness, peer health education, disaster preparedness, and local welfare drives.',
     icon: 'Cross',
@@ -671,8 +671,8 @@ export const clubs: Club[] = [
     id: 'journalism',
     name: 'Journalism Club',
     category: 'Club',
-    patron: 'Mr. Peter Ochieng',
-    meetingDay: 'Tuesday, 16:30',
+    patron: 'Mr. Waiharo',
+    meetingDay: 'Thursday, 16:30',
     description:
       'Term newsletter reporting, assembly news briefs, debating, writing practice, and event photography.',
     icon: 'Newspaper',
@@ -681,31 +681,21 @@ export const clubs: Club[] = [
     id: 'drama',
     name: 'Drama & Theatre',
     category: 'Club',
-    patron: 'Mrs. Lucy Waithera',
-    meetingDay: 'Monday, 16:30',
+    patron: 'Mr. Mwaura',
+    meetingDay: 'Thursday, 16:30',
     description:
       'Stage plays, spoken word, choral verse, and rehearsals for the Kenya Schools and Colleges Drama and Music Festivals.',
     icon: 'Theater',
   },
   {
     id: 'wildlife',
-    name: 'Wildlife Club',
+    name: 'Wildlife & Environmental Club',
     category: 'Club',
-    patron: 'Mr. Joseph Kamau',
+    patron: 'Ms. Ndathi',
     meetingDay: 'Thursday, 16:30',
     description:
       'Tree planting on school grounds, environmental conservation projects, and field study trips.',
     icon: 'TreePine',
-  },
-  {
-    id: 'integrity',
-    name: 'Integrity Club',
-    category: 'Club',
-    patron: 'Mrs. Beatrice Muthoni',
-    meetingDay: 'Friday, 16:30',
-    description:
-      'Peer discussions on honesty, school rules, ethical conduct, and civic responsibility.',
-    icon: 'Shield',
   },
 ];
 

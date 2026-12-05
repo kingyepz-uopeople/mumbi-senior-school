@@ -17,11 +17,13 @@ export function SectionIntro({
   kicker,
   title,
   description,
+  note,
 }: {
   id: string;
   kicker: string;
   title: string;
   description: string;
+  note?: string;
 }) {
   return (
     <div data-reveal="" className="mb-8 max-w-3xl">
@@ -37,6 +39,11 @@ export function SectionIntro({
       <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
         {description}
       </p>
+      {note ? (
+        <p className="mt-3 text-sm leading-relaxed text-slate-700 sm:text-base">
+          {note}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -86,7 +93,7 @@ export function LifePreviewCard({
   description: string;
   photo?: { src: string; alt: string };
   artKind?: ProspectusArtKey;
-  logo?: { src: string; alt: string };
+  logo?: { src: string; alt: string; width: number; height: number };
   chipsLabel?: string;
   chips?: string[];
   footer?: ReactNode;
@@ -110,14 +117,17 @@ export function LifePreviewCard({
             <span className="pathway-placeholder-orbit" />
             <span className="pathway-placeholder-mark" />
             {logo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={logo.src}
-                alt=""
-                width={160}
-                height={112}
-                className="absolute inset-0 m-auto max-h-24 max-w-[78%] w-auto object-contain drop-shadow-md sm:max-h-28"
-              />
+              <span className="club-crest-frame">
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={logo.width}
+                  height={logo.height}
+                  quality={95}
+                  sizes="160px"
+                  className="club-crest-image"
+                />
+              </span>
             ) : artKind ? (
               <ProspectusCardArt
                 kind={artKind}
