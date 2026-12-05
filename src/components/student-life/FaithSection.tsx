@@ -17,6 +17,22 @@ const FAITH_ART: Record<string, ProspectusArtKey> = {
   muslim: 'muslim-association',
 };
 
+// School-designed Muslim Student Association seal, based on the official
+// Mumbi Girls Senior School logo (same circular-seal style as the Journalism
+// Club crest). Arabic wording should be confirmed by a Muslim patron or
+// teacher before the mark is treated as final.
+const FAITH_LOGOS: Record<
+  string,
+  { src: string; alt: string; width: number; height: number }
+> = {
+  muslim: {
+    src: '/images/clubs/mumbi-muslim-student-association.png',
+    alt: 'Mumbi Girls Senior School Muslim Student Association crest',
+    width: 800,
+    height: 800,
+  },
+};
+
 /** Editorial band of patron messages. Hidden when every group has no text.
  *  The Muslim association has no patron, so it is never included. */
 function PatronBand({
@@ -105,6 +121,8 @@ export default function FaithSection() {
               title={group.name}
               description={group.description}
               artKind={FAITH_ART[group.id]}
+              logo={FAITH_LOGOS[group.id]}
+              crestFill={Boolean(FAITH_LOGOS[group.id])}
               chipsLabel={e.patron}
               chips={[group.patron, group.meetingDay]}
             />

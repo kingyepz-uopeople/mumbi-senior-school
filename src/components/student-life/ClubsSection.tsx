@@ -66,6 +66,15 @@ const CLUB_LOGOS: Record<
     width: 1024,
     height: 1024,
   },
+  // School-designed Journalism Club seal, based on the official Mumbi Girls
+  // Senior School logo in public/images/mumbi-logo.png (Ian approved option A,
+  // circular seal). No official external school-journalism body mark was found.
+  journalism: {
+    src: '/images/clubs/mumbi-journalism-club.png',
+    alt: 'Mumbi Girls Senior School Journalism Club crest',
+    width: 800,
+    height: 800,
+  },
 };
 
 export default function ClubsSection() {
