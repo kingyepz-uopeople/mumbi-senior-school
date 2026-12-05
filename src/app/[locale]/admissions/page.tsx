@@ -15,7 +15,30 @@ import { STUDENT_LIFE_ROUTES } from '@/data/student-life-routes';
 const placementPortalUrl = 'https://placement.education.go.ke/';
 const schoolOfficeHref = '/contact#school-office';
 
-const uniformPhotos = [
+type UniformPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  captionKey:
+    | 'uniformShirtCaption'
+    | 'uniformSkirtCaption'
+    | 'uniformTracksuitCaption'
+    | 'uniformSocksNavyCaption'
+    | 'uniformSocksRoyalCaption'
+    | 'uniformPulloverWhiteCaption'
+    | 'uniformPulloverSkyCaption';
+  altKey:
+    | 'uniformShirtAlt'
+    | 'uniformSkirtAlt'
+    | 'uniformTracksuitAlt'
+    | 'uniformSocksNavyAlt'
+    | 'uniformSocksRoyalAlt'
+    | 'uniformPulloverWhiteAlt'
+    | 'uniformPulloverSkyAlt';
+  imageClassName?: string;
+};
+
+const uniformPhotos: UniformPhoto[] = [
   {
     src: '/images/school/grade-10-uniform-shirt.jpg',
     width: 768,
@@ -32,10 +55,12 @@ const uniformPhotos = [
   },
   {
     src: '/images/school/uniform-grey-tracksuit.jpg',
-    width: 384,
-    height: 359,
+    width: 1376,
+    height: 768,
     captionKey: 'uniformTracksuitCaption',
     altKey: 'uniformTracksuitAlt',
+    // Match the photo's light-grey edge so 4:5 letterboxing does not flash white.
+    imageClassName: 'bg-[#ebeae5]',
   },
   {
     src: '/images/school/uniform-socks-navy.jpg',
@@ -403,7 +428,7 @@ async function AdmissionsContent({
                   height={photo.height}
                   quality={95}
                   sizes="(max-width: 768px) 42vw, (max-width: 1024px) 28vw, 220px"
-                  className="block aspect-[4/5] h-auto w-full object-contain bg-white"
+                  className={`block aspect-[4/5] h-auto w-full object-contain ${photo.imageClassName ?? 'bg-white'}`}
                 />
                 <figcaption className="border-t border-slate-200 px-2 py-2 sm:px-3">
                   <span className="block text-[0.7rem] leading-snug text-slate-600 sm:text-xs">
