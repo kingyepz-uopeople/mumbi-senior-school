@@ -1,9 +1,16 @@
 'use client';
 
+import { useRef, type CSSProperties } from 'react';
 import { ArrowDown } from '@/components/icons';
+import KcseCountUp from '@/components/shared/KcseCountUp';
+import {
+  KCSE_BAR_DURATION_MS,
+  useScrollRevealOnce,
+} from '@/components/shared/useScrollRevealOnce';
 import { formatCPlusShare, kcseReports, type KcseReport } from '@/data/kcse';
 import { fill } from '@/i18n/fill';
 import { useLocale } from '@/i18n/locale-context';
+import { kcseYearBarMuted, kcseYearColor } from '@/lib/kcse-year-colors';
 
 interface KcsePerformanceProps {
   report: KcseReport;
@@ -23,29 +30,54 @@ export default function KcsePerformance({
   const largestGradeCount = Math.max(...grades.map((grade) => grade.count));
   const leadingStream = streams[0];
   const topPerformer = topPerformers[0];
+  const yearColor = kcseYearColor(year);
+  const mutedBar = kcseYearBarMuted(year);
+
+  const highlightsRef = useRef<HTMLDListElement>(null);
+  const gradesRef = useRef<HTMLElement>(null);
+  const streamsRef = useRef<HTMLElement>(null);
 
   const highlights = [
     {
       label: dict.academics.schoolMean,
-      value: meanPoints,
+      value: String(meanPoints),
       detail: `Overall grade ${meanGrade}`,
     },
     {
       label: dict.academics.candidates,
-      value: candidateCount,
+      value: String(candidateCount),
       detail: `Across ${streams.length} Form 4 streams`,
     },
     {
       label: dict.academics.cPlusOrHigher,
-      value: cPlusOrHigher,
+      value: String(cPlusOrHigher),
       detail: `${cPlusShare} of all candidates`,
     },
     {
       label: dict.academics.highestScore,
-      value: topPerformer.points,
+      value: String(topPerformer.points),
       detail: `Total points · Grade ${topPerformer.meanGrade}`,
     },
   ];
+
+  const highlightsReveal = useScrollRevealOnce(highlightsRef, {
+    itemCount: highlights.length,
+    staggerMs: 100,
+    replayKey: year,
+    threshold: 0.3,
+  });
+  const gradesReveal = useScrollRevealOnce(gradesRef, {
+    itemCount: grades.length,
+    staggerMs: 70,
+    replayKey: year,
+    threshold: 0.25,
+  });
+  const streamsReveal = useScrollRevealOnce(streamsRef, {
+    itemCount: streams.length,
+    staggerMs: 90,
+    replayKey: year,
+    threshold: 0.25,
+  });
 
   return (
     <section
@@ -89,26 +121,40 @@ export default function KcsePerformance({
             aria-labelledby="kcse-year-picker-label"
             className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3"
           >
-            {kcseReports.map((option) => (
-              <button
-                key={option.year}
-                type="button"
-                aria-pressed={year === option.year}
-                onClick={() => onYearChange(option.year)}
-                className={`rounded-lg border px-3 py-2.5 text-left transition-colors sm:px-4 ${
-                  year === option.year
-                    ? 'border-primary bg-blue-50 text-primary-dark ring-1 ring-primary'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-primary'
-                }`}
-              >
-                <span className="block text-sm font-bold">
-                  {fill(dict.home.kcseYear, { year: option.year })}
-                </span>
-                <span className="block text-xs text-slate-600 tabular-nums">
-                  {dict.academics.mean} {option.meanPoints} ({option.meanGrade})
-                </span>
-              </button>
-            ))}
+            {kcseReports.map((option) => {
+              const color = kcseYearColor(option.year);
+              const selected = year === option.year;
+              return (
+                <button
+                  key={option.year}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => onYearChange(option.year)}
+                  className={`rounded-lg border px-3 py-2.5 text-left transition-colors sm:px-4 ${
+                    selected
+                      ? 'bg-blue-50 text-slate-900 ring-1'
+                      : 'border-slate-200 bg-white text-slate-800 hover:border-primary'
+                  }`}
+                  style={
+                    selected
+                      ? { borderColor: color.bar, boxShadow: `0 0 0 1px ${color.bar}` }
+                      : undefined
+                  }
+                >
+                  <span className="flex items-center gap-2 text-sm font-bold">
+                    <span
+                      className="size-2 shrink-0 rounded-full"
+                      style={{ backgroundColor: color.bar }}
+                      aria-hidden="true"
+                    />
+                    {fill(dict.home.kcseYear, { year: option.year })}
+                  </span>
+                  <span className="block text-xs text-slate-600 tabular-nums">
+                    {dict.academics.mean} {option.meanPoints} ({option.meanGrade})
+                  </span>
+                </button>
+              );
+            })}
           </div>
           <p role="status" className="sr-only">
             Showing {year} KCSE results for {candidateCount} candidates. School mean {meanPoints}, grade{' '}
@@ -116,57 +162,101 @@ export default function KcsePerformance({
           </p>
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <dl
+          ref={highlightsRef}
+          data-kcse-reveal=""
+          data-state={highlightsReveal.phase}
+          className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4"
+        >
           {highlights.map(({ label, value, detail }, index) => (
             <div
               key={label}
-              className={`flex flex-col rounded-lg border p-4 sm:p-5 ${
-                index === 0
-                  ? 'border-primary-dark bg-primary-dark text-white'
-                  : 'border-slate-200 bg-white text-slate-900'
+              className={`kcse-reveal-row flex flex-col rounded-lg border p-4 sm:p-5 ${
+                index === 0 ? 'text-white' : 'border-slate-200 bg-white text-slate-900'
               }`}
+              style={
+                {
+                  '--row-delay': `${index * 100}ms`,
+                  ...(index === 0
+                    ? { backgroundColor: yearColor.ink, borderColor: yearColor.ink }
+                    : undefined),
+                } as CSSProperties
+              }
             >
               <dt
                 className={`text-xs font-semibold uppercase tracking-[0.1em] ${index === 0 ? 'text-blue-100' : 'text-slate-600'}`}
               >
                 {label}
               </dt>
-              <dd className="mt-2 font-serif text-3xl leading-none font-bold tabular-nums sm:text-4xl">{value}</dd>
+              <dd
+                className="mt-2 font-serif text-3xl leading-none font-bold tabular-nums sm:text-4xl"
+                style={index === 0 ? undefined : { color: yearColor.ink }}
+              >
+                <KcseCountUp value={value} progress={highlightsReveal.progressFor(index)} />
+              </dd>
               <dd className={`mt-2 text-xs ${index === 0 ? 'text-blue-50' : 'text-slate-600'}`}>{detail}</dd>
             </div>
           ))}
         </dl>
 
         <div className="mt-6 grid items-start gap-4 lg:grid-cols-2 lg:gap-6">
-          <section aria-labelledby="kcse-grade-heading" className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
+          <section
+            ref={gradesRef}
+            data-kcse-reveal=""
+            data-state={gradesReveal.phase}
+            aria-labelledby="kcse-grade-heading"
+            className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6"
+          >
             <h3 id="kcse-grade-heading" className="font-serif text-xl font-bold text-slate-900">
               {dict.academics.gradeDistribution}
             </h3>
             <p className="mt-1 text-sm text-slate-600">Number of candidates in each grade awarded.</p>
             <ul role="list" className="mt-5 space-y-2.5">
-              {grades.map(({ grade, gradePoints, count }) => (
+              {grades.map(({ grade, gradePoints, count }, index) => (
                 <li
                   key={grade}
-                  className="grid grid-cols-[2rem_1fr_2rem] items-center gap-2 text-sm tabular-nums sm:gap-3"
+                  className="kcse-reveal-row grid grid-cols-[2rem_1fr_2rem] items-center gap-2 text-sm tabular-nums sm:gap-3"
+                  style={
+                    {
+                      '--row-delay': `${index * 70}ms`,
+                      '--bar-delay': `${index * 70}ms`,
+                      '--bar-duration': `${KCSE_BAR_DURATION_MS}ms`,
+                    } as CSSProperties
+                  }
                 >
                   <span className="font-semibold text-slate-800">{grade}</span>
                   <div className="h-2.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
                     <div
-                      className={`h-full rounded-full ${gradePoints >= 7 ? 'bg-primary' : 'bg-blue-300'}`}
-                      style={{ width: `${(count / largestGradeCount) * 100}%` }}
+                      className="kcse-bar h-full rounded-full origin-left"
+                      style={{
+                        width: `${(count / largestGradeCount) * 100}%`,
+                        backgroundColor: gradePoints >= 7 ? yearColor.bar : mutedBar,
+                      }}
                     />
                   </div>
-                  <span className="text-right font-medium text-slate-700">{count}</span>
+                  <span className="text-right font-medium text-slate-700">
+                    <KcseCountUp value={String(count)} progress={gradesReveal.progressFor(index)} />
+                  </span>
                 </li>
               ))}
             </ul>
             <p className="mt-4 flex items-center gap-2 text-xs text-slate-600">
-              <span className="size-2.5 rounded-full bg-primary" aria-hidden="true" />
+              <span
+                className="size-2.5 rounded-full"
+                style={{ backgroundColor: yearColor.bar }}
+                aria-hidden="true"
+              />
               {dict.academics.cPlusLegend}
             </p>
           </section>
 
-          <section aria-labelledby="kcse-stream-heading" className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6">
+          <section
+            ref={streamsRef}
+            data-kcse-reveal=""
+            data-state={streamsReveal.phase}
+            aria-labelledby="kcse-stream-heading"
+            className="rounded-lg border border-slate-200 bg-white p-4 sm:p-6"
+          >
             <h3 id="kcse-stream-heading" className="font-serif text-xl font-bold text-slate-900">
               {dict.academics.resultsByStream}
             </h3>
@@ -195,13 +285,21 @@ export default function KcsePerformance({
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
-                {streams.map(({ name, entries, meanPoints, meanGrade }) => (
-                  <tr key={name} className={name === leadingStream.name ? 'bg-blue-50' : undefined}>
+                {streams.map(({ name, entries, meanPoints, meanGrade }, index) => (
+                  <tr
+                    key={name}
+                    className={`kcse-reveal-row ${name === leadingStream.name ? 'bg-blue-50' : ''}`}
+                    style={{ '--row-delay': `${index * 90}ms` } as CSSProperties}
+                  >
                     <th scope="row" className="p-2 font-semibold text-slate-900">
                       {name}
                     </th>
-                    <td className="p-2 text-right text-slate-700">{entries}</td>
-                    <td className="p-2 text-right text-slate-700">{meanPoints}</td>
+                    <td className="p-2 text-right text-slate-700">
+                      <KcseCountUp value={String(entries)} progress={streamsReveal.progressFor(index)} />
+                    </td>
+                    <td className="p-2 text-right font-medium" style={{ color: yearColor.ink }}>
+                      <KcseCountUp value={String(meanPoints)} progress={streamsReveal.progressFor(index)} />
+                    </td>
                     <td className="p-2 text-right font-semibold text-primary-dark">{meanGrade}</td>
                   </tr>
                 ))}

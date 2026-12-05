@@ -2930,3 +2930,66 @@ input[type='search']::-webkit-search-decoration {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* ── KCSE reveal (About trend table + Academics results) ─────
+ * Final figures and bar widths are in the HTML by default (SSR, no-JS,
+ * crawlers). When JS is present and motion is allowed, rows fade/slide in
+ * and bars grow from the left once on scroll into view. Year colours are
+ * applied inline; the 2026 target bar is a lighter striped treatment.
+ * Disabled under prefers-reduced-motion and print.
+ */
+@keyframes kcse-mean-row-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kcse-mean-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-kcse-reveal][data-state='playing'] .kcse-reveal-row,
+  [data-kcse-means][data-state='playing'] .kcse-mean-row {
+    animation: kcse-mean-row-in 480ms var(--ease-editorial) var(--row-delay, 0ms)
+      backwards;
+  }
+
+  [data-kcse-reveal][data-state='playing'] .kcse-bar,
+  [data-kcse-means][data-state='playing'] .kcse-mean-bar {
+    transform-origin: left center;
+    animation: kcse-mean-bar-in var(--bar-duration, 1000ms) var(--ease-editorial)
+      var(--bar-delay, 0ms) backwards;
+  }
+}
+
+.kcse-bar[data-bar-kind='target'] {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--kcse-year-bar) 0 5px,
+    color-mix(in srgb, var(--kcse-year-bar) 55%, white) 5px 10px
+  );
+  background-color: var(--kcse-year-bar);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-kcse-reveal] .kcse-reveal-row,
+  [data-kcse-reveal] .kcse-bar,
+  [data-kcse-means] .kcse-mean-row,
+  [data-kcse-means] .kcse-mean-bar {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

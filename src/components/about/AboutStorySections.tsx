@@ -2,12 +2,12 @@ import Image from "next/image";
 import BlurRevealHeading from "@/components/shared/BlurRevealHeading";
 import SectionStemBackdrop from "@/components/shared/SectionStemBackdrop";
 import {
-  ABOUT_KCSE_MEAN_SCALE,
   aboutKcseMeans,
   aboutProfile,
   schoolInfo,
 } from "@/data/mock-school-data";
 import { fill } from "@/i18n/fill";
+import KcseMeansTrendTable from "@/components/about/KcseMeansTrendTable";
 import LocaleLink from "@/i18n/LocaleLink";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -279,86 +279,16 @@ export function AboutStorySections({ dict }: { dict: Dictionary }) {
             </p>
           </div>
 
-          <div
-            data-reveal=""
-            className="max-w-3xl bg-white border border-slate-200 border-t-2 border-t-primary overflow-hidden"
-          >
-            <table className="w-full text-left border-collapse tabular-nums">
-              <caption className="sr-only">{a.performanceCaption}</caption>
-              <thead>
-                <tr className="bg-primary-dark text-white text-xs uppercase tracking-[0.08em]">
-                  <th scope="col" className="py-3 px-4 sm:px-5 font-semibold">
-                    {a.performanceYear}
-                  </th>
-                  <th
-                    scope="col"
-                    className="py-3 px-4 sm:px-5 font-semibold text-right"
-                  >
-                    {a.performanceMean}
-                  </th>
-                  <th scope="col" className="py-3 px-4 sm:px-5 font-semibold">
-                    {a.performanceNote}
-                  </th>
-                  <th
-                    scope="col"
-                    className="py-3 px-4 sm:px-5 font-semibold hidden sm:table-cell"
-                  >
-                    <span className="sr-only">{a.performanceMean}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 text-sm text-slate-800">
-                {aboutKcseMeans.map((row) => {
-                  const width = `${Math.min(
-                    100,
-                    (row.barValue / ABOUT_KCSE_MEAN_SCALE) * 100,
-                  )}%`;
-                  const isTarget = row.kind === "target";
-
-                  return (
-                    <tr
-                      key={row.year}
-                      className={isTarget ? "bg-primary/[0.04]" : "bg-white"}
-                    >
-                      <th
-                        scope="row"
-                        className="py-3.5 px-4 sm:px-5 font-serif font-bold text-slate-900"
-                      >
-                        {row.year}
-                      </th>
-                      <td className="py-3.5 px-4 sm:px-5 text-right font-semibold text-primary">
-                        {row.meanLabel}
-                      </td>
-                      <td className="py-3.5 px-4 sm:px-5">
-                        {isTarget ? (
-                          <span className="text-xs font-semibold uppercase tracking-[0.08em] text-primary">
-                            {a.performanceTarget}
-                          </span>
-                        ) : (
-                          <span className="text-xs text-slate-600">
-                            {a.performanceResult}
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-3.5 pr-4 sm:pr-5 hidden sm:table-cell w-[40%]">
-                        <div
-                          className="h-2 w-full bg-slate-100"
-                          aria-hidden="true"
-                        >
-                          <div
-                            className={
-                              isTarget ? "h-2 bg-primary/45" : "h-2 bg-primary"
-                            }
-                            style={{ width }}
-                          />
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+          <KcseMeansTrendTable
+            labels={{
+              caption: a.performanceCaption,
+              year: a.performanceYear,
+              mean: a.performanceMean,
+              note: a.performanceNote,
+              result: a.performanceResult,
+              target: a.performanceTarget,
+            }}
+          />
 
           <p className="max-w-3xl mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
             {a.performanceCaption}
