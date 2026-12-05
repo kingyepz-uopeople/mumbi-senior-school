@@ -102,7 +102,6 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
 Drop JPG files at the paths below and rebuild/redeploy — pages detect them automatically without code changes (see [`public/images/README.md`](public/images/README.md) for recommended dimensions):
 
 - **Homepage campus hero:** `public/images/school/hero-assembly.jpg`
-- **Chief Principal portrait:** `public/images/principal.jpg`
 - **Campus location (`/contact`):** `public/images/school/gallery-campus-gate.jpg`
 - **Photo gallery (`/gallery`):** See the [photo guide](public/images/README.md#gallery-photographs-gallery) for the current campus and event album files.
 
