@@ -7,6 +7,10 @@ import LocaleLink from '@/i18n/LocaleLink';
 import ProspectusCardArt, {
   type ProspectusArtKey,
 } from '@/components/shared/ProspectusCardArt';
+import {
+  type PatronGender,
+  resolvePatronAvatar,
+} from '@/lib/patron-avatar';
 
 export function SectionIntro({
   id,
@@ -167,26 +171,110 @@ export function LifePreviewCard({
   );
 }
 
+export function PatronAvatar({
+  patron,
+  image,
+  gender,
+  size = 'md',
+}: {
+  patron: string;
+  image?: string | null;
+  gender?: PatronGender | null;
+  size?: 'sm' | 'md';
+}) {
+  const avatar = resolvePatronAvatar({ patron, image, gender });
+  const dim = size === 'sm' ? 'size-7' : 'size-11';
+  const px = size === 'sm' ? 28 : 44;
+
+  if (avatar.kind === 'photo' || avatar.kind === 'icon') {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- local SVG or patron portrait in a fixed circle
+      <img
+        src={avatar.src}
+        alt="Patron avatar"
+        width={px}
+        height={px}
+        className={`${dim} shrink-0 rounded-full object-cover`}
+      />
+    );
+  }
+
+  return (
+    <span
+      className={`${dim} inline-flex shrink-0 items-center justify-center rounded-full bg-primary font-semibold tracking-wide text-white ${size === 'sm' ? 'text-[0.65rem]' : 'text-[0.8rem]'}`}
+      aria-hidden="true"
+    >
+      {avatar.initials}
+    </span>
+  );
+}
+
 export function PatronMessageBlock({
   label,
   patron,
+  role,
   message,
+  image,
+  gender,
+  variant = 'compact',
 }: {
   label: string;
   patron: string;
+  role?: string;
   message?: string[] | null;
+  image?: string | null;
+  gender?: PatronGender | null;
+  variant?: 'band' | 'compact';
 }) {
   if (!message || message.length === 0) return null;
+
+  const compact = variant === 'compact';
+
   return (
-    <aside className="mt-4 border border-slate-200 border-l-2 border-l-primary bg-slate-bg/70 px-3.5 py-3">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-primary">
-        {label}
-      </p>
-      <p className="mt-1 text-xs font-semibold text-slate-800">{patron}</p>
-      <div className="mt-2 space-y-2 text-sm leading-relaxed text-slate-600">
+    <aside
+      className={
+        compact
+          ? 'mt-4 rounded-xl border border-[rgb(219_228_239/95%)] bg-white px-3.5 py-3 shadow-[0_6px_24px_-8px_rgb(15_23_42/8%),0_1px_3px_rgb(15_23_42/4%)]'
+          : 'rounded-[1.25rem] border border-[rgb(219_228_239/95%)] bg-white px-6 py-6 shadow-[0_6px_24px_-8px_rgb(15_23_42/8%),0_1px_3px_rgb(15_23_42/4%)] sm:px-8 sm:py-7'
+      }
+    >
+      <div className={compact ? 'flex items-center gap-2.5' : 'flex items-center gap-3.5'}>
+        <PatronAvatar
+          patron={patron}
+          image={image}
+          gender={gender}
+          size={compact ? 'sm' : 'md'}
+        />
+        <p
+          className={
+            compact
+              ? 'text-[10px] font-bold uppercase tracking-[0.12em] text-primary'
+              : 'text-[11px] font-bold uppercase tracking-[0.12em] text-primary'
+          }
+        >
+          {label}
+        </p>
+      </div>
+      <div
+        className={
+          compact
+            ? 'mt-2.5 space-y-2 font-serif text-sm leading-relaxed text-slate-700'
+            : 'mt-4 space-y-3 font-serif text-lg leading-snug text-slate-800 sm:text-xl'
+        }
+      >
         {message.map((paragraph) => (
           <p key={paragraph.slice(0, 40)}>{paragraph}</p>
         ))}
+      </div>
+      <div
+        className={
+          compact
+            ? 'mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 border-t border-slate-200 pt-2.5 text-xs'
+            : 'mt-5 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-slate-200 pt-4 text-sm'
+        }
+      >
+        <span className="font-semibold text-slate-900">{patron}</span>
+        {role ? <span className="text-slate-500">{role}</span> : null}
       </div>
     </aside>
   );
