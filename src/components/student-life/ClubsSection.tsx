@@ -6,6 +6,7 @@ import SpotlightCardGroup from '@/components/shared/SpotlightCardGroup';
 import { type ProspectusArtKey } from '@/components/shared/ProspectusCardArt';
 import {
   LifePreviewCard,
+  PatronMessageBlock,
   SectionIntro,
 } from '@/components/student-life/shared';
 import { getClubs } from '@/i18n/content';
@@ -76,6 +77,17 @@ export default function ClubsSection() {
                 logo={CLUB_LOGOS[club.id]}
                 chipsLabel={e.patron}
                 chips={[club.patron, club.meetingDay]}
+                footer={
+                  <PatronMessageBlock
+                    label={e.patronMessageLabel}
+                    patron={club.patron}
+                    role={club.name}
+                    message={club.patronMessage}
+                    image={club.patronImage}
+                    gender={club.patronGender}
+                    variant="compact"
+                  />
+                }
               />
             </article>
           ))}

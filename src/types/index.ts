@@ -93,6 +93,13 @@ export interface Club {
    * nothing renders; paragraphs supplied by the patron appear on the card.
    */
   patronMessage?: string[] | null;
+  /** Optional portrait of the patron. When omitted, a gender-matched UXWing avatar or initials are used. */
+  patronImage?: string;
+  /**
+   * Optional explicit gender for the fallback avatar. When omitted, inferred
+   * from a Mr / Mrs / Ms / Miss / Madam prefix on the patron's name.
+   */
+  patronGender?: 'female' | 'male';
 }
 
 export interface GamesDepartmentMessage {

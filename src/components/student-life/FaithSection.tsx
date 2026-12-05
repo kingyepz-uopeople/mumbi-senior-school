@@ -4,7 +4,11 @@ import { useMemo } from 'react';
 import { useLocale } from '@/i18n/locale-context';
 import SpotlightCardGroup from '@/components/shared/SpotlightCardGroup';
 import { type ProspectusArtKey } from '@/components/shared/ProspectusCardArt';
-import { LifePreviewCard, SectionIntro } from '@/components/student-life/shared';
+import {
+  LifePreviewCard,
+  PatronMessageBlock,
+  SectionIntro,
+} from '@/components/student-life/shared';
 import { getFaithGroups } from '@/i18n/content';
 
 const FAITH_ART: Record<string, ProspectusArtKey> = {
@@ -17,14 +21,18 @@ const FAITH_ART: Record<string, ProspectusArtKey> = {
  *  The Muslim association has no patron, so it is never included. */
 function PatronBand({
   heading,
+  label,
   groups,
 }: {
   heading: string;
+  label: string;
   groups: {
     id: string;
     name: string;
     patron: string;
     message?: string[] | null;
+    patronImage?: string;
+    patronGender?: 'female' | 'male';
   }[];
 }) {
   const withMessage = groups.flatMap((group) => {
@@ -41,38 +49,19 @@ function PatronBand({
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
         {heading}
       </p>
-      <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
-        {withMessage.map((group) => {
-          const [lead, ...rest] = group.message;
-          return (
-            <figure key={group.id} className="m-0">
-              <p
-                className="font-serif text-6xl leading-none text-primary/25"
-                aria-hidden="true"
-              >
-                &ldquo;
-              </p>
-              <blockquote className="m-0 -mt-4 font-serif text-xl leading-snug text-slate-900 sm:text-2xl">
-                {lead}
-              </blockquote>
-              {rest.map((paragraph) => (
-                <p
-                  key={paragraph.slice(0, 30)}
-                  className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base"
-                >
-                  {paragraph}
-                </p>
-              ))}
-              <figcaption className="mt-5 flex items-center gap-3 text-sm">
-                <span className="h-0.5 w-8 bg-primary" aria-hidden="true" />
-                <span className="font-semibold text-slate-900">
-                  {group.patron}
-                </span>
-                <span className="text-slate-500">{group.name}</span>
-              </figcaption>
-            </figure>
-          );
-        })}
+      <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:gap-6">
+        {withMessage.map((group) => (
+          <PatronMessageBlock
+            key={group.id}
+            label={label}
+            patron={group.patron}
+            role={group.name}
+            message={group.message}
+            image={group.patronImage}
+            gender={group.patronGender}
+            variant="band"
+          />
+        ))}
       </div>
     </section>
   );
@@ -125,11 +114,14 @@ export default function FaithSection() {
 
       <PatronBand
         heading={e.patronMessagesHeading}
+        label={e.patronMessageLabel}
         groups={faithGroups.map((group) => ({
           id: group.id,
           name: group.name,
           patron: group.patron,
           message: group.patronMessage,
+          patronImage: group.patronImage,
+          patronGender: group.patronGender,
         }))}
       />
     </section>

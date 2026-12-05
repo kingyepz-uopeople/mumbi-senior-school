@@ -140,7 +140,11 @@ export default function SportsSection() {
                       <PatronMessageBlock
                         label={e.patronMessageLabel}
                         patron={sport.patron}
+                        role={sport.name}
                         message={sport.patronMessage}
+                        image={sport.patronImage}
+                        gender={sport.patronGender}
+                        variant="compact"
                       />
 
                       {sport.videoSrc && activityPhoto ? (
