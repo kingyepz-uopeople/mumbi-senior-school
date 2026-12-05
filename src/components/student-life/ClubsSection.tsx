@@ -49,6 +49,23 @@ const CLUB_LOGOS: Record<
     width: 1552,
     height: 864,
   },
+  // Official Wildlife Clubs of Kenya emblem from the organisation's own
+  // media library: https://wildlifeclubsofkenya.or.ke/wp-content/uploads/2026/05/logo-main-1.png
+  wildlife: {
+    src: '/images/clubs/wildlife-clubs-of-kenya.png',
+    alt: 'Wildlife Clubs of Kenya emblem',
+    width: 2428,
+    height: 2383,
+  },
+  // Best official mark found: profile image of the Kenya National Drama &
+  // Film Festival YouTube channel, https://www.youtube.com/@kenyanationaldramafilmfestival
+  // (https://yt3.googleusercontent.com/i-2ZNEZr8PL6Ri84CfKcxa0RM-UqRad4ne--oub-wFdvLwecmkurIyA86Wtwk9fgm_TzmUeYcw=s1024-c-k-c0x00ffffff-no-rj)
+  drama: {
+    src: '/images/clubs/kenya-national-drama-film-festival.png',
+    alt: 'Kenya National Drama and Film Festival logo',
+    width: 1024,
+    height: 1024,
+  },
 };
 
 export default function ClubsSection() {
@@ -91,6 +108,7 @@ export default function ClubsSection() {
                 description={club.description}
                 artKind={CLUB_ART[club.id]}
                 logo={CLUB_LOGOS[club.id]}
+                crestFill
                 chipsLabel={e.patron}
                 chips={[club.patron, club.meetingDay]}
                 footer={

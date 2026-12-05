@@ -81,6 +81,7 @@ export function LifePreviewCard({
   photo,
   artKind,
   logo,
+  crestFill,
   chipsLabel,
   chips,
   footer,
@@ -94,6 +95,8 @@ export function LifePreviewCard({
   photo?: { src: string; alt: string };
   artKind?: ProspectusArtKey;
   logo?: { src: string; alt: string; width: number; height: number };
+  /** When set, the crest or line art fills the whole media header on a light panel, and the title sits below it. */
+  crestFill?: boolean;
   chipsLabel?: string;
   chips?: string[];
   footer?: ReactNode;
@@ -103,7 +106,11 @@ export function LifePreviewCard({
 }) {
   return (
     <CardShell href={href}>
-      <div className="pathway-preview-photo">
+      <div
+        className={
+          crestFill ? 'pathway-preview-photo club-crest-media' : 'pathway-preview-photo'
+        }
+      >
         {photo ? (
           <Image
             src={photo.src}
@@ -112,6 +119,25 @@ export function LifePreviewCard({
             sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
             className="pathway-preview-image object-cover"
           />
+        ) : crestFill ? (
+          <span className="club-crest-fill">
+            {logo ? (
+              <Image
+                src={logo.src}
+                alt={logo.alt}
+                width={logo.width}
+                height={logo.height}
+                quality={95}
+                sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+                className="club-crest-image"
+              />
+            ) : artKind ? (
+              <ProspectusCardArt
+                kind={artKind}
+                className="h-full w-full max-h-full max-w-full"
+              />
+            ) : null}
+          </span>
         ) : (
           <span className="pathway-photo-placeholder" aria-hidden="true">
             <span className="pathway-placeholder-orbit" />
@@ -136,24 +162,39 @@ export function LifePreviewCard({
             ) : null}
           </span>
         )}
-        <span
-          className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-slate-900/15 to-transparent"
-          aria-hidden="true"
-        />
-        <span className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
+        {crestFill ? null : (
+          <span
+            className="absolute inset-0 bg-linear-to-t from-slate-950/75 via-slate-900/15 to-transparent"
+            aria-hidden="true"
+          />
+        )}
+        <span className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2">
           <span className="pathway-preview-code">
             {String(index + 1).padStart(2, '0')} · {code}
           </span>
         </span>
-        <span className="absolute inset-x-5 bottom-3.5">
-          <span className="block font-serif text-xl font-bold leading-snug text-white drop-shadow-sm sm:text-[1.35rem]">
-            {title}
+        {crestFill ? null : (
+          <span className="absolute inset-x-5 bottom-3.5">
+            <span className="block font-serif text-xl font-bold leading-snug text-white drop-shadow-sm sm:text-[1.35rem]">
+              {title}
+            </span>
+            <span className="pathway-preview-underline mt-1.5" aria-hidden="true" />
           </span>
-          <span className="pathway-preview-underline mt-1.5" aria-hidden="true" />
-        </span>
+        )}
       </div>
 
       <div className="pathway-preview-body">
+        {crestFill ? (
+          <div className="mb-3">
+            <h3 className="font-serif text-xl font-bold leading-snug text-slate-900 sm:text-[1.35rem]">
+              {title}
+            </h3>
+            <span
+              className="pathway-preview-underline club-crest-underline mt-1.5"
+              aria-hidden="true"
+            />
+          </div>
+        ) : null}
         <p className="text-sm leading-relaxed text-slate-600">{description}</p>
         {footer}
         {chipsLabel && chips && chips.length > 0 ? (

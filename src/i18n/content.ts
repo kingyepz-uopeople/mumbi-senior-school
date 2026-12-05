@@ -133,6 +133,10 @@ const clubSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Mazoezi ya parade, campcraft, ujuzi wa nje, na huduma kwa jamii chini ya programu ya Kenya Scouts Association.',
+    patronMessage: [
+      'Skauti hukua ujuzi wa nje, nidhamu, na roho ya huduma kupitia mazoezi ya parade, campcraft, na kazi ya jamii chini ya programu ya Kenya Scouts Association.',
+      'Ninakaribisha kila mwanafunzi aliye tayari kufanya mazoezi na kikosi chake, kujaribu ujuzi mpya wa nje, na kuwahudumia wengine kwa kiburi.',
+    ],
   },
   'st-john': {
     name: 'St. John Ambulance',
@@ -140,6 +144,10 @@ const clubSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Vyeti vya huduma ya kwanza, mazoezi ya majibu ya dharura, na kuhudumu wakati wa michezo na makusanyiko ya shule.',
+    patronMessage: [
+      'St. John Ambulance huwafunza wasichana wetu huduma ya kwanza na majibu ya dharura, ili waweze kuhudumu kwa umakini wakati wa michezo na makusanyiko ya shule.',
+      'Ninakaribisha wanafunzi walio tayari kufanya mazoezi ya ujuzi huu wa kuokoa maisha kwa nidhamu na moyo wa huduma.',
+    ],
   },
   'red-cross': {
     name: 'Kenya Red Cross',
@@ -147,6 +155,10 @@ const clubSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Uhamasishaji wa huduma ya kwanza, elimu ya afya kwa wenza, maandalizi ya majanga, na kampeni za ustawi wa eneo.',
+    patronMessage: [
+      'Kenya Red Cross hujenga uhamasishaji wa huduma ya kwanza, elimu ya afya kwa wenza, na maandalizi ya majanga, na huwapa wasichana wetu nafasi ya kushiriki kampeni za ustawi wa eneo.',
+      'Ninakaribisha kila mwanafunzi anayetaka kuwahudumia wanafunzi wenzake na jamii kwa huruma na uwajibikaji.',
+    ],
   },
   journalism: {
     name: 'Klabu ya Uandishi wa Habari',
@@ -154,6 +166,10 @@ const clubSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Uandishi wa jarida la muhula, muhtasari wa habari za kusanyiko, mijadala, mazoezi ya uandishi, na upigaji picha wa matukio.',
+    patronMessage: [
+      'Klabu ya Uandishi wa Habari ndiko wasichana wetu hufanya mazoezi ya kuripoti kwa jarida la muhula na muhtasari wa habari za kusanyiko, pamoja na mijadala, uandishi, na upigaji picha wa matukio.',
+      'Ninakaribisha kila mwanafunzi aliye tayari kuandika kwa uwazi, kuongea kwa kujiamini, na kueleza hadithi ya Mumbi Girls kwa uaminifu.',
+    ],
   },
   drama: {
     name: 'Drama na Theatre',
@@ -161,6 +177,10 @@ const clubSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Michezo ya jukwaa, spoken word, choral verse, na mazoezi kwa Festivali za Drama na Muziki za Shule na Vyuo vya Kenya.',
+    patronMessage: [
+      'Drama na theatre huwasaidia wasichana wetu kupata sauti yao kupitia michezo ya jukwaa, spoken word, na choral verse, na kupitia mazoezi kwa Festivali za Drama na Muziki za Shule na Vyuo vya Kenya.',
+      'Ninakaribisha wanafunzi walio tayari kufanya mazoezi kwa bidii, kuwaunga mkono wenzao, na kuigiza kwa kujiamini.',
+    ],
   },
   wildlife: {
     name: 'Klabu ya Wanyamapori na Mazingira',
@@ -168,6 +188,10 @@ const clubSw: Record<string, LocalizedClubFields> = {
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Kupanda miti katika shamba la shule, miradi ya uhifadhi wa mazingira, na safari za masomo ya uga.',
+    patronMessage: [
+      'Klabu ya Wanyamapori na Mazingira hutunza mazingira yetu kupitia kupanda miti katika shamba la shule, miradi ya uhifadhi, na safari za masomo ya uga.',
+      'Ninakaribisha kila mwanafunzi aliye tayari kutunza mazingira na kujifunza kutoka kwa asili kwa udadisi na heshima.',
+    ],
   },
 };
 

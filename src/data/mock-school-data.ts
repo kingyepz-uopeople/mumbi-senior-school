@@ -645,6 +645,10 @@ export const clubs: Club[] = [
     description:
       'Parade drills, campcraft, outdoor skills, and community service under the Kenya Scouts Association programme.',
     icon: 'Compass',
+    patronMessage: [
+      'Scouting grows outdoor skills, discipline, and a spirit of service through parade drills, campcraft, and community work under the Kenya Scouts Association programme.',
+      'I welcome every learner who is ready to practise with her patrol, try new outdoor skills, and serve others with pride.',
+    ],
   },
   {
     id: 'st-john',
@@ -655,6 +659,10 @@ export const clubs: Club[] = [
     description:
       'First-aid certification, emergency response drills, and duty cover during school sports and assemblies.',
     icon: 'HeartPulse',
+    patronMessage: [
+      'St. John Ambulance trains our girls in first aid and emergency response, so they can give careful duty cover during school sports and assemblies.',
+      'I welcome learners who are ready to practise these life-saving skills with discipline and a heart for service.',
+    ],
   },
   {
     id: 'red-cross',
@@ -665,6 +673,10 @@ export const clubs: Club[] = [
     description:
       'First-aid awareness, peer health education, disaster preparedness, and local welfare drives.',
     icon: 'Cross',
+    patronMessage: [
+      'Kenya Red Cross builds first-aid awareness, peer health education, and disaster preparedness, and it gives our girls a chance to take part in local welfare drives.',
+      'I welcome every learner who wants to serve her classmates and community with compassion and responsibility.',
+    ],
   },
   {
     id: 'journalism',
@@ -675,6 +687,10 @@ export const clubs: Club[] = [
     description:
       'Term newsletter reporting, assembly news briefs, debating, writing practice, and event photography.',
     icon: 'Newspaper',
+    patronMessage: [
+      'Journalism Club is where our girls practise reporting for the term newsletter and assembly news briefs, along with debating, writing, and event photography.',
+      'I welcome every learner who is ready to write clearly, speak with confidence, and tell the story of Mumbi Girls with honesty.',
+    ],
   },
   {
     id: 'drama',
@@ -685,6 +701,10 @@ export const clubs: Club[] = [
     description:
       'Stage plays, spoken word, choral verse, and rehearsals for the Kenya Schools and Colleges Drama and Music Festivals.',
     icon: 'Theater',
+    patronMessage: [
+      'Drama and theatre help our girls find their voice through stage plays, spoken word, and choral verse, and through rehearsals for the Kenya Schools and Colleges Drama and Music Festivals.',
+      'I welcome learners who are ready to practise with commitment, support their cast, and perform with confidence.',
+    ],
   },
   {
     id: 'wildlife',
@@ -695,6 +715,10 @@ export const clubs: Club[] = [
     description:
       'Tree planting on school grounds, environmental conservation projects, and field study trips.',
     icon: 'TreePine',
+    patronMessage: [
+      'The Wildlife and Environmental Club cares for our surroundings through tree planting on school grounds, conservation projects, and field study trips.',
+      'I welcome every learner who is ready to look after the environment and learn from nature with curiosity and respect.',
+    ],
   },
 ];
 
