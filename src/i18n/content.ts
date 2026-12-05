@@ -130,51 +130,44 @@ const clubSw: Record<string, LocalizedClubFields> = {
   'scout-association': {
     name: 'Chama cha Scout',
     category: 'Harakati',
-    meetingDay: 'Jumamosi, 14:00',
+    meetingDay: 'Alhamisi, 16:30',
     description:
       'Mazoezi ya parade, campcraft, ujuzi wa nje, na huduma kwa jamii chini ya programu ya Kenya Scouts Association.',
   },
   'st-john': {
     name: 'St. John Ambulance',
     category: 'Harakati',
-    meetingDay: 'Jumamosi, 14:00',
+    meetingDay: 'Alhamisi, 16:30',
     description:
       'Vyeti vya huduma ya kwanza, mazoezi ya majibu ya dharura, na kuhudumu wakati wa michezo na makusanyiko ya shule.',
   },
   'red-cross': {
     name: 'Kenya Red Cross',
     category: 'Harakati',
-    meetingDay: 'Jumatano, 16:30',
+    meetingDay: 'Alhamisi, 16:30',
     description:
       'Uhamasishaji wa huduma ya kwanza, elimu ya afya kwa wenza, maandalizi ya majanga, na kampeni za ustawi wa eneo.',
   },
   journalism: {
     name: 'Klabu ya Uandishi wa Habari',
     category: 'Klabu',
-    meetingDay: 'Jumanne, 16:30',
+    meetingDay: 'Alhamisi, 16:30',
     description:
       'Uandishi wa jarida la muhula, muhtasari wa habari za kusanyiko, mijadala, mazoezi ya uandishi, na upigaji picha wa matukio.',
   },
   drama: {
     name: 'Drama na Theatre',
     category: 'Klabu',
-    meetingDay: 'Jumatatu, 16:30',
+    meetingDay: 'Alhamisi, 16:30',
     description:
       'Michezo ya jukwaa, spoken word, choral verse, na mazoezi kwa Festivali za Drama na Muziki za Shule na Vyuo vya Kenya.',
   },
   wildlife: {
-    name: 'Klabu ya Wanyamapori',
+    name: 'Klabu ya Wanyamapori na Mazingira',
     category: 'Klabu',
     meetingDay: 'Alhamisi, 16:30',
     description:
       'Kupanda miti katika shamba la shule, miradi ya uhifadhi wa mazingira, na safari za masomo ya uga.',
-  },
-  integrity: {
-    name: 'Klabu ya Uadilifu',
-    category: 'Klabu',
-    meetingDay: 'Ijumaa, 16:30',
-    description:
-      'Majadiliano ya wenza kuhusu uaminifu, sheria za shule, mwenendo wa kimaadili, na uwajibikaji wa kiraia.',
   },
 };
 

@@ -14,7 +14,6 @@ export type ProspectusArtKey =
   | 'journalism'
   | 'drama'
   | 'wildlife'
-  | 'integrity-club'
   | 'volleyball'
   | 'netball'
   | 'basketball'
@@ -211,18 +210,6 @@ const ART: Record<ProspectusArtKey, ReactNode> = {
       <g {...DEEP_STROKE}>
         <path d="M67 105h26M71 75l-10-6m37-8 10-11M68 88l-12 1m36-3 12 1" />
         <path d="M28 28c6-5 13-5 19 0-6 5-13 5-19 0Zm85-10c6-5 13-5 19 0-6 5-13 5-19 0Z" />
-      </g>
-    </>
-  ),
-  'integrity-club': (
-    <>
-      <g {...PRIMARY_STROKE}>
-        <path d="M80 22 116 36v23c0 20-15 33-36 43-21-10-36-23-36-43V36l36-14Z" />
-        <path d="m62 61 12 12 25-27" />
-      </g>
-      <g {...DEEP_STROKE}>
-        <path d="M26 35h24m-24 9h17M109 83h25m-25 9h18" />
-        <path d="M18 26h34v26H34l-9 8v-8h-7zM108 74h34v26h-18l-9 8v-8h-7z" />
       </g>
     </>
   ),

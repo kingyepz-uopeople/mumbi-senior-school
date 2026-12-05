@@ -18,21 +18,36 @@ const CLUB_ART: Record<string, ProspectusArtKey> = {
   journalism: 'journalism',
   drama: 'drama',
   wildlife: 'wildlife',
-  integrity: 'integrity-club',
 };
 
-const CLUB_LOGOS: Record<string, { src: string; alt: string }> = {
+// Official organisation crests. Sources:
+// Kenya Scouts Association — https://kenyascouts.org/media/ (official logo file
+//   https://kenyascouts.org/wp-content/uploads/2025/04/Kenya_Scouts_Association.svg_.png)
+// St John Ambulance Kenya — https://www.stjohnkenya.org/storage/brand/st-john-kenya-logo.png
+// Kenya Red Cross Society — official vector from the IFRC logos collection
+//   https://github.com/IFRCGo/logos/tree/master/national-societies/KEN_Kenya-Red-Cross-Society
+//   (kenya-red-cross.svg is the official SVG; the PNG is a 1600px raster of that file)
+const CLUB_LOGOS: Record<
+  string,
+  { src: string; alt: string; width: number; height: number }
+> = {
   'scout-association': {
     src: '/images/clubs/scout-association.png',
     alt: 'Kenya Scouts Association emblem',
+    width: 1200,
+    height: 1385,
   },
   'st-john': {
     src: '/images/clubs/st-john-ambulance.png',
-    alt: 'St John Ambulance logo',
+    alt: 'St John Ambulance Kenya logo',
+    width: 500,
+    height: 500,
   },
   'red-cross': {
     src: '/images/clubs/kenya-red-cross.png',
-    alt: 'Kenya Red Cross logo',
+    alt: 'Kenya Red Cross Society logo',
+    width: 1552,
+    height: 864,
   },
 };
 
@@ -52,6 +67,7 @@ export default function ClubsSection() {
           kicker={e.clubsKicker}
           title={e.clubsHeading}
           description={e.clubsIntro}
+          note={e.clubsScheduleNote}
         />
 
         <SpotlightCardGroup
