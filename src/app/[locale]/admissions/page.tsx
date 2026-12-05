@@ -32,8 +32,8 @@ const uniformPhotos = [
   },
   {
     src: '/images/school/uniform-grey-tracksuit.jpg',
-    width: 457,
-    height: 427,
+    width: 384,
+    height: 359,
     captionKey: 'uniformTracksuitCaption',
     altKey: 'uniformTracksuitAlt',
   },
