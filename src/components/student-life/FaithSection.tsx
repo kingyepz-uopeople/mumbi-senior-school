@@ -17,14 +17,33 @@ const FAITH_ART: Record<string, ProspectusArtKey> = {
   muslim: 'muslim-association',
 };
 
-// School-designed Muslim Student Association seal, based on the official
-// Mumbi Girls Senior School logo (same circular-seal style as the Journalism
-// Club crest). Arabic wording should be confirmed by a Muslim patron or
-// teacher before the mark is treated as final.
+// School-designed circular seals, based on the official Mumbi Girls Senior
+// School logo in public/images/mumbi-logo.png (same option A style as the
+// Journalism Club crest). No official high-resolution national-body mark
+// was used: the KSCF badge on kscf.org is official but only 188×173 and
+// jagged (https://kscf.org/wp-content/uploads/2024/09/logokscf.png, Wayback
+// capture 2024-12-20); Kenya Young Christian Students (KYCS, the real
+// national Catholic student movement at kenyaycs.org, now offline) had no
+// clean high-res emblem. Side icons are UXWing only:
+//   https://uxwing.com/christian-cross-icon/
+// Arabic on the Muslim seal should still be confirmed by a Muslim patron
+// or teacher before that mark is treated as final.
 const FAITH_LOGOS: Record<
   string,
   { src: string; alt: string; width: number; height: number }
 > = {
+  cu: {
+    src: '/images/clubs/mumbi-christian-union.png',
+    alt: 'Mumbi Girls Senior School Christian Union crest',
+    width: 800,
+    height: 800,
+  },
+  ca: {
+    src: '/images/clubs/mumbi-catholic-association.png',
+    alt: 'Mumbi Girls Senior School Catholic Association crest',
+    width: 800,
+    height: 800,
+  },
   muslim: {
     src: '/images/clubs/mumbi-muslim-student-association.png',
     alt: 'Mumbi Girls Senior School Muslim Student Association crest',
