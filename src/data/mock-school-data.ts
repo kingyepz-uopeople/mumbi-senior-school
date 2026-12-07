@@ -113,7 +113,7 @@ export const schoolInfo: SchoolInfo = {
     'https://www.google.com/maps?output=embed&q=-0.7272997%2C37.1577828&z=16',
   officeHours: 'Monday – Friday: 08:00 – 17:00 | Weekends: Closed',
   officeHoursShort: 'Mon–Fri: 08:00 – 17:00',
-  email: 'mumbigirls1968@gmail.com',
+  email: 'embracecyber42@gmail.com',
   phone: '+254711461192',
   founded: 1968,
   foundedOn: '09/11/1968',
