@@ -21,7 +21,7 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
 - **Postal Address:** P.O. Box 115 - 10200, Murang'a
 - **Physical Location:** Murang'a Township, Mumbi area, near Mjini Primary School
 - **Office Hours:** Monday – Friday: 08:00 AM – 05:00 PM | Weekends: Closed
-- **Official School Office Contact:** `+254711461192` · `mumbigirls1968@gmail.com`
+- **Official School Office Contact:** `+254711461192` · `embracecyber42@gmail.com`
 - **Chief Principal:** Mrs. Florence Wahito Thumbi (January 2025 – Present)
 - **School Motto:** *"Determined to Excel"*
 - **Brand Colors (Official Crest Palette):**
