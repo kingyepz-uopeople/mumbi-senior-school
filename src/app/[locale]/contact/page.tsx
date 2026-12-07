@@ -13,6 +13,7 @@ import DirectionsLink from '@/components/shared/DirectionsLink';
 import LocaleLink from '@/i18n/LocaleLink';
 import { getLocaleDictionary } from '@/i18n/server';
 import { schoolInfo } from '@/data/mock-school-data';
+import { DEFAULT_CONTACT_TO_EMAIL } from '@/lib/contact';
 import { PHOTO_SLOTS, publicAssetExists } from '@/lib/media';
 import { buildPageMetadata } from '@/lib/site';
 
@@ -170,11 +171,11 @@ export default async function ContactPage({
                     </dd>
                     <dd className="mt-1 flex flex-wrap items-center gap-2">
                       <EmailLink
-                        email={schoolInfo.email}
+                        email={DEFAULT_CONTACT_TO_EMAIL}
                         className="text-white hover:text-blue-100 break-all"
                       />
                       <CopyValueButton
-                        value={schoolInfo.email}
+                        value={DEFAULT_CONTACT_TO_EMAIL}
                         label={c.emailAddress}
                         tone="dark"
                       />
