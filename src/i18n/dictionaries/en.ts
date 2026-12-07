@@ -679,7 +679,7 @@ const en = {
     mapTitle: 'Google Map of Mumbi Girls Senior School',
     writeHeading: 'Write to the Administration Office',
     writeDisclaimer:
-      'Enquiries submitted here are for preview in this site build. For urgent matters, call or email the school office directly.',
+      'Enquiries submitted here are emailed to the school office. For urgent matters, call or email the school office directly.',
     requiredNote: 'Fields marked with * are required.',
     fullName: 'Full Name',
     phoneNumber: 'Phone Number',
@@ -688,8 +688,8 @@ const en = {
     message: 'Message',
     sending: 'Sending enquiry...',
     sendEnquiry: 'Send enquiry',
-    recorded: 'Enquiry Recorded',
-    thankYou: 'Thank you, {name}. Your enquiry has been recorded for this preview.',
+    recorded: 'Enquiry sent',
+    thankYou: 'Thank you, {name}. Your enquiry has been sent to the school office.',
     sendAnother: 'Send another enquiry',
     catAdmissions: 'Admissions & Placement',
     catFees: 'Fee & Finance Inquiry',
@@ -719,10 +719,12 @@ const en = {
     checkFieldsHint: 'See the notes directly beneath each highlighted field.',
     honeypotLabel: 'Leave this field empty',
     receiptBody:
-      'Your {category} message was recorded on {date} under {email}.',
-    previewNoticeTitle: 'Preview notice:',
-    previewNoticeBody:
-      'Direct online filing will be activated alongside the school portal database. For time-sensitive matters, please contact the administration office during weekday hours (08:00 – 17:00) or write to P.O. Box 115 - 10200, Murang\'a.',
+      'Your {category} message was sent on {date} under {email}.',
+    sentNoticeTitle: 'What happens next:',
+    sentNoticeBody:
+      'The office will reply to the email address you provided. For time-sensitive matters, please contact the administration office during weekday hours (08:00 – 17:00).',
+    submitError:
+      'The enquiry could not be sent. Please try again, or email the school office directly.',
   },
   phone: {
     call: 'Call',

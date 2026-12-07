@@ -75,7 +75,7 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
 7. **Photo & Media Gallery (`/gallery`):**
    - Filterable campus and event albums with an interactive lightbox viewer.
 8. **Contact & Inquiries (`/contact`):**
-   - Validated preview inquiry form; submissions are not delivered to the school office.
+   - Validated inquiry form; submissions are emailed to the school office, with Reply-To set to the sender so the office can reply directly.
    - Campus location, main gate photo, and official school contacts.
 9. **Progressive Web App (PWA):**
    - Native `src/app/manifest.ts` configured for standalone installation.
@@ -129,7 +129,15 @@ Copy `.env.example` to `.env.local`:
 ```bash
 cp .env.example .env.local
 ```
-*(The application works 100% out-of-the-box using built-in mock data if Supabase credentials are not provided.)*
+The rest of the site runs with built-in content if Supabase credentials are not provided. The contact form needs the following to email the school office:
+
+- `RESEND_API_KEY` — API key from [Resend](https://resend.com/api-keys). Required in production. If it is missing, the form shows a clear error and does not crash.
+- `CONTACT_TO_EMAIL` — Destination inbox. Optional; defaults to `mumbigirls1968@gmail.com`.
+- `CONTACT_FROM_EMAIL` — Optional sender. Defaults to `Mumbi Girls Senior School <onboarding@resend.dev>` until a school domain is verified in Resend.
+
+Until a sending domain is verified, Resend only delivers mail from `onboarding@resend.dev` to the email address used to create the Resend account. Create that account with `mumbigirls1968@gmail.com` so office enquiries arrive. After you verify a domain such as `mumbiseniorschool.sc.ke`, set `CONTACT_FROM_EMAIL` to an address on that domain.
+
+On Vercel, add the same variables in Project Settings → Environment Variables, then redeploy.
 
 ### 3. Run Development Server
 ```bash

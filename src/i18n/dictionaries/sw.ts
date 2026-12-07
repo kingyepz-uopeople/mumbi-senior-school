@@ -682,7 +682,7 @@ const sw: Dictionary = {
     mapTitle: 'Ramani ya Google ya Mumbi Girls Senior School',
     writeHeading: 'Andika kwa Ofisi ya Utawala',
     writeDisclaimer:
-      'Maulizo yanayotumwa hapa ni kwa ajili ya onyesho katika tovuti hii. Kwa mambo ya dharura, piga simu au tuma barua pepe ofisini moja kwa moja.',
+      'Maulizo yanayotumwa hapa yanatumwa kwa ofisi ya shule kwa barua pepe. Kwa mambo ya dharura, piga simu au tuma barua pepe ofisini moja kwa moja.',
     requiredNote: 'Sehemu zilizo na * zinahitajika.',
     fullName: 'Jina Kamili',
     phoneNumber: 'Nambari ya Simu',
@@ -691,8 +691,8 @@ const sw: Dictionary = {
     message: 'Ujumbe',
     sending: 'Inatuma uulizo...',
     sendEnquiry: 'Tuma uulizo',
-    recorded: 'Uulizo Umerekodiwa',
-    thankYou: 'Asante, {name}. Uulizo wako umerekodiwa kwa onyesho hili.',
+    recorded: 'Uulizo umetumwa',
+    thankYou: 'Asante, {name}. Uulizo wako umetumwa kwa ofisi ya shule.',
     sendAnother: 'Tuma uulizo mwingine',
     catAdmissions: 'Udahili na Uwekaji',
     catFees: 'Uulizo wa Ada na Fedha',
@@ -722,10 +722,12 @@ const sw: Dictionary = {
     checkFieldsHint: 'Angalia maelezo chini ya kila sehemu iliyoangaziwa.',
     honeypotLabel: 'Acha sehemu hii tupu',
     receiptBody:
-      'Ujumbe wako wa {category} umerekodiwa tarehe {date} chini ya {email}.',
-    previewNoticeTitle: 'Tangazo la onyesho:',
-    previewNoticeBody:
-      'Uwasilishaji wa moja kwa moja mtandaoni utaamilishwa pamoja na hifadhidata ya langisho la shule. Kwa mambo ya dharura, wasiliana na ofisi ya utawala wakati wa saa za wiki (08:00 – 17:00) au andika kwa P.O. Box 115 - 10200, Murang\'a.',
+      'Ujumbe wako wa {category} umetumwa tarehe {date} chini ya {email}.',
+    sentNoticeTitle: 'Yafuatayo:',
+    sentNoticeBody:
+      'Ofisi itajibu kwa anwani ya barua pepe uliyotoa. Kwa mambo ya dharura, wasiliana na ofisi ya utawala wakati wa saa za wiki (08:00 – 17:00).',
+    submitError:
+      'Uulizo haukuweza kutumwa. Tafadhali jaribu tena, au tuma barua pepe ofisini moja kwa moja.',
   },
   phone: {
     call: 'Piga',
