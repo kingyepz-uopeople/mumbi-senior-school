@@ -5,25 +5,18 @@ import { AlertCircle } from 'lucide-react';
 import { Check, Loader2 } from '@/components/icons';
 import { fill } from '@/i18n/fill';
 import { useLocale } from '@/i18n/locale-context';
+import {
+  EMAIL_PATTERN,
+  INQUIRY_CATEGORY_VALUES,
+  MAX_MESSAGE_LENGTH,
+  MIN_MESSAGE_LENGTH,
+  PHONE_PATTERN,
+} from '@/lib/contact';
 import { formatDateKE } from '@/lib/utils';
 import type { ContactInquiry } from '@/types';
 
-const INQUIRY_CATEGORY_VALUES = [
-  'Admissions & Placement',
-  'Fee & Finance Inquiry',
-  'Academic & Results',
-  'Boarding & Student Welfare',
-  'General Administration',
-] as const;
-
-const MIN_MESSAGE_LENGTH = 15;
-const MAX_MESSAGE_LENGTH = 1500;
-
 type FieldName = keyof ContactInquiry;
 type FormErrors = Partial<Record<FieldName, string>>;
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const PHONE_PATTERN = /^\+?[0-9\s()-]{9,20}$/;
 
 function validateField(
   field: FieldName,
@@ -125,6 +118,7 @@ export default function ContactForm() {
     {}
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -137,6 +131,7 @@ export default function ContactForm() {
   }, [receipt]);
 
   const handleChange = (field: FieldName, value: string) => {
+    setSubmitError(null);
     setForm((prev) => ({ ...prev, [field]: value }));
     if (touched[field]) {
       setErrors((prev) => ({
@@ -189,6 +184,7 @@ export default function ContactForm() {
     }
 
     setIsSubmitting(true);
+    setSubmitError(null);
 
     const sanitizedPayload: ContactInquiry = {
       name: form.name.trim(),
@@ -198,26 +194,40 @@ export default function ContactForm() {
       message: form.message.trim(),
     };
 
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...sanitizedPayload,
+          website: honeypot,
+        }),
+      });
 
-    // TODO(database-phase): Persist `sanitizedPayload` to Supabase `contact_inquiries`
-    // table via a validated Server Action with RLS insert policy and rate limiting.
-    // Intentionally mock/log-only during the public website phase (no Supabase writes).
-    console.info('[Mumbi Contact Form — Mock Submission]', {
-      ...sanitizedPayload,
-      submittedOn: formatDateKE(new Date()),
-    });
+      const result = (await response.json().catch(() => null)) as
+        | { ok?: boolean }
+        | null;
 
-    setReceipt({
-      name: sanitizedPayload.name,
-      category: sanitizedPayload.category,
-      email: sanitizedPayload.email,
-      submittedDate: formatDateKE(new Date()),
-    });
-    setForm(INITIAL_FORM);
-    setErrors({});
-    setTouched({});
-    setIsSubmitting(false);
+      if (!response.ok || !result?.ok) {
+        setSubmitError(c.submitError);
+        return;
+      }
+
+      setReceipt({
+        name: sanitizedPayload.name,
+        category: sanitizedPayload.category,
+        email: sanitizedPayload.email,
+        submittedDate: formatDateKE(new Date()),
+      });
+      setForm(INITIAL_FORM);
+      setErrors({});
+      setTouched({});
+      setHoneypot('');
+    } catch {
+      setSubmitError(c.submitError);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const activeErrorCount = Object.values(errors).filter(Boolean).length;
@@ -250,7 +260,7 @@ export default function ContactForm() {
         </div>
 
         <p className="text-xs text-slate-600 pt-3 border-t border-slate-200 leading-relaxed">
-          <strong>{c.previewNoticeTitle}</strong> {c.previewNoticeBody}
+          <strong>{c.sentNoticeTitle}</strong> {c.sentNoticeBody}
         </p>
 
         <div className="pt-1">
@@ -284,6 +294,20 @@ export default function ContactForm() {
       <p id="contact-form-note" className="text-xs text-slate-600">
         {c.requiredNote}
       </p>
+
+      {submitError && (
+        <div
+          role="alert"
+          className="p-4 rounded-sm bg-accent/5 border border-accent/40 border-l-4 border-l-accent text-slate-900 flex items-start gap-2.5 text-xs sm:text-sm"
+        >
+          <AlertCircle
+            strokeWidth={1.75}
+            className="w-4 h-4 text-accent shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <p className="font-semibold">{submitError}</p>
+        </div>
+      )}
 
       {activeErrorCount > 0 && (
         <div
