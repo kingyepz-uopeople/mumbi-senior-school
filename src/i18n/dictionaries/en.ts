@@ -228,8 +228,6 @@ const en = {
     socialSciences: 'Social Sciences',
     artsSports: 'Arts & Sports Science',
     ariaLabel: 'CBC Senior School Pathways',
-    codeSocial: 'Social',
-    codeArts: 'Arts & Sports',
   },
   about: {
     kicker: 'About the School',
