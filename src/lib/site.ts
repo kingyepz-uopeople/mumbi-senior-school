@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-export const SITE_URL = 'https://mumbiseniorschool.sc.ke';
+export const SITE_URL = 'https://mumbigirlsschool.sc.ke';
 export const SITE_NAME = 'Mumbi Girls Senior School';
 export const DEFAULT_OG_IMAGE = {
   url: '/images/og-image.png',

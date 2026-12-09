@@ -119,7 +119,7 @@ export const schoolInfo: SchoolInfo = {
   foundedOn: '09/11/1968',
   founder: 'Hon. Dr. J. G. Kiano, E.G.H., D.Ph., M.P.',
   category: "C2 Public Girls' Boarding Senior School",
-  domain: 'mumbiseniorschool.sc.ke',
+  domain: 'mumbigirlsschool.sc.ke',
 };
 
 // ── About page profile ──────────────────────────────────────
