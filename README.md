@@ -42,6 +42,7 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
    - A hero shortcut to the For parents index, with links to Grade 10 reporting, the uniform guide, fees, resources, KCSE results, and school contacts.
    - Key school figures (Established 1968, 1,200+ students, 2025 KCSE mean of 7.1926 (C+), 3 CBC Senior School pathways).
    - Motto, Mission, Vision, and the school’s 12 Core Values, with a link to their full descriptions.
+   - 3-tab CBC Senior School Pathways overview (Grades 10–12).
    - Filterable KCSE Roll of Honour table.
    - School office notices, circulars, and downloads register.
 3. **About Us (`/about`):**
