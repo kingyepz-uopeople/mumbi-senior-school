@@ -30,7 +30,7 @@ export default function Footer() {
     { label: dict.footer.grade10Guide, href: '/admissions' },
     { label: dict.footer.termCirculars, href: '/downloads' },
     { label: dict.footer.cbcPathways, href: '/academics#pathways' },
-    { label: dict.footer.portalComingSoon, href: '/portal' },
+    { label: dict.footer.studentStaffPortal, href: '/portal' },
   ];
 
   return (
