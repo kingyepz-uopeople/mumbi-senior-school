@@ -1,4 +1,4 @@
-# Mumbi Girls Senior School (`mumbiseniorschool.sc.ke`)
+# Mumbi Girls Senior School (`mumbigirlsschool.sc.ke`)
 ### Official School Website, CBC Senior School Pathways Hub & PWA Student/Staff Portal
 
 A production-ready, modern web platform for **Mumbi Girls Senior School**, built with Next.js 16 (App Router), TypeScript, Tailwind CSS, UXWing and Lucide icons, and Supabase.
@@ -135,7 +135,7 @@ The rest of the site runs with built-in content if Supabase credentials are not 
 - `CONTACT_TO_EMAIL` — Destination inbox. Optional; defaults to `mumbigirls1968@gmail.com`.
 - `CONTACT_FROM_EMAIL` — Optional sender. Defaults to `Mumbi Girls Senior School <onboarding@resend.dev>` until a school domain is verified in Resend.
 
-Until a sending domain is verified, Resend only delivers mail from `onboarding@resend.dev` to the email address used to create the Resend account. Create that account with `mumbigirls1968@gmail.com` so office enquiries arrive. After you verify a domain such as `mumbiseniorschool.sc.ke`, set `CONTACT_FROM_EMAIL` to an address on that domain.
+Until a sending domain is verified, Resend only delivers mail from `onboarding@resend.dev` to the email address used to create the Resend account. Create that account with `mumbigirls1968@gmail.com` so office enquiries arrive. After you verify a domain such as `mumbigirlsschool.sc.ke`, set `CONTACT_FROM_EMAIL` to an address on that domain.
 
 On Vercel, add the same variables in Project Settings → Environment Variables, then redeploy.
 
