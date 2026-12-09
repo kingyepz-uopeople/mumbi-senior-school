@@ -21,7 +21,7 @@ UXWing credit: icons by UXWing, used under the [UXWing license](https://uxwing.c
 - **Postal Address:** P.O. Box 115 - 10200, Murang'a
 - **Physical Location:** Murang'a Township, Mumbi area, near Mjini Primary School
 - **Office Hours:** Monday – Friday: 08:00 AM – 05:00 PM | Weekends: Closed
-- **Official School Office Contact:** `+254711461192` · `embracecyber42@gmail.com`
+- **Official School Office Contact:** `+254711461192` · `mumbigirls1968@gmail.com`
 - **Chief Principal:** Mrs. Florence Wahito Thumbi (January 2025 – Present)
 - **School Motto:** *"Determined to Excel"*
 - **Brand Colors (Official Crest Palette):**
@@ -132,10 +132,10 @@ cp .env.example .env.local
 The rest of the site runs with built-in content if Supabase credentials are not provided. The contact form needs the following to email the school office:
 
 - `RESEND_API_KEY` — API key from [Resend](https://resend.com/api-keys). Required in production. If it is missing, the form shows a clear error and does not crash.
-- `CONTACT_TO_EMAIL` — Destination inbox. Optional; defaults to `embracecyber42@gmail.com`.
+- `CONTACT_TO_EMAIL` — Destination inbox. Optional; defaults to `mumbigirls1968@gmail.com`.
 - `CONTACT_FROM_EMAIL` — Optional sender. Defaults to `Mumbi Girls Senior School <onboarding@resend.dev>` until a school domain is verified in Resend.
 
-Until a sending domain is verified, Resend only delivers mail from `onboarding@resend.dev` to the email address used to create the Resend account. Create that account with `embracecyber42@gmail.com` so office enquiries arrive. After you verify a domain such as `mumbiseniorschool.sc.ke`, set `CONTACT_FROM_EMAIL` to an address on that domain.
+Until a sending domain is verified, Resend only delivers mail from `onboarding@resend.dev` to the email address used to create the Resend account. Create that account with `mumbigirls1968@gmail.com` so office enquiries arrive. After you verify a domain such as `mumbiseniorschool.sc.ke`, set `CONTACT_FROM_EMAIL` to an address on that domain.
 
 On Vercel, add the same variables in Project Settings → Environment Variables, then redeploy.
 
