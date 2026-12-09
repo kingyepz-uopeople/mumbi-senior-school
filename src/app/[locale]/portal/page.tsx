@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { ArrowRight } from '@/components/icons';
 import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
 import PageHero from '@/components/shared/PageHero';
@@ -9,19 +8,28 @@ import { getLocaleDictionary } from '@/i18n/server';
 import { buildPageMetadata } from '@/lib/site';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Student & Staff Portal (Coming Soon)',
+  title: 'Student & Staff Portal',
   description:
-    'Information on the upcoming Mumbi Girls Senior School online portal for students, parents, and staff. Public circulars and downloads are open now without sign-in.',
+    'Open Zeraki Analytics for student report forms and Zeraki Learning for student assignments at Mumbi Girls Senior School.',
   path: '/portal',
 });
 
-const UPCOMING_MODULE_KEYS = [
-  { titleKey: 'studentsParents' as const, bodyKey: 'studentsParentsBody' as const },
-  { titleKey: 'teachingStaff' as const, bodyKey: 'teachingStaffBody' as const },
-  { titleKey: 'schoolAdmin' as const, bodyKey: 'schoolAdminBody' as const },
-];
+const PORTAL_LINKS = [
+  {
+    href: 'https://analytics.zeraki.co.ke/',
+    titleKey: 'reportFormsTitle',
+    bodyKey: 'reportFormsBody',
+    buttonKey: 'reportFormsButton',
+  },
+  {
+    href: 'https://learning.zeraki.app/',
+    titleKey: 'assignmentsTitle',
+    bodyKey: 'assignmentsBody',
+    buttonKey: 'assignmentsButton',
+  },
+] as const;
 
-export default async function PortalComingSoonPage({
+export default async function PortalPage({
   params,
 }: {
   params: Promise<{ locale: string }>;
@@ -40,107 +48,78 @@ export default async function PortalComingSoonPage({
 
       <div className="relative">
         <SectionStemBackdrop variant="portal" />
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-12">
-        {/* Status Notice */}
-        <section
-          data-reveal=""
-          aria-labelledby="portal-status-heading"
-          className="bg-white/45 border border-slate-200 border-t-2 border-t-primary p-6 sm:p-10"
-        >
-          <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8">
-            <div className="w-24 sm:w-28 shrink-0 rounded-xs bg-[#f7f7f7] border border-slate-200 p-2">
-              <Image
-                src="/images/mumbi-logo.png"
-                alt="Mumbi Girls' Senior School crest"
-                width={100}
-                height={102}
-                sizes="(max-width: 640px) 80px, 96px"
-                priority
-                className="w-full h-auto object-contain"
-              />
-            </div>
-
-            <div className="space-y-4 max-w-2xl">
-              <span className="inline-block px-2.5 py-0.5 rounded-xs text-[11px] font-bold uppercase tracking-[0.12em] bg-accent text-white">
-                {p.comingSoon}
-              </span>
-
-              <BlurRevealHeading
-                id="portal-status-heading"
-                seed="portal-status"
-                className="font-serif text-2xl sm:text-3xl font-bold text-slate-900"
-              >
-                {p.notOpen}
-              </BlurRevealHeading>
-
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
-                {p.body}
-              </p>
-
-              <div className="pt-2 flex flex-col sm:flex-row flex-wrap gap-3">
-                <LocaleLink
-                  href="/downloads"
-                  className="min-h-11 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-primary hover:bg-primary-dark text-white text-sm font-semibold transition-colors"
+        <div className="relative mx-auto max-w-5xl space-y-8 px-4 py-12 sm:px-6 sm:py-16">
+          <section aria-label={p.title}>
+            <ol className="divide-y divide-slate-200 border-y border-slate-200 border-t-2 border-t-primary bg-white">
+              {PORTAL_LINKS.map((item, idx) => (
+                <li
+                  key={item.href}
+                  data-reveal=""
+                  data-reveal-delay={idx > 0 ? String(idx) : undefined}
+                  className="grid gap-5 px-5 py-8 sm:px-8 sm:py-10 md:grid-cols-12 md:items-center md:gap-8"
                 >
-                  <span>{p.downloadsCirculars}</span>
-                  <ArrowRight
-                    className="w-4 h-4 shrink-0 stroke-[1.75]"
-                    aria-hidden="true"
-                  />
-                </LocaleLink>
-                <LocaleLink
-                  href="/contact"
-                  className="min-h-11 inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-primary text-primary hover:bg-primary hover:text-white text-sm font-semibold transition-colors"
-                >
-                  {p.contactAdmin}
-                </LocaleLink>
-                <LocaleLink
-                  href="/"
-                  className="min-h-11 inline-flex items-center justify-center px-4 py-2.5 rounded-full text-slate-700 hover:text-primary hover:underline underline-offset-4 text-sm font-medium transition-colors"
-                >
-                  {p.returnHome}
-                </LocaleLink>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Planned Portal Sections */}
-        <section aria-labelledby="portal-modules-heading" className="space-y-5">
-          <BlurRevealHeading
-            id="portal-modules-heading"
-            seed="portal-modules"
-            className="font-serif text-xl sm:text-2xl font-bold text-slate-900"
-          >
-            {p.plannedSections}
-          </BlurRevealHeading>
-
-          <div className="bg-white/45 border-t-2 border-t-primary border-x border-b border-slate-200 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
-            {UPCOMING_MODULE_KEYS.map((module, idx) => (
-              <article
-                key={module.titleKey}
-                data-reveal=""
-                data-reveal-delay={idx > 0 ? String(idx) : undefined}
-                className="p-6"
-              >
-                <h3 className="font-serif text-lg font-bold text-slate-900 mb-2">
-                  {p[module.titleKey]}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {p[module.bodyKey]}
-                </p>
-              </article>
-            ))}
-          </div>
+                  <div className="md:col-span-8">
+                    <p
+                      className="mb-2 font-serif text-sm tabular-nums text-primary"
+                      aria-hidden="true"
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </p>
+                    <BlurRevealHeading
+                      seed={`portal-${idx}`}
+                      className="font-serif text-2xl font-bold text-slate-900 sm:text-3xl"
+                    >
+                      {p[item.titleKey]}
+                    </BlurRevealHeading>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                      {p[item.bodyKey]}
+                    </p>
+                  </div>
+                  <div className="md:col-span-4 md:justify-self-end">
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
+                    >
+                      <span>{p[item.buttonKey]}</span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 -rotate-45 stroke-[1.75]"
+                        aria-hidden="true"
+                      />
+                      <span className="sr-only">{dict.common.opensNewTab}</span>
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           <p
             data-reveal=""
-            className="text-xs sm:text-sm text-slate-600 border-l-2 border-primary pl-4 leading-relaxed"
+            className="border-l-2 border-primary pl-4 text-sm leading-relaxed text-slate-700"
           >
-            <strong className="text-slate-900">{p.noticeTitle}</strong>{' '}
-            {p.noticeBody}
+            {p.signInNote}{' '}
+            <LocaleLink
+              href="/contact"
+              className="font-semibold text-primary underline underline-offset-4 hover:text-primary-dark"
+            >
+              {p.contactOffice}
+            </LocaleLink>
           </p>
-        </section>
+
+          <div data-reveal="">
+            <LocaleLink
+              href="/downloads"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-primary px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-white"
+            >
+              <span>{p.downloadsCirculars}</span>
+              <ArrowRight
+                className="h-4 w-4 shrink-0 stroke-[1.75]"
+                aria-hidden="true"
+              />
+            </LocaleLink>
+          </div>
         </div>
       </div>
     </div>

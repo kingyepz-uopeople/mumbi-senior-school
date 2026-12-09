@@ -78,7 +78,7 @@ const en = {
     grade10Guide: 'Grade 10 Admissions Guide',
     termCirculars: 'Term Circulars',
     cbcPathways: 'CBC Senior School Pathways',
-    portalComingSoon: 'Student & Staff Portal (Coming Soon)',
+    studentStaffPortal: 'Student & Staff Portal',
     directions: 'Get directions',
     established: 'Established',
     knecCode: 'KNEC Centre Code',
@@ -765,27 +765,16 @@ const en = {
     kicker: 'Online Services',
     title: 'Student & Staff Portal',
     subtitle:
-      'A future sign-in area for students, parents, teachers, and school administration.',
-    comingSoon: 'Coming Soon',
-    notOpen: 'Online sign-in is not yet open',
-    body:
-      'Circulars, downloads, admissions guidance, and school contacts remain available on the public website while the portal is prepared.',
+      'Report forms and student assignments are on the Zeraki systems the school uses.',
+    reportFormsTitle: 'Report forms – Zeraki Analytics',
+    reportFormsBody: 'Open Zeraki Analytics to view student report forms.',
+    reportFormsButton: 'Open Zeraki Analytics',
+    assignmentsTitle: 'Assignments – Zeraki Learning',
+    assignmentsBody: 'Open Zeraki Learning to access student assignments.',
+    assignmentsButton: 'Open Zeraki Learning',
+    signInNote: 'Sign-in details come from the school.',
+    contactOffice: 'Contact the office',
     downloadsCirculars: 'Downloads & circulars',
-    contactAdmin: 'Contact administration',
-    returnHome: 'Return to home',
-    plannedSections: 'Planned Portal Sections',
-    studentsParents: 'Students & Parents',
-    studentsParentsBody:
-      'Results, reporting guidance, fee notices, and school circulars in one place.',
-    teachingStaff: 'Teaching Staff',
-    teachingStaffBody:
-      'Timetables, internal notices, and teaching resources for staff.',
-    schoolAdmin: 'School Administration',
-    schoolAdminBody:
-      'Operational tools for school leadership and office workflows.',
-    noticeTitle: 'Notice to parents and students:',
-    noticeBody:
-      'Until the portal opens, continue using the Downloads, News, Admissions, and Contact pages for official school information.',
   },
   offline: {
     title: 'No Internet Connection',
