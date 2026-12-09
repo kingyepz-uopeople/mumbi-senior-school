@@ -231,8 +231,6 @@ const sw: Dictionary = {
     socialSciences: 'Sayansi za Jamii',
     artsSports: 'Sanaa na Sayansi ya Michezo',
     ariaLabel: 'Njia za CBC za Shule ya Upili',
-    codeSocial: 'Jamii',
-    codeArts: 'Sanaa na Michezo',
   },
   about: {
     kicker: 'Kuhusu Shule',
