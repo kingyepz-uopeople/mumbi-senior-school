@@ -16,7 +16,7 @@ export default function WallOfFame() {
   return (
     <section
       aria-labelledby="home-wof-heading"
-      className="relative py-16 sm:py-24 bg-white border-y border-slate-200"
+      className="relative py-16 sm:py-24 bg-slate-bg border-y border-slate-200"
     >
       <SectionStemBackdrop variant="honours" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">

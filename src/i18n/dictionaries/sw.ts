@@ -103,7 +103,6 @@ const sw: Dictionary = {
     readCoreValues: 'Soma zaidi kuhusu maadili yetu makuu',
     pathwaysKicker: 'Mtaala wa Shule ya Upili · Gredi 10 – 12',
     pathwaysHeading: 'Njia za CBC za Shule ya Upili',
-    viewDepartments: 'Tazama idara zote tano za kielimu',
     tracks: 'Njia ndogo',
     subjectsTaught: 'Masomo Yanayofundishwa',
     relatedFields: 'Fani Zinazohusiana za Chuo Kikuu',

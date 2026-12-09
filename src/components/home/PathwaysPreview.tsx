@@ -3,13 +3,9 @@
 import Image from 'next/image';
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { useRef, useState } from 'react';
-import { ArrowRight } from '@/components/icons';
-import BlurRevealHeading from '@/components/shared/BlurRevealHeading';
-import SectionStemBackdrop from '@/components/shared/SectionStemBackdrop';
 import SpotlightCardGroup from '@/components/shared/SpotlightCardGroup';
 import { cbcPathways } from '@/data/mock-school-data';
 import type { Dictionary } from '@/i18n/dictionaries/en';
-import LocaleLink from '@/i18n/LocaleLink';
 import { useLocale } from '@/i18n/locale-context';
 
 const PATHWAY_VISUALS = {
@@ -233,52 +229,5 @@ export function PathwaysTabs({ idPrefix = 'home-pathway' }: PathwaysTabsProps) {
         </div>
       </div>
     </div>
-  );
-}
-
-export default function PathwaysPreview() {
-  const { dict } = useLocale();
-
-  return (
-    <section
-      aria-labelledby="cbc-pathways-heading"
-      className="relative bg-slate-bg py-16 sm:py-24"
-    >
-      <SectionStemBackdrop variant="stem" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
-        <div
-          data-reveal=""
-          className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end"
-        >
-          <div className="max-w-2xl">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-              {dict.home.pathwaysKicker}
-            </p>
-            <BlurRevealHeading
-              id="cbc-pathways-heading"
-              seed="home-cbc-pathways"
-              className="font-serif text-2xl font-bold leading-tight text-slate-900 sm:text-3xl lg:text-4xl"
-            >
-              {dict.home.pathwaysHeading}
-            </BlurRevealHeading>
-          </div>
-
-          <LocaleLink
-            href="/academics#departments"
-            className="inline-flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-semibold text-primary underline-offset-4 transition-colors hover:text-primary-dark hover:underline"
-          >
-            <span>{dict.home.viewDepartments}</span>
-            <ArrowRight
-              className="h-4 w-4 shrink-0 stroke-[1.75]"
-              aria-hidden="true"
-            />
-          </LocaleLink>
-        </div>
-
-        <div data-reveal="" data-reveal-delay="1">
-          <PathwaysTabs idPrefix="home-pathway" />
-        </div>
-      </div>
-    </section>
   );
 }

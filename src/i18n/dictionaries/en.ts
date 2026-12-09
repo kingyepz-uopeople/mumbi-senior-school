@@ -101,7 +101,6 @@ const en = {
     readCoreValues: 'Read more about our core values',
     pathwaysKicker: 'Senior School Curriculum · Grades 10 – 12',
     pathwaysHeading: 'CBC Senior School Pathways',
-    viewDepartments: 'View all five academic departments',
     tracks: 'Tracks',
     subjectsTaught: 'Subjects Taught',
     relatedFields: 'Related University Fields',

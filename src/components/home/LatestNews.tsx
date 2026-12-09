@@ -34,7 +34,7 @@ export default function LatestNews() {
     <section
       id="latest-news"
       aria-labelledby="latest-news-heading"
-      className="relative scroll-mt-28 bg-slate-bg py-16 sm:py-24"
+      className="relative scroll-mt-28 bg-white py-16 sm:py-24"
     >
       <SectionStemBackdrop variant="notices" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">

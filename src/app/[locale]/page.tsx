@@ -3,7 +3,6 @@ import CampusHero from '@/components/home/CampusHero';
 import QuickStats from '@/components/home/QuickStats';
 import ParentQuickLinks from '@/components/home/ParentQuickLinks';
 import FoundationalPillars from '@/components/home/FoundationalPillars';
-import PathwaysPreview from '@/components/home/PathwaysPreview';
 import WallOfFame from '@/components/home/WallOfFame';
 import LatestNews from '@/components/home/LatestNews';
 import { schoolInfo } from '@/data/mock-school-data';
@@ -35,7 +34,6 @@ export default function HomePage() {
       <QuickStats />
       <ParentQuickLinks />
       <FoundationalPillars />
-      <PathwaysPreview />
       <WallOfFame />
       <LatestNews />
     </>
