@@ -15,7 +15,7 @@ export const MAX_NAME_LENGTH = 100;
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export const PHONE_PATTERN = /^\+?[0-9\s()-]{9,20}$/;
 
-export const DEFAULT_CONTACT_TO_EMAIL = 'embracecyber42@gmail.com';
+export const DEFAULT_CONTACT_TO_EMAIL = 'mumbigirls1968@gmail.com';
 export const DEFAULT_CONTACT_FROM_EMAIL =
   'Mumbi Girls Senior School <onboarding@resend.dev>';
 
